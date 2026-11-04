@@ -1,0 +1,109 @@
+# Project Handoff
+
+## Context
+
+Project: Lightweight Verification for Single-Turn Code as Policies.
+
+The research compares:
+1. A single-turn CaP-style baseline.
+2. Deterministic pre-execution verification.
+3. Verification plus at most one model-based repair attempt.
+
+Read README.md for the research scope and AGENTS.md for development rules.
+
+Upstream reference:
+https://github.com/google-research/google-research/tree/master/code_as_policies
+
+## Confirmed decisions
+
+- Build and evaluate the local baseline before implementing verification.
+- Use the upstream tabletop simulation and CaP implementation as references.
+- Inspect the relevant notebooks before deciding what to extract.
+- Move reusable notebook logic into ordinary local Python modules.
+- Prioritize headless execution for tests; retain visualization for debugging.
+- Introduce a thin LLM provider boundary for future API replacement.
+- Initially implement one real provider and one fake provider for offline tests.
+- Keep provider calls separate from generation orchestration, verification,
+  execution, and repair.
+- Do not add recursive function generation or multiple repair rounds.
+- Establish a trustworthy baseline, not a requirement to match the original
+  paper's reported scores.
+- Describe this as a modern single-turn CaP-style adaptation, not a complete
+  reproduction of the original CaP system.
+
+## Intended organization
+
+- simulate_lab/: simulation, scene reset, state access, and action primitives.
+- cap_agents/: policy generation and execution-related components.
+- prompts/: version-controlled prompts.
+- experiments/: task definitions, configurations, runners, and result records.
+- tests/: focused offline and integration tests.
+
+Use lowercase Python module names.
+Create directories only when actual files are needed.
+Keep this structure lightweight; do not introduce a general agent framework.
+
+## Baseline requirements
+
+- Complete one task with a handwritten policy before integrating an LLM.
+- Define coordinate conventions, API contracts, goals, and safety rules.
+- Support repeatable scene reset.
+- Save generated policies so they can be replayed without model calls.
+- Score task success and safety independently of verifier acceptance.
+- Apply common execution isolation and hard resource limits to all conditions.
+- Distinguish those common controls from the experimental verifier.
+- Later comparisons must reuse the same initial generated policy and initial
+  scene across conditions.
+- Keep transport retries separate from model-based policy repair.
+- Obtain approval before paid model calls or full evaluation runs.
+
+## First milestone
+
+Inspect the upstream tabletop notebook and propose the smallest local baseline.
+
+Before implementing:
+1. Identify relevant notebook cells, dependencies, and required assets.
+2. Record the upstream commit used.
+3. Identify applicable license and attribution requirements.
+4. Propose a minimal SPEC.md for one handwritten-policy task.
+5. Identify which upstream behavior is retained, adapted, or omitted.
+
+Do not implement verification, repair, a full benchmark, or multiple real
+provider integrations in this milestone.
+
+## Open decisions
+
+- Environment selected: macOS ARM64, Python 3.11.16, managed with uv.
+- Core dependencies installed and locked; see README.md for setup and validation.
+- First real LLM provider and model.
+- Exact supported policy language.
+- Exact API, workspace bounds, tolerances, and action-budget semantics.
+- Execution containment mechanism.
+
+Do not silently treat proposed defaults as confirmed research requirements.
+
+## Current implementation status
+
+The Notion discussion produced draft AGENTS.md and README.md files.
+No repository code, local simulator, tests, model integration, or experimental
+results were implemented or verified during that discussion.
+
+The upstream directory and README were inspected.
+The notebook cells, dependencies, and assets have not yet been audited.
+
+Subsequent inspection and environment setup (2026-11-04): the source cells of
+Interactive_Demo.ipynb at upstream commit
+71896d4b6816983672aa6999e2dc92a3cfe904e4 were inspected. External asset archive
+contents and licensing remain unresolved. A uv environment now contains
+PyBullet 3.2.7, NumPy 1.26.4, and pytest 8.4.2. Headless environment smoke
+checks passed; no task implementation or generated-policy execution occurred.
+The earlier status paragraphs describe the original Notion discussion.
+
+Check the actual repository before making assumptions about its current state.
+
+## Documentation follow-up
+
+Update README.md as confirmed decisions are implemented.
+Create SPEC.md after inspecting the upstream implementation.
+Keep AI_USAGE.md and CONTRIBUTIONS.md factual and minimal.
+Do not invent member attribution, completed reviews, or test results.

@@ -1,0 +1,40 @@
+# Local Python environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python bytecode and tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.tox/
+.nox/
+
+# Coverage reports
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Build and packaging artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Local secrets (keep example configuration trackable)
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Notebook checkpoints and editor local history
+.ipynb_checkpoints/
+.history/
+
+# macOS metadata
+.DS_Store
