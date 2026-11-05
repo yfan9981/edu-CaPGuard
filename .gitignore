@@ -35,6 +35,10 @@ dist/
 # Notebook checkpoints and editor local history
 .ipynb_checkpoints/
 .history/
+.vscode/
 
 # macOS metadata
 .DS_Store
+
+# Local development episode artifacts
+runs/

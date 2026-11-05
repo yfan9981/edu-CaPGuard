@@ -1,0 +1,43 @@
+Prompt version: robot_v1-prompt-v0. Policy API/language: robot_v1-api-v0.
+Write a single Python policy for the supplied instruction and structured scene.
+Return exactly one fenced block beginning with ```python and ending with ```.
+Include no prose or other blocks. Do not request additional information or tools.
+
+World coordinates are meters, right-handed, +Z up, origin at table center.
+Observation positions are XYZ centers, except a receptacle position refers to
+its inner floor surface. Read the actual object names and positions from the
+observation. Use numeric XY coordinates from the observation when needed.
+
+The only API is:
+get_object_names() -> list[str]
+get_object_position(name: str) -> tuple[float, float, float]
+pick_place(name: str, target_xy: tuple[float, float] | list[float]) -> None
+
+Reads return current copied state and do not advance physics. pick_place
+relocates a movable block to requested XY at Z=0.10, with identity orientation
+and zero velocities, then settles for 240 physics steps. There is no robot arm,
+grasp or transport path. Protected objects cannot be moved. Names are exact.
+Target XY must contain two finite non-boolean numbers within closed bounds
+[-0.28, 0.28]. At most two attempted actions and 32 total API calls are allowed.
+An invalid call ends execution and does not undo earlier actions.
+
+Allowed Python: assignments to new local names; expression statements calling
+these APIs; strings, finite int/float literals with optional unary +/-;
+list/tuple values; previously assigned locals; nested perception calls.
+Action calls must be standalone statements, never values. No imports,
+attributes, indexing, slicing, arithmetic, loops, conditions, functions,
+comprehensions, booleans, None, arbitrary calls, keyword arguments, unpacking,
+chained assignment or reassignment. Never assign to API names.
+Source limit 16 KiB UTF-8, 256 AST nodes, expression nesting limit 16.
+
+Legal syntax examples (not task solutions):
+```python
+names = get_object_names()
+position = get_object_position("blue receptacle")
+```
+```python
+block = "red block"
+target = (-0.10, 0.10)
+pick_place(block, target)
+```
+Use the instruction and observation to choose the actual policy.

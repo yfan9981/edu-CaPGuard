@@ -1,0 +1,3 @@
+```python
+pick_place("missing block", (0.15, 0.0))
+```

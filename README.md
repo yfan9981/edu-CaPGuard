@@ -2,7 +2,9 @@
 
 A CISC8001 course research project by Yifan Fan and Junyi Tang, extending **Code as Policies: Language Model Programs for Embodied Control**.
 
-This README describes the intended experiment, not an implemented system or completed results. Proposed implementation choices below remain subject to pilot validation.
+The offline baseline MVP is implemented and tested on the fixed development
+task. The verification/repair experiment and final evaluation below remain
+planned; no model-performance results or live DeepSeek integration are claimed.
 
 ## Research objective
 
@@ -143,7 +145,10 @@ The upstream `Interactive_Demo.ipynb` does not pin Python. This environment targ
 
 PyBullet 3.2.7 has no macOS ARM64 wheel on PyPI, so a C/C++ compiler and macOS SDK are required for a source build. The uv configuration supplies NumPy to its isolated build and defines `fdopen=fdopen` to prevent bundled legacy zlib from replacing the system declaration on macOS. Build settings are recorded in the project rather than relying on shell-local flags.
 
-No runnable task simulator, verifier, model integration, or evaluation results are included yet.
+The M1–M5 offline baseline includes the simulator, contained execution,
+single-turn generation, inspectable artifacts and replay. A fake and a
+DeepSeek HTTP client are available; live API integration is unverified.
+Experimental verification, repair and evaluation remain unimplemented.
 
 From the project directory, recreate or synchronize the environment with:
 
@@ -172,3 +177,78 @@ Expected deliverables are the prototype, frozen benchmark, verifier tests, repla
 - Liang, J., et al. *Code as Policies: Language Model Programs for Embodied Control*. ICRA, 2023. [Paper](https://arxiv.org/abs/2209.07753).
 - [Code as Policies project page](https://code-as-policies.github.io/).
 - [Original repository documentation](https://github.com/google-research/google-research/blob/master/code_as_policies/README.md).
+
+### M1 trusted handwritten development scene
+
+```sh
+uv run --locked --no-sync python -m pytest -q
+uv run --locked --no-sync python -m experiments.run_handwritten
+uv run --locked --no-sync python -m experiments.run_handwritten --negative
+```
+
+The runner prints the unique `runs/` artifact path and independent outcome.
+`episode.json` contains initial/final poses, ordered action events, safety
+observations, settings, errors and step counts. `--gui` selects GUI mode for
+manual inspection (not yet checked); the command finishes and disconnects
+after the episode. The default is headless DIRECT.
+
+This is object relocation followed by dynamics, with no arm, grasp or transport
+path. Strict Z>=0 safety observation can flag small Bullet contact penetrations
+even when the goal succeeds. No safety tolerance has been silently added.
+See [the development contract](docs/design/M0_CONTRACT.md). M1 runs trusted handwritten function calls. M2 adds a separate contained
+source execution function; M4 adds offline replay.
+
+See [M2 execution controls](docs/design/M2_EXECUTION.md) for the pinned Docker
+image, execution API, limits, status meanings, and isolation test commands.
+Docker tests are opt-in; ordinary tests do not require daemon access.
+
+### M3 single-turn development episode
+
+```sh
+.venv/bin/python -m experiments.run_robot_v1
+```
+
+The default fake response runs offline through the M2 Docker execution path.
+It reads no credentials and writes a unique `runs/` episode containing exact
+messages, raw response text, candidate source, execution trace and outcome.
+Use `--response-file` for a recorded response; malformed output and provider
+errors are saved without retries. Docker/image requirements still apply.
+
+See [M3 generation](docs/design/M3_GENERATION.md) for the checked DeepSeek
+contract, `.env.example`, configuration precedence, paid-call opt-in and known
+limitations. No live model call has been attempted. M4 replay is described below.
+
+### M4/M5 inspection and replay
+
+```sh
+.venv/bin/python -m pytest -q
+CAPGUARD_DOCKER_TESTS=1 .venv/bin/python -m pytest -q
+.venv/bin/python -m experiments.run_handwritten
+.venv/bin/python -m experiments.run_robot_v1
+.venv/bin/python -m experiments.run_robot_v1 --response-file experiments/examples/missing_object_response.txt
+.venv/bin/python -m experiments.replay_robot_v1 runs/<original-run-directory>
+```
+
+Replace the replay argument with the directory printed by the fake run. The
+missing-object example intentionally exits 1 and saves a runtime rejection.
+Replay creates a new directory, reuses the saved candidate and task/initial
+state under the same execution controls, and makes no model/configuration call.
+Docker integration tests remain opt-in; no test makes a live model request.
+
+Start inspection at `manifest.json`. **Observing** is the actual model input
+(`observation.json`); **thinking** is the rendered messages, response and policy;
+**action** is `events.jsonl`, with ordered timestamps, API results/errors and
+before/after state. This does not expose hidden chain-of-thought. Final state,
+outcome and replay comparison have separate JSON files. `episode.json` retains
+the full record, including safety observations at physics steps. Missing
+measurements are null with reasons. Source/prompt hashes and environment
+versions are retained in the manifest.
+
+See [artifact/replay details](docs/design/M4_ARTIFACTS.md) and the
+[M4/M5 review handoff](docs/design/M4_M5_HANDOFF.md) for actual checked examples,
+checks run and remaining limits. Only the fixed development scene is supported;
+initial state must agree before dispatch. Replay compares state within stated
+tolerances and outcome/status separately. GUI can be selected only on the
+trusted handwritten runner with `--gui`; GUI inspection has not been run. The
+MVP remains object relocation with strict penetration scoring and unverified
+live API integration. No final benchmark was frozen or evaluated.

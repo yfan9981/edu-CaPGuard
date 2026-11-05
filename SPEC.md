@@ -1,6 +1,6 @@
 # CaPGuard Specification
 
-Status: implementation guide; exact API and numerical limits remain pending.
+Status: MVP simplified-operation contract accepted; M1 implemented locally.
 Read alongside [README.md](README.md) (research protocol),
 [AGENTS.md](AGENTS.md) (development rules), and [HANDOFF.md](HANDOFF.md)
 (decisions and current status). This document does not redefine the benchmark
@@ -126,3 +126,52 @@ Use the existing uv/Python 3.11 environment and locked dependencies. Create
 modules and directories only when needed; do not introduce a general agent
 framework. Record substantial AI assistance at milestone handoffs without
 inventing contributor attribution or human review.
+
+## 8. M0 review package (2026-11-04)
+
+The concrete proposed task, coordinate frame, dimensions, physics settings,
+policy API/subset, examples, runtime limits, independent scoring, and container
+isolation acceptance plan are in [M0_CONTRACT.md](docs/design/M0_CONTRACT.md).
+The pinned upstream cell and asset audit is in
+[UPSTREAM_AUDIT.md](docs/design/UPSTREAM_AUDIT.md).
+
+The user accepted simplified operation for the MVP on 2026-11-04. The
+linked contract is incorporated here as the M1 development specification: a
+procedural square tray, fixed poses, relocation to Z=0.10 followed by 240
+physics steps, the three-call API and its stated numerical/runtime semantics.
+This does not approve a final benchmark or claim physical robot manipulation.
+Docker CLI exists but its daemon is unreachable; containment remains an M2
+acceptance gate, and generated code execution is not implemented.
+
+M1 implements only trusted host-side functions. It has no worker timeout or
+resource isolation yet. Strict Z>=0 safety scoring records small Bullet contact
+penetrations as violations; goal success can therefore coexist with an unsafe
+observation. Do not relax the safety boundary without further review.
+
+## 9. M2 implementation
+
+The approved Docker execution design is implemented in
+[execution controls](docs/design/M2_EXECUTION.md). This supersedes the earlier
+Docker-unavailable status: trusted isolation/resource probes and contained
+policy integration are now tested locally. Whole-source language validation
+and runtime simulator guards are common controls; experimental semantic
+preflight verification remains deferred. M1's safety semantics are unchanged.
+
+## 10. M3 single-turn development pipeline
+
+[M3 generation](docs/design/M3_GENERATION.md) documents the fixed versioned
+prompt, positive fenced-source extraction contract, offline fake, one-attempt
+DeepSeek HTTP transport, configuration precedence and initial-state consistency
+check. No experimental semantic verifier, repair, benchmark change or safety
+rule change is introduced. Live paid integration remains unverified.
+
+## 11. M4/M5 offline baseline handoff
+
+[M4 artifacts](docs/design/M4_ARTIFACTS.md) specifies the versioned artifact
+format, timestamped observation/generation/action records and offline replay.
+Replay rebuilds only the accepted fixed development scene, checks initial-state
+agreement before dispatch, uses unchanged common execution controls and records
+tolerance-based final state/outcome comparisons in a new run. Original candidates
+and runs are preserved. No verifier, repair, benchmark or safety semantics
+changed. The [review handoff](docs/design/M4_M5_HANDOFF.md) records the actual
+checks, examples, AI assistance and unverified live/GUI work.

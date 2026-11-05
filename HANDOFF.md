@@ -107,3 +107,31 @@ Update README.md as confirmed decisions are implemented.
 Create SPEC.md after inspecting the upstream implementation.
 Keep AI_USAGE.md and CONTRIBUTIONS.md factual and minimal.
 Do not invent member attribution, completed reviews, or test results.
+
+## M2 update (2026-11-04)
+
+TASK.md and docs/design/M2_EXECUTION.md now describe the implemented common
+execution controls. Docker isolation/resource probes and contained policy
+integration have passed locally. Earlier open-decision/status paragraphs are
+historical. No model provider, experimental verifier, repair or replay exists;
+M3 is next. AI implementation assistance is recorded in AI_USAGE.md.
+
+## M3 update (2026-11-04)
+
+The fixed single-turn pipeline and offline fake now run end to end through M2
+controls. A DeepSeek HTTP client is implemented and mock-tested against the
+current documented contract, but real/paid integration remains unverified.
+The CLI defaults to fake mode and does not read credentials. TASK.md and
+docs/design/M3_GENERATION.md contain commands, local smoke artifacts and
+limitations. M4 manifest/event completion and replay are next; experimental
+verification and repair remain deferred. AI assistance is recorded separately.
+
+## M4/M5 update (2026-11-04)
+
+The offline baseline now includes complete inspectable artifacts and saved
+policy replay. The user's combined review is pending. Start at
+docs/design/M4_M5_HANDOFF.md for actual example artifacts, checked commands
+and known limitations; docs/design/M4_ARTIFACTS.md documents the schema and
+replay contract. No live DeepSeek integration, GUI inspection, experimental
+verifier, repair or final benchmark/evaluation is claimed. Prior status
+paragraphs are historical. AI assistance is recorded separately.
