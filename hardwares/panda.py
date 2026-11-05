@@ -8,7 +8,7 @@ import pybullet as p
 import pybullet_data
 
 HOME = (0, -0.6, 0, -2.2, 0, 1.6, math.pi / 4)
-TORQUES = (20, 20, 20, 20, 10, 10, 10)
+TORQUES = (20, 30, 20, 20, 10, 10, 10)
 
 
 @dataclass
@@ -73,6 +73,11 @@ def load_panda(client: int) -> Panda:
     relative = p.multiplyTransforms(*p.invertTransform(hand[4], hand[5]), tcp[4], tcp[5])
     if math.dist(relative[0], (0, 0, 0.105)) > 1e-6 or abs(relative[1][3]) < 1 - 1e-6:
         raise RuntimeError('Incompatible Panda tool frame')
+    # Internal parallel-jaw coupling; the ball is never constrained to the robot.
+    coupling = p.createConstraint(body, fingers[0], body, fingers[1], p.JOINT_GEAR,
+                                  (1, 0, 0), (0, 0, 0), (0, 0, 0), physicsClientId=client)
+    p.changeConstraint(coupling, gearRatio=-1, erp=0.1, maxForce=10,
+                       physicsClientId=client)
     command_arm(robot, HOME)
     command_fingers(robot, 0.0375)
     return robot

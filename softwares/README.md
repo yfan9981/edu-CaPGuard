@@ -8,8 +8,10 @@ User-defined organization for M8 and subsequent physical robot work:
 | `tools/` | Compose primitives or other tools into reusable actions | Approach and grasp, lift, transfer, release |
 
 Current primitives are `motion.py` (`move_waypoint`) and `gripper.py`
-(`move_fingers`, an empty-space aperture diagnostic). Add contact-based closure
-and `tools/manipulation.py` when M8 needs them. A primitive may be implemented
+(`move_fingers`, an empty-space aperture diagnostic, and `close_on_ball`,
+a bounded two-pad contact closure). `tools/manipulation.py` composes the fixed
+grasp/transfer/release path. This path has not passed physical acceptance;
+see `docs/design/M8_MANIPULATION.md`. A primitive may be implemented
 by this project; it need not be a function supplied by the robot vendor. Use ordinary functions with explicit scene/robot
 state, finite budgets, and observable failures. A tool may combine multiple
 primitives or other tools; do not duplicate motor loops or hide retries.

@@ -18,6 +18,7 @@ class BallScene:
     steps: int = 0
     trace: list = field(default_factory=list)
     sink: object = None
+    stop_on_collision: bool = True
 
     def snapshot(self) -> dict:
         """Actual world poses, velocities and joints, in SI units."""
@@ -49,7 +50,10 @@ class BallScene:
                 if name == 'table' and c[3] == -1:
                     continue
                 near.append({'pair': ['robot', name], 'links': [c[3], c[4]], 'distance_m': c[8],
-                             'forbidden': c[8] <= 0})
+                             'forbidden': (c[8] < -0.001 if name == 'ball'
+                                           and c[3] in robot.fingers
+                                           and phase in ('grasp', 'lift', 'transfer', 'release')
+                                           else c[8] <= 0)})
         for c in p.getClosestPoints(robot.body, robot.body, 0.002, physicsClientId=self.client):
             if c[3] >= c[4] or frozenset((c[3], c[4])) in exclusions:
                 continue
@@ -61,14 +65,18 @@ class BallScene:
                 near.append({'pair': ['ball', name], 'links': [c[3], c[4]], 'distance_m': c[8],
                              'forbidden': c[8] < -0.001})
         record = {'step': self.steps, 'phase': phase, **state, 'near_pairs': near,
-                  'contacts': p.getContactPoints(physicsClientId=self.client)}
+                  'contacts': p.getContactPoints(physicsClientId=self.client),
+                  'robot_ball_separation_m': min(
+                      (c[8] for c in p.getClosestPoints(robot.body, self.objects['ball'],
+                                                        2.0, physicsClientId=self.client)),
+                      default=None)}
         self.trace.append(record)
         if self.sink:
             self.sink(record)
         for i, state in zip(robot.arm + robot.fingers, state['joints']):
             if not all(math.isfinite(v) for v in state[:2]) or not robot.infos[i][8] <= state[0] <= robot.infos[i][9]:
                 raise RuntimeError(f'Observed joint outside source limits: {i}, {state[:2]}')
-        if any(c['forbidden'] for c in near):
+        if self.stop_on_collision and any(c['forbidden'] for c in near):
             raise RuntimeError(f'Forbidden collision/penetration at step {self.steps}: {near}')
 
     def settle(self) -> dict:
@@ -86,20 +94,23 @@ class BallScene:
             p.disconnect(self.client)
 
 
-def build_scene(gui: bool = False, sink=None) -> BallScene:
+def build_scene(gui: bool = False, sink=None, stop_on_collision: bool = True,
+                ball_rolling_friction: float = 0.0) -> BallScene:
     """Create a fresh world; disconnect on any initialization failure."""
+    if not math.isfinite(ball_rolling_friction) or ball_rolling_friction < 0:
+        raise ValueError('Ball rolling friction must be finite and nonnegative')
     deadline = time.monotonic() + 60
     client = p.connect(p.GUI if gui else p.DIRECT)
     if client < 0:
         raise RuntimeError('Could not connect to PyBullet')
     try:
-        return _build(client, deadline, sink)
+        return _build(client, deadline, sink, stop_on_collision, ball_rolling_friction)
     except BaseException:
         p.disconnect(client)
         raise
 
 
-def _build(client, deadline, sink):
+def _build(client, deadline, sink, stop_on_collision, ball_rolling_friction):
     p.setGravity(0, 0, -9.81, physicsClientId=client)
     p.setTimeStep(1 / 240, physicsClientId=client)
     p.setRealTimeSimulation(0, physicsClientId=client)
@@ -127,5 +138,7 @@ def _build(client, deadline, sink):
         indices = range(-1, p.getNumJoints(body, physicsClientId=client))
         for link in indices:
             p.changeDynamics(body, link, lateralFriction=1.0 if body == robot.body and link in robot.fingers else 0.5,
-                             rollingFriction=0, spinningFriction=0, restitution=0, physicsClientId=client)
-    return BallScene(client, robot, {'table': table, 'bowl': bowl, 'ball': ball}, deadline, sink=sink)
+                             rollingFriction=ball_rolling_friction if body == ball else 0,
+                             spinningFriction=0, restitution=0, physicsClientId=client)
+    return BallScene(client, robot, {'table': table, 'bowl': bowl, 'ball': ball}, deadline, sink=sink,
+                     stop_on_collision=stop_on_collision)

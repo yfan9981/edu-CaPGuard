@@ -226,3 +226,16 @@ These are fixed starting settings for M7 implementation and validation.
 No loaded-control, contact-grasp or continuous collision-safety guarantee follows
 from the static evidence. M0 semantics, containment and evaluation protocol
 remain unchanged. Subsequent safety/geometry/limit changes require review.
+
+## M8 handwritten demo configuration (2026-11-05)
+
+The user approved joint-2 torque 30 N m and clarified that this development
+phase needs a reproducible physical handwritten ball-in-bowl example, with
+flexible action details. `physical_ball_in_bowl_handwritten_v2` implements
+that example; see [effective changes and evidence](docs/design/M8_MANIPULATION.md).
+It uses an internal finger gear coupling, staged motion and demo-only sphere
+rolling friction 0.001. Collision thresholds remain observable, but the demo
+records violations instead of aborting on them. Final whole-ball containment,
+stability and robot separation remain independently scored. This does not
+change M0, generated-policy containment, verifier rules or benchmark protocol.
+Task completion does not imply passing the v1 physical safety observations.

@@ -1,6 +1,8 @@
 # Physical Robot Task Plan: M6–M9
 
-Status: M6 and M7 complete (2026-11-05); M8–M9 remain outstanding.
+Status: M6–M9 complete (2026-11-05) under the user-clarified handwritten v2
+example scope. Original v1 safety observations remain false at release impact.
+See [M9 handoff](docs/design/M9_HANDOFF.md) for checks and remaining limits.
 M7 headless evidence is recorded in docs/design/M7_CONTROL.md. The user
 confirmed GUI inspection of robot appearance and basic environment setup on
 2026-11-05; grasp/transport dynamics remain unverified.
@@ -164,41 +166,47 @@ and `gripper.py`, with callers/tests updated. Hardware retains IK and motor
 commands. Tools depend on primitives/hardware, never experiment runners;
 execution results remain separate from independently scored task success.
 
-- [ ] Implement the trusted sequence: approach above ball, descend, close,
+- [x] Implement the trusted sequence: approach above ball, descend, close,
   lift, transfer above bowl, descend to the reviewed release pose, open,
   retract, and settle. Use fixed waypoints for this one scene; no general
   motion-planning dependency or automatic retry is needed.
-- [ ] Observe grasp/lift and transport using actual ball pose, gripper state
+- [x] Observe grasp/lift and transport using actual ball pose, gripper state
   and available contact data. A failed grasp ends explicitly; do not rescue
   it by teleportation, hidden attachment, retry or altered physics settings.
-- [ ] Score success independently from controller return status: after
+- [x] Score success independently from controller return status: after
   release/retraction and settling, the whole ball is inside the bowl's
   reviewed inner region, has acceptable speed, and is no longer held by
   the gripper. Use collision geometry and reviewed tolerances.
-- [ ] Record trajectory safety observations through physics steps, not just
+- [x] Record trajectory safety observations through physics steps, not just
   final state. Keep task success, observed safety, controller failure and
   infrastructure failure distinct. Do not claim formal collision freedom.
-- [ ] Save a unique run bundle with task/source/asset versions, initial/final
+- [x] Save a unique run bundle with task/source/asset versions, initial/final
   poses, joint/gripper settings, physics and limits, phase events, contact or
   collision observations, independent outcome, timing and failures. Do not
   assume the old block-specific replay/schema supports the new task.
 
-**Acceptance:** at least one recorded headless physical grasp/transfer/release
+**Scope update (2026-11-05):** the user approved flexible action details for
+a reproducible handwritten example. The v2 demo uses staged motion, internal
+finger coupling, joint-2 torque 30 N m, rolling friction 0.001 and collision
+observations without termination. Independent goal criteria are unchanged;
+observed safety remains false at release impact. See the M8 evidence above.
+
+**Acceptance under this clarified scope met:** at least one recorded headless physical grasp/transfer/release
 completes with independent outcome evidence; failures remain inspectable.
 One demonstration establishes functionality, not an experimental success rate.
 
 ### M9 — Verify and hand off
 
-- [ ] Add focused tests for reset, waypoint failure, bounded control loops,
+- [x] Add focused tests for reset, waypoint failure, bounded control loops,
   successful contact-based grasp/release, and independent negative scoring
   (ball outside bowl or still held). Cover cleanup after a failed phase.
-- [ ] Run the new headless checks and existing offline suite. Run existing
+- [x] Run the new headless checks and existing offline suite. Run existing
   Docker checks when available and report skips honestly; do not change
   containment limits to accommodate an unrelated physical demo.
-- [ ] Provide a checked command for the trusted demo and GUI inspection only
+- [x] Provide a checked command for the trusted demo and GUI inspection only
   after those entry points exist. Record exact passed/failed/unrun checks,
   artifact locations and remaining contact/dynamics limitations.
-- [ ] Update README, HANDOFF, AI_USAGE and CONTRIBUTIONS factually. Preserve
+- [x] Update README, HANDOFF, AI_USAGE and CONTRIBUTIONS factually. Preserve
   existing member attribution; do not claim human review without confirmation.
 
 **Phase done:** licensed/audited assets, reviewed contract, bounded arm/gripper

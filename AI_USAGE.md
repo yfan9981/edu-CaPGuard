@@ -159,3 +159,29 @@ M8 rather than added as placeholders. No human attribution/review is inferred.
 Refactor validation: 97 passed, 16 Docker-dependent tests skipped;
 `git diff --check` passed. Supervised DIRECT check passed in 871 steps;
 local bundle: `runs/m7_a17885eb73a944d6a415f276518e29ea/`.
+
+## 2026-11-05 — M8 handwritten physical example
+
+Codex implemented contact closure, composed grasp/transfer/release,
+independent scoring, supervised artifact output and focused tests. After
+user approval of joint-2 torque 30 N m and flexible action development,
+Codex diagnosed independent-finger drift, added internal finger coupling,
+staged motion and demo-only rolling friction, and retained development
+failures. Collision violations remain recorded separately from task success.
+Headless physical completion was observed; M8 GUI and human source review
+are not claimed. See docs/design/M8_MANIPULATION.md for evidence and limits.
+
+## 2026-11-05 — M9 verification and handoff
+
+Codex inspected milestone coverage, reran offline tests and the supervised
+physical CLI, checked Docker availability, strengthened actual lift-contact
+assertions, and updated the handoff/project records. Docker was unavailable;
+no Docker pass, GUI inspection or human code review is claimed. Scope and
+remaining contact limitations are recorded in docs/design/M9_HANDOFF.md.
+
+### M9 Docker follow-up (2026-11-05)
+
+After the user started Docker, Codex reran the unchanged Docker-enabled suite.
+An initial socket-permission failure was resolved through environment approval;
+117 tests passed without skips. Codex updated the evidence records. No test
+or containment limits were relaxed, and no human code review is inferred.

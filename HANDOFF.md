@@ -189,3 +189,31 @@ implementation or controller/safety parameter change is included.
 Refactor validation: 97 passed, 16 Docker-dependent tests skipped;
 `git diff --check` passed. Supervised DIRECT check passed in 871 steps;
 local bundle: `runs/m7_a17885eb73a944d6a415f276518e29ea/`.
+
+## M8 handwritten physical example (2026-11-05)
+
+Implemented primitives, composed manipulation, independent goal scoring and
+supervised unique run bundles. The user approved flexible action development
+and joint-2 torque 30 N m. The resulting handwritten v2 configuration adds
+internal finger coupling, staged motion and demo-only rolling friction;
+it records collision violations without aborting. Physical task completion
+has been observed, while original v1 safety observations fail at release
+impact. See [M8 evidence](docs/design/M8_MANIPULATION.md); no M8 GUI or human
+source-code review is claimed. Generated policies and M0 remain unchanged.
+
+## M9 completed (2026-11-05)
+
+See [M9 verification](docs/design/M9_HANDOFF.md) for final run evidence,
+commands, test coverage and limitations. The headless handwritten v2 example
+completed in 3093 steps. Full offline suite: 101 passed, 16 Docker checks
+skipped (daemon unavailable). Lift-end actual two-pad contact was added to
+the integration assertions. Task success remains separate from failed v1
+impact-safety observations. M8 GUI inspection and source review are unconfirmed.
+
+### Docker recheck after daemon startup (2026-11-05)
+
+Docker 29.5.3 is available. After environment approval for socket access,
+`CAPGUARD_DOCKER_TESTS=1 .venv/bin/python -m pytest -q -rs` passed all
+117 tests in 41.42 s, with no skips. This supersedes the earlier Docker
+unavailability limitation. The initial sandboxed attempt failed 16 checks
+because socket access was denied; no containment settings were changed.

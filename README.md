@@ -261,3 +261,23 @@ empty-space gripper checks and one approach waypoint. Run
 It writes a unique local `runs/m7_*/` bundle. See
 [the M7 handoff](docs/design/M7_CONTROL.md) for evidence and the optional GUI entry point. The user has manually
 inspected robot appearance and basic environment setup. Physical grasp/transfer/release remains M8 work.
+
+## Physical handwritten ball-in-bowl example (M8)
+
+```sh
+.venv/bin/python -m experiments.run_ball_in_bowl
+# Optional visual inspection:
+.venv/bin/python -m experiments.run_ball_in_bowl --gui
+```
+
+The trusted sequence physically grasps, lifts, transfers and releases the
+ball, then independently checks 120 stable steps inside the bowl. Each run
+prints its unique `runs/m8_...` directory with inputs, flushed trajectory,
+phase events and report. This is separate from the older block-based
+`experiments.run_handwritten` example. The handwritten v2 configuration has
+completed headlessly; original contact-safety observations can still fail at
+release impact. See [M8 evidence and settings](docs/design/M8_MANIPULATION.md).
+
+M9 verification is recorded in [the handoff](docs/design/M9_HANDOFF.md):
+the Docker-enabled full suite passed all 117 tests after daemon startup
+and environment permission approval. Task completion does not imply passing v1 safety observations.
