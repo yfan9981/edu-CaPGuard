@@ -1,0 +1,1607 @@
+{
+  "proposed_structural_exclusions": [
+    [
+      "panda_hand",
+      "panda_leftfinger"
+    ],
+    [
+      "panda_hand",
+      "panda_link7"
+    ],
+    [
+      "panda_hand",
+      "panda_rightfinger"
+    ],
+    [
+      "panda_link0",
+      "panda_link1"
+    ],
+    [
+      "panda_link1",
+      "panda_link2"
+    ],
+    [
+      "panda_link2",
+      "panda_link3"
+    ],
+    [
+      "panda_link3",
+      "panda_link4"
+    ],
+    [
+      "panda_link4",
+      "panda_link5"
+    ],
+    [
+      "panda_link5",
+      "panda_link6"
+    ],
+    [
+      "panda_link6",
+      "panda_link7"
+    ]
+  ],
+  "path_samples": [
+    {
+      "phase": "approach",
+      "samples": [
+        {
+          "fraction": 0.0,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.2553332921428894
+        },
+        {
+          "fraction": 0.05,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.2553332921428894
+        },
+        {
+          "fraction": 0.1,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.1399960048198701,
+          "bowl_min_m": 0.2553332921428894
+        },
+        {
+          "fraction": 0.15,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987007,
+          "bowl_min_m": 0.2553332921428894
+        },
+        {
+          "fraction": 0.2,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987007,
+          "bowl_min_m": 0.2553332921428894
+        },
+        {
+          "fraction": 0.25,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481986998,
+          "bowl_min_m": 0.2553332921428894
+        },
+        {
+          "fraction": 0.3,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.2553332921428894
+        },
+        {
+          "fraction": 0.35,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481986996,
+          "bowl_min_m": 0.2553332921428894
+        },
+        {
+          "fraction": 0.4,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987015,
+          "bowl_min_m": 0.2553332921428894
+        },
+        {
+          "fraction": 0.45,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.2553332921428894
+        },
+        {
+          "fraction": 0.5,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987012,
+          "bowl_min_m": 0.2553332921428894
+        },
+        {
+          "fraction": 0.55,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987004,
+          "bowl_min_m": 0.2553332921428894
+        },
+        {
+          "fraction": 0.6,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987007,
+          "bowl_min_m": 0.24806783278853206
+        },
+        {
+          "fraction": 0.65,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987007,
+          "bowl_min_m": 0.23815861847351208
+        },
+        {
+          "fraction": 0.7,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.22910709642761834
+        },
+        {
+          "fraction": 0.75,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987007,
+          "bowl_min_m": 0.22099625827128808
+        },
+        {
+          "fraction": 0.8,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987012,
+          "bowl_min_m": 0.21389874038071374
+        },
+        {
+          "fraction": 0.85,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481986996,
+          "bowl_min_m": 0.20787220240465443
+        },
+        {
+          "fraction": 0.9,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.20295467356085506
+        },
+        {
+          "fraction": 0.95,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987012,
+          "bowl_min_m": 0.19916051592879497
+        },
+        {
+          "fraction": 1.0,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.19511546568574029
+        }
+      ]
+    },
+    {
+      "phase": "grasp",
+      "samples": [
+        {
+          "fraction": 0.0,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.19511546568574029
+        },
+        {
+          "fraction": 0.05,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987004,
+          "bowl_min_m": 0.18877449521322595
+        },
+        {
+          "fraction": 0.1,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987004,
+          "bowl_min_m": 0.18251295828448466
+        },
+        {
+          "fraction": 0.15,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987012,
+          "bowl_min_m": 0.17635823504160378
+        },
+        {
+          "fraction": 0.2,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481986998,
+          "bowl_min_m": 0.17034041414764514
+        },
+        {
+          "fraction": 0.25,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.16449248567795557
+        },
+        {
+          "fraction": 0.3,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.139891649130314,
+          "bowl_min_m": 0.15885048180395034
+        },
+        {
+          "fraction": 0.35,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13096379951392462,
+          "bowl_min_m": 0.15334457348519398
+        },
+        {
+          "fraction": 0.4,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.12197867864489083,
+          "bowl_min_m": 0.1479658148407204
+        },
+        {
+          "fraction": 0.45,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.11294470269747857,
+          "bowl_min_m": 0.1428979578794402
+        },
+        {
+          "fraction": 0.5,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.10387038218546762,
+          "bowl_min_m": 0.1381884652443291
+        },
+        {
+          "fraction": 0.55,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.09476431548747796,
+          "bowl_min_m": 0.1338868578346833
+        },
+        {
+          "fraction": 0.6,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.08563518227605683,
+          "bowl_min_m": 0.1300435735356278
+        },
+        {
+          "fraction": 0.65,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.07649173683224257,
+          "bowl_min_m": 0.1267083596270287
+        },
+        {
+          "fraction": 0.7,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.06734280122649866,
+          "bowl_min_m": 0.12392820488474066
+        },
+        {
+          "fraction": 0.75,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.05819725834628128,
+          "bowl_min_m": 0.1217449072279218
+        },
+        {
+          "fraction": 0.8,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.04906404475001958,
+          "bowl_min_m": 0.12019248301966907
+        },
+        {
+          "fraction": 0.85,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.03995214332705416,
+          "bowl_min_m": 0.11928195142973222
+        },
+        {
+          "fraction": 0.9,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.030870575743006272,
+          "bowl_min_m": 0.11854950442414776
+        },
+        {
+          "fraction": 0.95,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.021828394650226644,
+          "bowl_min_m": 0.11774927444159292
+        },
+        {
+          "fraction": 1.0,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.012829284747095777,
+          "bowl_min_m": 0.11687216830915247
+        }
+      ]
+    },
+    {
+      "phase": "lift",
+      "samples": [
+        {
+          "fraction": 0.0,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.012829284747095777,
+          "bowl_min_m": 0.11687216830915247
+        },
+        {
+          "fraction": 0.05,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.023519166305073717,
+          "bowl_min_m": 0.11758199062099331
+        },
+        {
+          "fraction": 0.1,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.03437135563155518,
+          "bowl_min_m": 0.11817477161984051
+        },
+        {
+          "fraction": 0.15,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.04537615803421062,
+          "bowl_min_m": 0.11885436691836351
+        },
+        {
+          "fraction": 0.2,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.056518518390115,
+          "bowl_min_m": 0.12054470398280596
+        },
+        {
+          "fraction": 0.25,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.06778344544475078,
+          "bowl_min_m": 0.12333661834077117
+        },
+        {
+          "fraction": 0.3,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.07915604176142779,
+          "bowl_min_m": 0.1271623962574056
+        },
+        {
+          "fraction": 0.35,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.09062153013768912,
+          "bowl_min_m": 0.13193218627649433
+        },
+        {
+          "fraction": 0.4,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.1021652764445794,
+          "bowl_min_m": 0.13754344244639932
+        },
+        {
+          "fraction": 0.45,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.11377280888001888,
+          "bowl_min_m": 0.14388935637076938
+        },
+        {
+          "fraction": 0.5,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.12542983366240032,
+          "bowl_min_m": 0.15084639852230017
+        },
+        {
+          "fraction": 0.55,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13712224722468844,
+          "bowl_min_m": 0.15806220565764723
+        },
+        {
+          "fraction": 0.6,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987012,
+          "bowl_min_m": 0.16571918700419927
+        },
+        {
+          "fraction": 0.65,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.1737716405235935
+        },
+        {
+          "fraction": 0.7,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987007,
+          "bowl_min_m": 0.1821457429594095
+        },
+        {
+          "fraction": 0.75,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987007,
+          "bowl_min_m": 0.19077617048538145
+        },
+        {
+          "fraction": 0.8,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481986998,
+          "bowl_min_m": 0.19803805696219504
+        },
+        {
+          "fraction": 0.85,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.20470112344949185
+        },
+        {
+          "fraction": 0.9,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.21172569297802282
+        },
+        {
+          "fraction": 0.95,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.21905375644001282
+        },
+        {
+          "fraction": 1.0,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.2266315674856592
+        }
+      ]
+    },
+    {
+      "phase": "transfer",
+      "samples": [
+        {
+          "fraction": 0.0,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.2266315674856592
+        },
+        {
+          "fraction": 0.05,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.21648674341081287
+        },
+        {
+          "fraction": 0.1,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.20669567452754498
+        },
+        {
+          "fraction": 0.15,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481986996,
+          "bowl_min_m": 0.19736135760700038
+        },
+        {
+          "fraction": 0.2,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.18859866217708618
+        },
+        {
+          "fraction": 0.25,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987007,
+          "bowl_min_m": 0.18053383439880397
+        },
+        {
+          "fraction": 0.3,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481986996,
+          "bowl_min_m": 0.17330249268081752
+        },
+        {
+          "fraction": 0.35,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.1670454750053115
+        },
+        {
+          "fraction": 0.4,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987007,
+          "bowl_min_m": 0.16190202491623792
+        },
+        {
+          "fraction": 0.45,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987007,
+          "bowl_min_m": 0.15800026185284494
+        },
+        {
+          "fraction": 0.5,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.1554457265564984
+        },
+        {
+          "fraction": 0.55,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.15430984089281416
+        },
+        {
+          "fraction": 0.6,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.15422134567048018
+        },
+        {
+          "fraction": 0.65,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.15425912357426902
+        },
+        {
+          "fraction": 0.7,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987007,
+          "bowl_min_m": 0.15525281664692095
+        },
+        {
+          "fraction": 0.75,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987004,
+          "bowl_min_m": 0.15698879493110218
+        },
+        {
+          "fraction": 0.8,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.15438313779927132
+        },
+        {
+          "fraction": 0.85,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987007,
+          "bowl_min_m": 0.15314755787605525
+        },
+        {
+          "fraction": 0.9,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987007,
+          "bowl_min_m": 0.15264639556006632
+        },
+        {
+          "fraction": 0.95,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987007,
+          "bowl_min_m": 0.1523019299607727
+        },
+        {
+          "fraction": 1.0,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987007,
+          "bowl_min_m": 0.15296463207230798
+        }
+      ]
+    },
+    {
+      "phase": "release",
+      "samples": [
+        {
+          "fraction": 0.0,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987007,
+          "bowl_min_m": 0.152964632072308
+        },
+        {
+          "fraction": 0.05,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987012,
+          "bowl_min_m": 0.1483873720412632
+        },
+        {
+          "fraction": 0.1,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.14381105027093338
+        },
+        {
+          "fraction": 0.15,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.13924699528285428
+        },
+        {
+          "fraction": 0.2,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987004,
+          "bowl_min_m": 0.13469625004715663
+        },
+        {
+          "fraction": 0.25,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.13015987078932648
+        },
+        {
+          "fraction": 0.3,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987004,
+          "bowl_min_m": 0.12563892958855458
+        },
+        {
+          "fraction": 0.35,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987012,
+          "bowl_min_m": 0.12113451748613227
+        },
+        {
+          "fraction": 0.4,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987004,
+          "bowl_min_m": 0.11664774822698841
+        },
+        {
+          "fraction": 0.45,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481986996,
+          "bowl_min_m": 0.1121797627922945
+        },
+        {
+          "fraction": 0.5,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987004,
+          "bowl_min_m": 0.10773173492729048
+        },
+        {
+          "fraction": 0.55,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481986998,
+          "bowl_min_m": 0.10330487793033477
+        },
+        {
+          "fraction": 0.6,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987007,
+          "bowl_min_m": 0.09890045305274255
+        },
+        {
+          "fraction": 0.65,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481986996,
+          "bowl_min_m": 0.0945197799729487
+        },
+        {
+          "fraction": 0.7,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987004,
+          "bowl_min_m": 0.09016424996568206
+        },
+        {
+          "fraction": 0.75,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.0858353426058378
+        },
+        {
+          "fraction": 0.8,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.1399960048198701,
+          "bowl_min_m": 0.08153464715568771
+        },
+        {
+          "fraction": 0.85,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987004,
+          "bowl_min_m": 0.07726389022531528
+        },
+        {
+          "fraction": 0.9,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.1399960048198701,
+          "bowl_min_m": 0.07301714565192254
+        },
+        {
+          "fraction": 0.95,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.06879947850591721
+        },
+        {
+          "fraction": 1.0,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481986998,
+          "bowl_min_m": 0.06462708048028055
+        }
+      ]
+    },
+    {
+      "phase": "retract",
+      "samples": [
+        {
+          "fraction": 0.0,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481986998,
+          "bowl_min_m": 0.06462708048028055
+        },
+        {
+          "fraction": 0.05,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987007,
+          "bowl_min_m": 0.07093912636047553
+        },
+        {
+          "fraction": 0.1,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.1399960048198701,
+          "bowl_min_m": 0.07732438004481655
+        },
+        {
+          "fraction": 0.15,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.08379904762835812
+        },
+        {
+          "fraction": 0.2,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987007,
+          "bowl_min_m": 0.09035625345230477
+        },
+        {
+          "fraction": 0.25,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987007,
+          "bowl_min_m": 0.09698999905094438
+        },
+        {
+          "fraction": 0.3,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987004,
+          "bowl_min_m": 0.10369490830791683
+        },
+        {
+          "fraction": 0.35,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987007,
+          "bowl_min_m": 0.11046605387266609
+        },
+        {
+          "fraction": 0.4,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.11729883640154269
+        },
+        {
+          "fraction": 0.45,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.12418889894498292
+        },
+        {
+          "fraction": 0.5,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.13113206521533247
+        },
+        {
+          "fraction": 0.55,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987004,
+          "bowl_min_m": 0.13812429439345997
+        },
+        {
+          "fraction": 0.6,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.1451616475903149
+        },
+        {
+          "fraction": 0.65,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.1522402626534017
+        },
+        {
+          "fraction": 0.7,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.15935633503614008
+        },
+        {
+          "fraction": 0.75,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987007,
+          "bowl_min_m": 0.16650610313208888
+        },
+        {
+          "fraction": 0.8,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481986996,
+          "bowl_min_m": 0.17368583693888845
+        },
+        {
+          "fraction": 0.85,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481986996,
+          "bowl_min_m": 0.18089182923497787
+        },
+        {
+          "fraction": 0.9,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987,
+          "bowl_min_m": 0.18812038867412254
+        },
+        {
+          "fraction": 0.95,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987007,
+          "bowl_min_m": 0.19536783435967475
+        },
+        {
+          "fraction": 1.0,
+          "nonstructural_self_overlaps": [],
+          "nonbase_table_min_m": 0.13999600481987012,
+          "bowl_min_m": 0.20263049157285457
+        }
+      ]
+    }
+  ],
+  "ball_inside_cavity_distance_m": 0.0010000000000000009,
+  "kind": "static endpoint audit, no physics steps or path guarantee",
+  "query_radius_m": 2,
+  "records": [
+    {
+      "label": "home",
+      "self_overlaps": [
+        {
+          "links": [
+            "panda_link0",
+            "panda_link1"
+          ],
+          "distance_m": -0.0009977209863299248
+        },
+        {
+          "links": [
+            "panda_link1",
+            "panda_link2"
+          ],
+          "distance_m": -0.03423434543856482
+        },
+        {
+          "links": [
+            "panda_link2",
+            "panda_link3"
+          ],
+          "distance_m": -0.0010152206102700281
+        },
+        {
+          "links": [
+            "panda_link3",
+            "panda_link4"
+          ],
+          "distance_m": -0.03606800653696161
+        },
+        {
+          "links": [
+            "panda_link4",
+            "panda_link5"
+          ],
+          "distance_m": -0.006546269605154575
+        },
+        {
+          "links": [
+            "panda_link5",
+            "panda_link6"
+          ],
+          "distance_m": -0.024636596029611543
+        },
+        {
+          "links": [
+            "panda_link6",
+            "panda_link7"
+          ],
+          "distance_m": -0.001212203617568858
+        },
+        {
+          "links": [
+            "panda_link7",
+            "panda_hand"
+          ],
+          "distance_m": -0.025192038108791937
+        },
+        {
+          "links": [
+            "panda_hand",
+            "panda_leftfinger"
+          ],
+          "distance_m": -0.009417700178823879
+        },
+        {
+          "links": [
+            "panda_hand",
+            "panda_rightfinger"
+          ],
+          "distance_m": -0.009409475922336433
+        }
+      ],
+      "table_distances_m": {
+        "panda_link0": -0.0010324928005284156,
+        "panda_link1": 0.13999600481987,
+        "panda_link2": 0.276740473101888,
+        "panda_link3": 0.46209871548639675,
+        "panda_link4": 0.5843548729261481,
+        "panda_link5": 0.6600497109996422,
+        "panda_link6": 0.6594322650459625,
+        "panda_link7": 0.6038042670812508,
+        "panda_hand": 0.5376790612075242,
+        "panda_leftfinger": 0.49139226357044535,
+        "panda_rightfinger": 0.4913922635696081
+      },
+      "bowl_min_distance_m": 0.2553332921428894,
+      "finger_ball_distances_m": [
+        0.46151328245008216,
+        0.4873195996828903
+      ],
+      "finger_gap_m": 0.07278537130093447
+    },
+    {
+      "label": "approach",
+      "self_overlaps": [
+        {
+          "links": [
+            "panda_link0",
+            "panda_link1"
+          ],
+          "distance_m": -0.0009987295380128754
+        },
+        {
+          "links": [
+            "panda_link1",
+            "panda_link2"
+          ],
+          "distance_m": -0.03348690937192846
+        },
+        {
+          "links": [
+            "panda_link2",
+            "panda_link3"
+          ],
+          "distance_m": -0.0010128431597875684
+        },
+        {
+          "links": [
+            "panda_link3",
+            "panda_link4"
+          ],
+          "distance_m": -0.03840136384572149
+        },
+        {
+          "links": [
+            "panda_link4",
+            "panda_link5"
+          ],
+          "distance_m": -0.006546566232957395
+        },
+        {
+          "links": [
+            "panda_link5",
+            "panda_link6"
+          ],
+          "distance_m": -0.026004070460997328
+        },
+        {
+          "links": [
+            "panda_link6",
+            "panda_link7"
+          ],
+          "distance_m": -0.001208382741992563
+        },
+        {
+          "links": [
+            "panda_link7",
+            "panda_hand"
+          ],
+          "distance_m": -0.025192038108792142
+        },
+        {
+          "links": [
+            "panda_hand",
+            "panda_leftfinger"
+          ],
+          "distance_m": -0.009417700178823901
+        },
+        {
+          "links": [
+            "panda_hand",
+            "panda_rightfinger"
+          ],
+          "distance_m": -0.00940947592233641
+        }
+      ],
+      "table_distances_m": {
+        "panda_link0": -0.0010324928005284156,
+        "panda_link1": 0.13999600481987,
+        "panda_link2": 0.2769713865722155,
+        "panda_link3": 0.5157920006504929,
+        "panda_link4": 0.5777624467007542,
+        "panda_link5": 0.35918816633467987,
+        "panda_link6": 0.3598378192249022,
+        "panda_link7": 0.30420941680495417,
+        "panda_hand": 0.23808578089839366,
+        "panda_leftfinger": 0.191798231797713,
+        "panda_rightfinger": 0.19179636454185994
+      },
+      "bowl_min_distance_m": 0.19511546568574029,
+      "finger_ball_distances_m": [
+        0.1549990478365286,
+        0.15501086282293008
+      ],
+      "finger_gap_m": 0.07278537130093442,
+      "target_m": [
+        0.4,
+        -0.15,
+        0.2
+      ],
+      "position_error_m": 8.779423475453988e-05,
+      "within_joint_limits": true
+    },
+    {
+      "label": "grasp",
+      "self_overlaps": [
+        {
+          "links": [
+            "panda_link0",
+            "panda_link1"
+          ],
+          "distance_m": -0.0009999634625045119
+        },
+        {
+          "links": [
+            "panda_link1",
+            "panda_link2"
+          ],
+          "distance_m": -0.03380396326894826
+        },
+        {
+          "links": [
+            "panda_link2",
+            "panda_link3"
+          ],
+          "distance_m": -0.0010142986020769437
+        },
+        {
+          "links": [
+            "panda_link3",
+            "panda_link4"
+          ],
+          "distance_m": -0.038210520882758
+        },
+        {
+          "links": [
+            "panda_link4",
+            "panda_link5"
+          ],
+          "distance_m": -0.006545585133681766
+        },
+        {
+          "links": [
+            "panda_link5",
+            "panda_link6"
+          ],
+          "distance_m": -0.03077648891868665
+        },
+        {
+          "links": [
+            "panda_link6",
+            "panda_link7"
+          ],
+          "distance_m": -0.0012074571223859233
+        },
+        {
+          "links": [
+            "panda_link7",
+            "panda_hand"
+          ],
+          "distance_m": -0.02519203810879209
+        },
+        {
+          "links": [
+            "panda_hand",
+            "panda_leftfinger"
+          ],
+          "distance_m": -0.009417700178823896
+        },
+        {
+          "links": [
+            "panda_hand",
+            "panda_rightfinger"
+          ],
+          "distance_m": -0.009409475922336425
+        }
+      ],
+      "table_distances_m": {
+        "panda_link0": -0.0010324928005284156,
+        "panda_link1": 0.13999600481987,
+        "panda_link2": 0.27702401792938314,
+        "panda_link3": 0.49314971893935455,
+        "panda_link4": 0.4781809879245995,
+        "panda_link5": 0.1798156390225643,
+        "panda_link6": 0.1808747366574604,
+        "panda_link7": 0.12524287260745146,
+        "panda_hand": 0.05912320565089074,
+        "panda_leftfinger": 0.012834675643336265,
+        "panda_rightfinger": 0.012829284747095777
+      },
+      "bowl_min_distance_m": 0.11687216830915247,
+      "finger_ball_distances_m": [
+        0.016372735763583997,
+        0.01645301350605734
+      ],
+      "finger_gap_m": 0.07278537130093443,
+      "target_m": [
+        0.4,
+        -0.15,
+        0.021
+      ],
+      "position_error_m": 9.264681286456907e-05,
+      "within_joint_limits": true
+    },
+    {
+      "label": "lift",
+      "self_overlaps": [
+        {
+          "links": [
+            "panda_link0",
+            "panda_link1"
+          ],
+          "distance_m": -0.0009999484785907055
+        },
+        {
+          "links": [
+            "panda_link1",
+            "panda_link2"
+          ],
+          "distance_m": -0.033578809605823726
+        },
+        {
+          "links": [
+            "panda_link2",
+            "panda_link3"
+          ],
+          "distance_m": -0.0010139021471127258
+        },
+        {
+          "links": [
+            "panda_link3",
+            "panda_link4"
+          ],
+          "distance_m": -0.03796642746632235
+        },
+        {
+          "links": [
+            "panda_link4",
+            "panda_link5"
+          ],
+          "distance_m": -0.006546482632979703
+        },
+        {
+          "links": [
+            "panda_link5",
+            "panda_link6"
+          ],
+          "distance_m": -0.025215700611662825
+        },
+        {
+          "links": [
+            "panda_link6",
+            "panda_link7"
+          ],
+          "distance_m": -0.0012083189226795004
+        },
+        {
+          "links": [
+            "panda_link7",
+            "panda_hand"
+          ],
+          "distance_m": -0.025192038108792107
+        },
+        {
+          "links": [
+            "panda_hand",
+            "panda_leftfinger"
+          ],
+          "distance_m": -0.00941770017882382
+        },
+        {
+          "links": [
+            "panda_hand",
+            "panda_rightfinger"
+          ],
+          "distance_m": -0.009409475922336354
+        }
+      ],
+      "table_distances_m": {
+        "panda_link0": -0.0010324928005284156,
+        "panda_link1": 0.13999600481987,
+        "panda_link2": 0.27703403349631484,
+        "panda_link3": 0.5064613502568989,
+        "panda_link4": 0.5952115749280292,
+        "panda_link5": 0.40918803265218523,
+        "panda_link6": 0.4097598914511155,
+        "panda_link7": 0.35413173259442776,
+        "panda_hand": 0.28800589380916497,
+        "panda_leftfinger": 0.2417195145042569,
+        "panda_rightfinger": 0.24172041757047769
+      },
+      "bowl_min_distance_m": 0.2266315674856592,
+      "finger_ball_distances_m": [
+        0.20403569434465005,
+        0.20402766201782405
+      ],
+      "finger_gap_m": 0.07278537130093445,
+      "target_m": [
+        0.4,
+        -0.15,
+        0.25
+      ],
+      "position_error_m": 8.520652410992771e-05,
+      "within_joint_limits": true
+    },
+    {
+      "label": "transfer",
+      "self_overlaps": [
+        {
+          "links": [
+            "panda_link0",
+            "panda_link1"
+          ],
+          "distance_m": -0.000996885210121878
+        },
+        {
+          "links": [
+            "panda_link1",
+            "panda_link2"
+          ],
+          "distance_m": -0.033586123101621145
+        },
+        {
+          "links": [
+            "panda_link2",
+            "panda_link3"
+          ],
+          "distance_m": -0.001018707698307517
+        },
+        {
+          "links": [
+            "panda_link3",
+            "panda_link4"
+          ],
+          "distance_m": -0.037963784900464925
+        },
+        {
+          "links": [
+            "panda_link4",
+            "panda_link5"
+          ],
+          "distance_m": -0.006545886908217791
+        },
+        {
+          "links": [
+            "panda_link5",
+            "panda_link6"
+          ],
+          "distance_m": -0.02520163321805996
+        },
+        {
+          "links": [
+            "panda_link6",
+            "panda_link7"
+          ],
+          "distance_m": -0.0012155082678671522
+        },
+        {
+          "links": [
+            "panda_link7",
+            "panda_hand"
+          ],
+          "distance_m": -0.02519203810879207
+        },
+        {
+          "links": [
+            "panda_hand",
+            "panda_leftfinger"
+          ],
+          "distance_m": -0.009417700178823927
+        },
+        {
+          "links": [
+            "panda_hand",
+            "panda_rightfinger"
+          ],
+          "distance_m": -0.009409475922336418
+        }
+      ],
+      "table_distances_m": {
+        "panda_link0": -0.0010324928005284156,
+        "panda_link1": 0.13999600481987007,
+        "panda_link2": 0.27700223493409626,
+        "panda_link3": 0.5056669982644671,
+        "panda_link4": 0.594555997309755,
+        "panda_link5": 0.40924535265220885,
+        "panda_link6": 0.4098139688388095,
+        "panda_link7": 0.3541869070803821,
+        "panda_hand": 0.28806011282659894,
+        "panda_leftfinger": 0.24177387904265557,
+        "panda_rightfinger": 0.24177551231991487
+      },
+      "bowl_min_distance_m": 0.15296463207230798,
+      "finger_ball_distances_m": [
+        0.31184605803918136,
+        0.38284456741571204
+      ],
+      "finger_gap_m": 0.07278537130093446,
+      "target_m": [
+        0.4,
+        0.15,
+        0.25
+      ],
+      "position_error_m": 8.592850067272345e-05,
+      "within_joint_limits": true
+    },
+    {
+      "label": "release",
+      "self_overlaps": [
+        {
+          "links": [
+            "panda_link0",
+            "panda_link1"
+          ],
+          "distance_m": -0.000997220536397433
+        },
+        {
+          "links": [
+            "panda_link1",
+            "panda_link2"
+          ],
+          "distance_m": -0.03338572932436458
+        },
+        {
+          "links": [
+            "panda_link2",
+            "panda_link3"
+          ],
+          "distance_m": -0.0010190042892624833
+        },
+        {
+          "links": [
+            "panda_link3",
+            "panda_link4"
+          ],
+          "distance_m": -0.038607015980210296
+        },
+        {
+          "links": [
+            "panda_link4",
+            "panda_link5"
+          ],
+          "distance_m": -0.006546134442970311
+        },
+        {
+          "links": [
+            "panda_link5",
+            "panda_link6"
+          ],
+          "distance_m": -0.02672507501767039
+        },
+        {
+          "links": [
+            "panda_link6",
+            "panda_link7"
+          ],
+          "distance_m": -0.0012162094463242018
+        },
+        {
+          "links": [
+            "panda_link7",
+            "panda_hand"
+          ],
+          "distance_m": -0.02519203810879203
+        },
+        {
+          "links": [
+            "panda_hand",
+            "panda_leftfinger"
+          ],
+          "distance_m": -0.009417700178823868
+        },
+        {
+          "links": [
+            "panda_hand",
+            "panda_rightfinger"
+          ],
+          "distance_m": -0.009409475922336378
+        }
+      ],
+      "table_distances_m": {
+        "panda_link0": -0.0010324928005284156,
+        "panda_link1": 0.13999600481986998,
+        "panda_link2": 0.27673074964915845,
+        "panda_link3": 0.5234932555949339,
+        "panda_link4": 0.5619569341131903,
+        "panda_link5": 0.3192372509631423,
+        "panda_link6": 0.3198496324024399,
+        "panda_link7": 0.26422252712124,
+        "panda_hand": 0.19809509449384663,
+        "panda_leftfinger": 0.15180941366188094,
+        "panda_rightfinger": 0.15181212845441988
+      },
+      "bowl_min_distance_m": 0.06462708048028055,
+      "finger_ball_distances_m": [
+        0.26001948545903314,
+        0.34128950540159514
+      ],
+      "finger_gap_m": 0.07278537130093442,
+      "target_m": [
+        0.4,
+        0.15,
+        0.16
+      ],
+      "position_error_m": 9.124933851800157e-05,
+      "within_joint_limits": true,
+      "opening_samples": [
+        {
+          "joint_m": 0,
+          "finger_bottom_z_m": [
+            0.14880989529924687,
+            0.1488105959050529
+          ],
+          "finger_bowl_distance_m": [
+            0.0833426574371316,
+            0.08339329847954959
+          ]
+        },
+        {
+          "joint_m": 0.01,
+          "finger_bottom_z_m": [
+            0.14880962863879588,
+            0.14881086256550388
+          ],
+          "finger_bowl_distance_m": [
+            0.07705640702530513,
+            0.07710196717960549
+          ]
+        },
+        {
+          "joint_m": 0.02,
+          "finger_bottom_z_m": [
+            0.14880936197834493,
+            0.14881112922595482
+          ],
+          "finger_bowl_distance_m": [
+            0.07159661544568233,
+            0.07163577254391469
+          ]
+        },
+        {
+          "joint_m": 0.03,
+          "finger_bottom_z_m": [
+            0.148809095317894,
+            0.1488113958864058
+          ],
+          "finger_bowl_distance_m": [
+            0.06715929524191526,
+            0.06719055415723098
+          ]
+        },
+        {
+          "joint_m": 0.0375,
+          "finger_bottom_z_m": [
+            0.14880889532255576,
+            0.148811595881744
+          ],
+          "finger_bowl_distance_m": [
+            0.06462708048028055,
+            0.06465142252354565
+          ]
+        },
+        {
+          "joint_m": 0.04,
+          "finger_bottom_z_m": [
+            0.148808828657443,
+            0.14881166254685677
+          ],
+          "finger_bowl_distance_m": [
+            0.06395115185989528,
+            0.06397301396040735
+          ]
+        }
+      ]
+    },
+    {
+      "label": "retract",
+      "self_overlaps": [
+        {
+          "links": [
+            "panda_link0",
+            "panda_link1"
+          ],
+          "distance_m": -0.0009968466878812138
+        },
+        {
+          "links": [
+            "panda_link1",
+            "panda_link2"
+          ],
+          "distance_m": -0.03365065839614615
+        },
+        {
+          "links": [
+            "panda_link2",
+            "panda_link3"
+          ],
+          "distance_m": -0.0010184386036203778
+        },
+        {
+          "links": [
+            "panda_link3",
+            "panda_link4"
+          ],
+          "distance_m": -0.03739375248189068
+        },
+        {
+          "links": [
+            "panda_link4",
+            "panda_link5"
+          ],
+          "distance_m": -0.006545859394116808
+        },
+        {
+          "links": [
+            "panda_link5",
+            "panda_link6"
+          ],
+          "distance_m": -0.02483686862242986
+        },
+        {
+          "links": [
+            "panda_link6",
+            "panda_link7"
+          ],
+          "distance_m": -0.0012153790150420793
+        },
+        {
+          "links": [
+            "panda_link7",
+            "panda_hand"
+          ],
+          "distance_m": -0.02519203810879206
+        },
+        {
+          "links": [
+            "panda_hand",
+            "panda_leftfinger"
+          ],
+          "distance_m": -0.009417700178823887
+        },
+        {
+          "links": [
+            "panda_hand",
+            "panda_rightfinger"
+          ],
+          "distance_m": -0.00940947592233639
+        }
+      ],
+      "table_distances_m": {
+        "panda_link0": -0.0010324928005284156,
+        "panda_link1": 0.13999600481987012,
+        "panda_link2": 0.2768587104471575,
+        "panda_link3": 0.4970003384005517,
+        "panda_link4": 0.6014439889959411,
+        "panda_link5": 0.4598132634131454,
+        "panda_link6": 0.45977152880333194,
+        "panda_link7": 0.4041427276090392,
+        "panda_hand": 0.33801882608964856,
+        "panda_leftfinger": 0.2917315890696497,
+        "panda_rightfinger": 0.29173027864050166
+      },
+      "bowl_min_distance_m": 0.20263049157285457,
+      "finger_ball_distances_m": [
+        0.3470721122575178,
+        0.41236553890432
+      ],
+      "finger_gap_m": 0.07278537130093446,
+      "target_m": [
+        0.4,
+        0.15,
+        0.3
+      ],
+      "position_error_m": 8.836210521048501e-05,
+      "within_joint_limits": true
+    }
+  ],
+  "ball_table_distance_m": 0.0009999999999999974,
+  "ball_bowl_distance_m": 0.19999999999999998
+}

@@ -110,7 +110,7 @@ Do not invent member attribution, completed reviews, or test results.
 
 ## M2 update (2026-11-04)
 
-TASK.md and docs/design/M2_EXECUTION.md now describe the implemented common
+[TASK_M0_to_M5.md](docs/tasks/TASK_M0_to_M5.md) and docs/design/M2_EXECUTION.md now describe the implemented common
 execution controls. Docker isolation/resource probes and contained policy
 integration have passed locally. Earlier open-decision/status paragraphs are
 historical. No model provider, experimental verifier, repair or replay exists;
@@ -121,7 +121,7 @@ M3 is next. AI implementation assistance is recorded in AI_USAGE.md.
 The fixed single-turn pipeline and offline fake now run end to end through M2
 controls. A DeepSeek HTTP client is implemented and mock-tested against the
 current documented contract, but real/paid integration remains unverified.
-The CLI defaults to fake mode and does not read credentials. TASK.md and
+The CLI defaults to fake mode and does not read credentials. [TASK_M0_to_M5.md](docs/tasks/TASK_M0_to_M5.md) and
 docs/design/M3_GENERATION.md contain commands, local smoke artifacts and
 limitations. M4 manifest/event completion and replay are next; experimental
 verification and repair remain deferred. AI assistance is recorded separately.
@@ -135,3 +135,57 @@ and known limitations; docs/design/M4_ARTIFACTS.md documents the schema and
 replay contract. No live DeepSeek integration, GUI inspection, experimental
 verifier, repair or final benchmark/evaluation is claimed. Prior status
 paragraphs are historical. AI assistance is recorded separately.
+
+## Phase transition (2026-11-05)
+
+The user marked initialization and scene setup complete and requested a
+physical UR5e/Robotiq ball-in-bowl development phase. The previous task plan is
+archived at [docs/tasks/TASK_M0_to_M5.md](docs/tasks/TASK_M0_to_M5.md);
+[TASK.md](TASK.md) now contains the M6–M9 draft for review. Robot loading/control
+scripts belong in the user-created `hardwares/` directory. No physical robot
+implementation or asset download was performed during this planning update.
+Exact physical/safety semantics require M6 review. Existing offline baseline
+behavior is preserved; live API and GUI checks remain unverified. AI usage and
+contribution summaries have been updated without adding human attribution.
+
+## M6 acceptance (2026-11-05)
+
+M6 is complete following the user's explicit acceptance of the final review
+table. Start M7 from [the accepted physical contract](docs/design/M6_PHYSICAL_CONTRACT.md)
+and [review evidence](docs/design/M6_SCENE_REVIEW.md). The selected robot is
+bundled Panda; native sphere and orange five-box cavity replace original-paper
+objects. Latest checks were 93 passed, 16 skipped, plus clean diff checks.
+This acceptance update changes documentation only; those tests were not rerun.
+M7 loaded control/reset and M8 physical grasp/release remain outstanding.
+
+## M7 control handoff (2026-11-05)
+
+M7 headless initialization, repeated settled resets, empty-space gripper
+movement and one bounded approach waypoint now pass at the approved settings.
+See [M7_CONTROL.md](docs/design/M7_CONTROL.md) for commands, retained evidence,
+limits and unperformed checks. Offline suite: 97 passed, 16 skipped (Docker daemon unavailable).
+The user subsequently confirmed GUI inspection of robot appearance and basic
+environment setup. Physical grasp remains unverified; M8 is next. Existing uncommitted M6 work
+was preserved. No commit/push or human source-code review is claimed.
+
+## M8 function organization (2026-11-05)
+
+The user designated `softwares/primitives/` for basic robot actions and
+`softwares/tools/` for composed functions, including composition of other
+tools, to model hierarchical functions. M8 will use ordinary trusted
+handwritten functions in these directories; low-level robot support remains
+in `hardwares/`. See `softwares/README.md` and TASK.md. This planning update
+does not implement M8 or add model-generated helpers.
+
+## Action-layer refactor (2026-11-05)
+
+Bounded M7 waypoint/aperture loops now reside in
+`softwares/primitives/motion.py` and `gripper.py`. Hardware retains loading,
+IK, pose queries and motor commands. Runner/test imports and source-hash
+coverage were updated. `softwares/README.md` defines dependency direction
+and separates action completion from independent task scoring. No M8 tool
+implementation or controller/safety parameter change is included.
+
+Refactor validation: 97 passed, 16 Docker-dependent tests skipped;
+`git diff --check` passed. Supervised DIRECT check passed in 871 steps;
+local bundle: `runs/m7_a17885eb73a944d6a415f276518e29ea/`.

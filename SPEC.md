@@ -175,3 +175,54 @@ tolerance-based final state/outcome comparisons in a new run. Original candidate
 and runs are preserved. No verifier, repair, benchmark or safety semantics
 changed. The [review handoff](docs/design/M4_M5_HANDOFF.md) records the actual
 checks, examples, AI assistance and unverified live/GUI work.
+
+## 12. M6 physical-demo partial review (2026-11-05)
+
+The user approved the trusted single-scene physical ball-in-bowl scope, an
+orange square cavity container, and the independent success/safety rules in
+[M6 contract draft 1](docs/design/M6_PHYSICAL_CONTRACT.md). Accepted rules
+include full-ball containment and final stable release, observed lift/transport,
+expected contact penetration no greater than 1 mm, and prohibition of other
+robot/environment or non-excluded self collisions. Detailed predicates, exact
+boundaries and observation windows are in that contract's accepted rules
+section. These apply only to the new physical demo; M0 and the existing
+experimental pipeline retain their existing semantics.
+
+Asset choice is conditional on demonstrated PyBullet support. MJCF format
+recognition alone is insufficient. Asset provenance, conversion, tool transforms,
+collision geometry and remaining control/dynamics proposals are still open.
+This partial design approval does not establish M6 completion, physical success,
+a final benchmark, or human code review.
+
+### Selected equivalent robot route (2026-11-05)
+
+The user subsequently authorized equivalent robot models, prioritizing native
+PyBullet support. The bundled Franka Panda arm and parallel gripper are
+selected based on [the local asset assessment](docs/design/M6_PANDA_ASSESSMENT.md).
+Contract draft 2 replaces only robot-specific engineering proposals; the
+accepted draft-1 success/safety rules and orange container remain in force.
+Native loading, finger operation and endpoint IK/FK are demonstrated; physical
+grasping and scene trajectory safety are not. M6 numerical review remains open.
+
+### Scene asset selection principle (2026-11-05)
+
+The user extended this preference to balls, containers and other scene objects:
+inspect PyBullet-bundled or demonstrably compatible assets first. Prioritize
+an actionable simulation experiment with similar design and concepts over
+one-to-one paper reproduction. Simple local geometry remains appropriate when
+it best fits the task. Asset adoption still requires provenance/license and
+geometry/compatibility checks. The orange square cavity requirement, accepted
+success/safety rules and research evaluation protocol are unchanged.
+
+### M6 final acceptance (2026-11-05)
+
+The user accepted the final review table, completing M6. The normative starting
+contract is [physical_ball_in_bowl_v1](docs/design/M6_PHYSICAL_CONTRACT.md),
+including the [final review table](docs/design/M6_SCENE_REVIEW.md). This
+supersedes the pending M6 approval statements above. It accepts the selected
+Panda/native-object route, ten named structural self exclusions, fixed support
+exceptions, frames/geometry/dynamics, control gains/caps, tolerances and budgets.
+These are fixed starting settings for M7 implementation and validation.
+No loaded-control, contact-grasp or continuous collision-safety guarantee follows
+from the static evidence. M0 semantics, containment and evaluation protocol
+remain unchanged. Subsequent safety/geometry/limit changes require review.

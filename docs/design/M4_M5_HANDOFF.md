@@ -80,7 +80,7 @@ makes a live model call.
 ## Remaining limits and next step
 
 - No real DeepSeek request was authorized or attempted. Account/endpoint/model,
-  paid usage and live generation behavior are unverified. TASK.md requires a
+  paid usage and live generation behavior are unverified. [TASK_M0_to_M5.md](../tasks/TASK_M0_to_M5.md) requires a
   separate paid-call opt-in; the presence of `.env` does not authorize it.
 - GUI inspection was not run. Only the trusted handwritten CLI exposes `--gui`;
   source execution and replay are headless.

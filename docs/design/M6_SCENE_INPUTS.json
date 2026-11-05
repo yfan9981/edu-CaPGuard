@@ -1,0 +1,23 @@
+{
+  "source_distribution": "pybullet==3.2.7 (uv.lock)",
+  "purpose": "Inspect bundled object candidates before selecting procedural shapes",
+  "files": [
+    {
+      "path": "sphere_small.urdf",
+      "sha256": "c08647ed299b9c458639f802360b92e9953b49fb361118c04b21520d6ced31c6"
+    },
+    {
+      "path": "sphere2.urdf",
+      "sha256": "f2c1d69f72f0d679608e4e623eca35f6e239eb210ccb3a0863625fc9b8848ed0"
+    },
+    {
+      "path": "tray/traybox.urdf",
+      "sha256": "c022a2ff20a4376e45f3736e6e081b0738559534321695d5856b61ebbe596995"
+    },
+    {
+      "path": "tray/tray.urdf",
+      "sha256": "3660b2ed2d63d2175a3ee1c734d7060a6495d6a92cf5411ec38e29bfaf0df271"
+    }
+  ],
+  "probe_sha256": "b0d0452fc7c1245e425fb9b433e7d34e3b226266a0c21e7ea4e33e591a1f3be4"
+}

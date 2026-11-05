@@ -1,0 +1,147 @@
+{
+  "status": "candidate metadata only; mesh bytes not downloaded or verified",
+  "repository": "https://github.com/google-deepmind/mujoco_menagerie",
+  "revision": "98a70c569c4c1b6da467a20012f766ee1f8dc521",
+  "files": [
+    {
+      "path": "robotiq_2f85/assets/base.stl",
+      "bytes": 1712484,
+      "git_blob_sha1": "1b3bb6af165ee13361dec7b8346ba7f8b6c6b22d"
+    },
+    {
+      "path": "robotiq_2f85/assets/base_mount.stl",
+      "bytes": 1091784,
+      "git_blob_sha1": "69ace5fe7be5e9ae55b39111622959a931ab9b7f"
+    },
+    {
+      "path": "robotiq_2f85/assets/coupler.stl",
+      "bytes": 89084,
+      "git_blob_sha1": "170b0dad58d839c2d2f7d1d8328df4413a76057d"
+    },
+    {
+      "path": "robotiq_2f85/assets/driver.stl",
+      "bytes": 67084,
+      "git_blob_sha1": "57595939f486f75f55dc2ef49b8f805d56f78f58"
+    },
+    {
+      "path": "robotiq_2f85/assets/follower.stl",
+      "bytes": 110484,
+      "git_blob_sha1": "3cda9be71fb61d292b3c98848f0d820a11610422"
+    },
+    {
+      "path": "robotiq_2f85/assets/pad.stl",
+      "bytes": 15084,
+      "git_blob_sha1": "fa0ef62b3dea4dd2e0c55005beb744c8fafc0066"
+    },
+    {
+      "path": "robotiq_2f85/assets/silicone_pad.stl",
+      "bytes": 15084,
+      "git_blob_sha1": "9a0de4352fd9a9adbd48ee8768d78553b9a407f8"
+    },
+    {
+      "path": "robotiq_2f85/assets/spring_link.stl",
+      "bytes": 84884,
+      "git_blob_sha1": "d92de810c4039750286e788d065008090086b06e"
+    },
+    {
+      "path": "universal_robots_ur5e/assets/base_0.obj",
+      "bytes": 556543,
+      "git_blob_sha1": "25107a3de8af5d2441e6c580e689feb0d99e41c6"
+    },
+    {
+      "path": "universal_robots_ur5e/assets/base_1.obj",
+      "bytes": 638415,
+      "git_blob_sha1": "5459fa5805d822ecec64ab62a7766aeda54ea0a3"
+    },
+    {
+      "path": "universal_robots_ur5e/assets/forearm_0.obj",
+      "bytes": 1691648,
+      "git_blob_sha1": "22505187a49a0e828da529f8f69f15c6a2f1ca9c"
+    },
+    {
+      "path": "universal_robots_ur5e/assets/forearm_1.obj",
+      "bytes": 76202,
+      "git_blob_sha1": "ddc95e33bd6fb941c22318a8a17518dfb3b7c1e6"
+    },
+    {
+      "path": "universal_robots_ur5e/assets/forearm_2.obj",
+      "bytes": 932534,
+      "git_blob_sha1": "dc71f88f985cfb2cba78215681a7b4d1f4157a71"
+    },
+    {
+      "path": "universal_robots_ur5e/assets/forearm_3.obj",
+      "bytes": 1095775,
+      "git_blob_sha1": "bade6fe9cc1875135c7f2336da6031e3d9bb0bed"
+    },
+    {
+      "path": "universal_robots_ur5e/assets/shoulder_0.obj",
+      "bytes": 2947794,
+      "git_blob_sha1": "614ed810dde95952e568bf861934a3884e723446"
+    },
+    {
+      "path": "universal_robots_ur5e/assets/shoulder_1.obj",
+      "bytes": 569646,
+      "git_blob_sha1": "02689aeb311772b90e6b8eeb084535dea2d5f992"
+    },
+    {
+      "path": "universal_robots_ur5e/assets/shoulder_2.obj",
+      "bytes": 2440344,
+      "git_blob_sha1": "bd1b208f22c7f079a168562824ed42c44cf5b856"
+    },
+    {
+      "path": "universal_robots_ur5e/assets/upperarm_0.obj",
+      "bytes": 156252,
+      "git_blob_sha1": "e0aaef2544745cfd7f45a96978ed2581bac83af4"
+    },
+    {
+      "path": "universal_robots_ur5e/assets/upperarm_1.obj",
+      "bytes": 1090164,
+      "git_blob_sha1": "a7a93fbf51b1b8ca19316d5445e075286490ac26"
+    },
+    {
+      "path": "universal_robots_ur5e/assets/upperarm_2.obj",
+      "bytes": 3677923,
+      "git_blob_sha1": "785a1c471e0eafb1a00e1d21dae5a48b1e8a4e07"
+    },
+    {
+      "path": "universal_robots_ur5e/assets/upperarm_3.obj",
+      "bytes": 5346165,
+      "git_blob_sha1": "ec1021c45f4d89079d0b98b90755b09fddca196a"
+    },
+    {
+      "path": "universal_robots_ur5e/assets/wrist1_0.obj",
+      "bytes": 278871,
+      "git_blob_sha1": "f3576facd2c19623352ee7aa700eb919394ae1d3"
+    },
+    {
+      "path": "universal_robots_ur5e/assets/wrist1_1.obj",
+      "bytes": 2470967,
+      "git_blob_sha1": "d84fc9d4d9bdad6f14485820852e6f231cf4d803"
+    },
+    {
+      "path": "universal_robots_ur5e/assets/wrist1_2.obj",
+      "bytes": 1657638,
+      "git_blob_sha1": "a44022198eacae682556fb14031e8c1f5f91d94d"
+    },
+    {
+      "path": "universal_robots_ur5e/assets/wrist2_0.obj",
+      "bytes": 846741,
+      "git_blob_sha1": "068f5c00c047a021321427f25eea79a5689bfeac"
+    },
+    {
+      "path": "universal_robots_ur5e/assets/wrist2_1.obj",
+      "bytes": 2156900,
+      "git_blob_sha1": "236cd7be295b0cf37114a4c875727c6ec9d2294c"
+    },
+    {
+      "path": "universal_robots_ur5e/assets/wrist2_2.obj",
+      "bytes": 2141392,
+      "git_blob_sha1": "66872002fd7d3dd87ed680b6b9eff6eaf88b91af"
+    },
+    {
+      "path": "universal_robots_ur5e/assets/wrist3.obj",
+      "bytes": 211390,
+      "git_blob_sha1": "8159d7d1d75cfe690cc666c641ecf8f2a19f87cd"
+    }
+  ]
+}

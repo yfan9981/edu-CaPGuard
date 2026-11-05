@@ -252,3 +252,12 @@ tolerances and outcome/status separately. GUI can be selected only on the
 trusted handwritten runner with `--gui`; GUI inspection has not been run. The
 MVP remains object relocation with strict penetration scoring and unverified
 live API integration. No final benchmark was frozen or evaluated.
+
+## Physical robot development check (M7)
+
+The separate trusted Panda scene now supports bounded initialization, settling,
+empty-space gripper checks and one approach waypoint. Run
+`.venv/bin/python -m experiments.run_robot_check` from the repository root.
+It writes a unique local `runs/m7_*/` bundle. See
+[the M7 handoff](docs/design/M7_CONTROL.md) for evidence and the optional GUI entry point. The user has manually
+inspected robot appearance and basic environment setup. Physical grasp/transfer/release remains M8 work.
