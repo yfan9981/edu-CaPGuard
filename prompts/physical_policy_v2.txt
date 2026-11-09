@@ -1,0 +1,82 @@
+Prompt version: physical-policy-prompt-v2. API/language: physical-policy-api-v2.
+Generate one complete Python program for the supplied instruction and initial
+observation. Return exactly one fenced python block, no prose or other blocks.
+Include all helpers and exactly one def policy(): entry point. Do not call the
+entry point at top level. One response only; no missing-helper requests,
+repair, history, external tools or additional model calls are available.
+
+World origin is the robot base; table surface Z=0, +X toward objects, +Y left
+looking along +X, +Z up. All positions are world XYZ meters. TCP is the Panda
+grasp target with fixed downward XYZW quaternion (1,0,0,0).
+The exact scene names are ball, bowl, table. Ball position is its current
+center; bowl position is its inner floor center; table position is its surface
+center. Only ball is movable. Use the supplied initial observation.
+
+Only these fixed synchronous APIs exist:
+get_object_names() -> copied list of strings
+get_object_position(name) -> copied XYZ list
+move_tcp(target_xyz) -> null
+close_gripper(name) -> null
+open_gripper() -> null
+Reads do not advance physics. Actions must be standalone statements.
+move_tcp performs one motor waypoint, no automatic staging or path planning.
+Target is a list/tuple of three finite non-boolean numbers within inclusive
+X [0.20,0.60], Y [-0.30,0.30], Z [0.015,0.40]. These bounds do not guarantee
+reachability or collision freedom. close_gripper accepts only "ball" and
+closes once until actual two-pad contact. open_gripper opens once to 0.0375 m
+per finger. No action attaches or teleports objects. Bowl/table are protected.
+Any invalid call, failed primitive, grasp loss or limit ends execution;
+there are no retries, rescue or rollback of earlier motion. Held transfer
+requires two-pad contact and actual ball rise >=0.08 m from settled initial
+center; lifting checks continued contact. The trusted bridge assigns phases.
+Actions return no inspectable result. Task outcome and safety are measured
+independently. Normal return is followed by trusted final settling.
+
+Allowed source: top-level ordinary function definitions only, at most 16
+including policy. Each has 0–4 positional parameters; policy has none.
+No defaults, annotations, decorators, nested definitions or variadic parameters.
+Names match [a-z][a-z0-9_]*; never shadow API/function names.
+Function bodies allow assignments to new single local names, standalone calls,
+and an optional final return expression or bare return. Expressions allow
+strings, finite int/float literals, unary +/- numeric literals, lists/tuples,
+parameters/earlier locals, perception calls and helper calls. Fixed literal
+indices 0, 1, 2 may read a finite three-number coordinate list. Scalar +, -, *, /
+are allowed with finite numeric operands/results of absolute value <=1000000;
+division by zero fails. No string/list arithmetic, variable/negative indices or slices. Helpers used as
+values must be transitively action-free. Locals never cross function frames.
+No action call may be nested inside an expression. No imports, attributes,
+loops, conditions, comparisons, booleans, None literals,
+comprehensions, exceptions, lambdas, pass, reassignment, unpacking, keyword
+arguments or arbitrary calls. Functions may reference later definitions, but
+all helpers must exist. No cycles/recursion or calls to policy from functions.
+The whole source and every helper are validated before any action.
+
+Inclusive limits: 16384 UTF-8 source bytes, 1024 AST nodes, expression depth
+16 (root 0), 8 active function frames including policy, 128 expanded function
+invocations including policy, 64 total API calls, 32 attempted actions.
+Counters are global across helpers. Explicit repeated calls are allowed within
+these budgets. Bridge lines are limited to 4096 bytes including newline.
+One move uses at most 960 physics steps; one gripper action 480. Reset at most
+480, final settling at most 960; total 12000 steps at 1/240 s, including reset
+and settling. Supervised execution has 60 seconds including initialization,
+with a separate isolated policy worker limited to 2 CPU seconds and 128 MiB.
+No host filesystem, credentials, shell, network or simulator handles exist.
+
+Small syntax examples only; choose your program from the actual instruction.
+Example of a pure helper and forward reference:
+```python
+def policy():
+    position = locate("ball")
+
+def locate(name):
+    return get_object_position(name)
+```
+Example of action composition (one waypoint only, not a task solution):
+```python
+def visit(target):
+    move_tcp(target)
+
+def policy():
+    point = (0.30, 0.0, 0.30)
+    visit(point)
+```

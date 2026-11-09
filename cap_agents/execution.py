@@ -105,14 +105,30 @@ def execute_policy(source: str, *, expected_initial: dict | None = None,
     Language rejection has no live actions. Runtime failure does not roll back.
     Infrastructure errors may leave final state unknown. No model access occurs.
     """
-    record = dict(controls=CONTROL_VERSION, image=IMAGE, status='language_rejected', trace=[])
+    return _execute_policy(source, expected_initial=expected_initial, event_sink=event_sink,
+                           validator=validate_source, simulator_target=_simulator,
+                           worker_path=Path(__file__).with_name('policy_worker.py'),
+                           wall_seconds=10, controls=CONTROL_VERSION, request_validator=validate_request,
+                           same_initial=_same_initial_state)
+
+
+def _execute_policy(source: str, *, expected_initial: dict | None,
+                    event_sink: Callable[[dict], None] | None,
+                    validator: Callable[[str], object],
+                    simulator_target: Callable[[object], None], worker_path: Path,
+                    wall_seconds: float, controls: str,
+                    same_initial: Callable[[dict, dict], bool],
+                    request_validator: Callable[[object, int], dict],
+                    expected_metadata: dict | None = None, language_version: int = 1) -> dict:
+    """Shared supervision for the two fixed APIs, with separate language/scene boundaries."""
+    record = dict(controls=controls, image=IMAGE, status='language_rejected', trace=[])
 
     def emit(event: str, **details) -> None:
         if event_sink is not None:
             event_sink(dict(stage='action', event=event, **details))
 
     try:
-        validate_source(source)
+        validator(source)
     except (ValueError, SyntaxError, RecursionError, OverflowError) as error:
         record['error'] = str(error)
         emit('language_rejected', error=str(error))
@@ -120,10 +136,11 @@ def execute_policy(source: str, *, expected_initial: dict | None = None,
     name = 'capguard-' + uuid.uuid4().hex
     context = multiprocessing.get_context('spawn')
     parent, child = context.Pipe()
-    simulator = context.Process(target=_simulator, args=(child,))
+    simulator = context.Process(target=simulator_target, args=(child,))
     worker = None
     selector = selectors.DefaultSelector()
-    deadline = time.monotonic() + 10
+    deadline = time.monotonic() + wall_seconds
+    helper_stack = []
 
     def remaining():
         value = deadline - time.monotonic()
@@ -143,25 +160,35 @@ def execute_policy(source: str, *, expected_initial: dict | None = None,
             view = view[count:]
 
     def receive():
-        if not parent.poll(remaining()):
-            raise TimeoutError('simulator deadline')
-        return parent.recv()
+        while True:
+            if not parent.poll(remaining()):
+                raise TimeoutError('simulator deadline')
+            message = parent.recv()
+            if set(message) == {'physics_observation'}:
+                observation = message['physics_observation']
+                record.setdefault('physical_trace', []).append(observation)
+                emit('physics_observation', result=observation)
+            else:
+                return message
 
     try:
-        worker = subprocess.Popen(container_command(name, Path(__file__).with_name('policy_worker.py').read_text()),
+        worker = subprocess.Popen(container_command(name, worker_path.read_text()),
                                   stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         os.set_blocking(worker.stdin.fileno(), False)
         simulator.start()
         child.close()
         record.update(receive())
         if expected_initial is not None:
-            record['initial_state_matches'] = _same_initial_state(record['initial'], expected_initial)
+            record['initial_state_matches'] = same_initial(record['initial'], expected_initial)
             if not record['initial_state_matches']:
                 record.update(status='infrastructure_error', error='initial state mismatch')
                 return record
+        if expected_metadata is not None and json.dumps(record.get('physical_metadata'), sort_keys=True) != json.dumps(expected_metadata, sort_keys=True):
+            record.update(status='infrastructure_error', error='physical metadata mismatch')
+            return record
         last_state = record['initial']
         emit('execution_started', before=last_state)
-        write_worker((json.dumps({'source': source}) + '\n').encode())
+        write_worker((json.dumps({'source': source, 'language_version': language_version}) + '\n').encode())
         selector.register(worker.stdout, selectors.EVENT_READ, 'stdout')
         selector.register(worker.stderr, selectors.EVENT_READ, 'stderr')
         buffers = {'stdout': b'', 'stderr': b''}
@@ -186,13 +213,52 @@ def execute_policy(source: str, *, expected_initial: dict | None = None,
                     line, buffers[stream] = buffers[stream].split(b'\n', 1)
                     if len(line) + 1 > 4096:
                         raise ValueError('bridge line limit')
-                    request = validate_request(json.loads(line), len(record['trace']) + 1)
+                    message = json.loads(line)
+                    if (controls in ('physical-policy-controls-v1', 'physical-policy-controls-v2') and isinstance(message, dict)
+                            and set(message) == {'helper_event'}):
+                        event = message['helper_event']
+                        if (not isinstance(event, dict) or event.get('event') not in ('helper_enter', 'helper_exit')
+                                or type(event.get('call_id')) is not int
+                                or not 1 <= event['call_id'] <= 128):
+                            raise ValueError('invalid helper event')
+                        common = {'event', 'call_id', 'parent_call_id', 'name'}
+                        fields = {'args'} if event['event'] == 'helper_enter' else {'result', 'error'}
+                        if (set(event) != common | fields or not isinstance(event['name'], str)
+                                or (event['parent_call_id'] is not None and type(event['parent_call_id']) is not int)):
+                            raise ValueError('invalid helper event schema')
+                        json.dumps(event, allow_nan=False)
+                        if event['event'] == 'helper_enter':
+                            count = sum(item['event'] == 'helper_enter' for item in record.get('helper_trace', []))
+                            if (not isinstance(event['args'], list) or event['call_id'] != count + 1
+                                    or len(helper_stack) >= 8
+                                    or event['parent_call_id'] != (helper_stack[-1] if helper_stack else None)):
+                                raise ValueError('helper parent or budget mismatch')
+                            helper_stack.append(event['call_id'])
+                        else:
+                            if not helper_stack or helper_stack[-1] != event['call_id']:
+                                raise ValueError('helper exit mismatch')
+                            entry = next(item for item in record['helper_trace']
+                                         if item['event'] == 'helper_enter' and item['call_id'] == event['call_id'])
+                            if (event['name'] != entry['name'] or event['parent_call_id'] != entry['parent_call_id']
+                                    or event['error'] is not None and not isinstance(event['error'], str)):
+                                raise ValueError('helper exit metadata mismatch')
+                            helper_stack.pop()
+                        event = dict(event, timestamp=datetime.now(timezone.utc).isoformat(),
+                                     step=record.get('physical_trace', [{}])[-1].get('step'))
+                        record.setdefault('helper_trace', []).append(event)
+                        emit(event['event'], **{key: value for key, value in event.items() if key != 'event'})
+                        continue
+                    request = request_validator(message, len(record['trace']) + 1)
                     trace = dict(request, timestamp=datetime.now(timezone.utc).isoformat(),
                                  stage='action', before=last_state, after=None,
                                  result=None, error=None)
+                    if controls in ('physical-policy-controls-v1', 'physical-policy-controls-v2'):
+                        trace['parent_call_id'] = helper_stack[-1] if helper_stack else None
+                        trace['start_step'] = record.get('physical_trace', [{}])[-1].get('step')
                     record['trace'].append(trace)
                     emit('api_requested', request_id=request['id'], method=request['method'],
-                         args=request['args'], before=last_state)
+                         args=request['args'], before=last_state,
+                         parent_call_id=trace.get('parent_call_id'), start_step=trace.get('start_step'))
                     remaining()
                     parent.send(request)
                     response = receive()
@@ -200,10 +266,16 @@ def execute_policy(source: str, *, expected_initial: dict | None = None,
                     trace.update(after=last_state, result=response.get('result'),
                                  error=response.get('error'),
                                  completed_at=datetime.now(timezone.utc).isoformat())
+                    if controls in ('physical-policy-controls-v1', 'physical-policy-controls-v2'):
+                        trace['end_step'] = record.get('physical_trace', [{}])[-1].get('step')
                     emit('api_returned', request_id=request['id'], method=request['method'],
                          args=request['args'], result=response.get('result'),
-                         error=response.get('error'), before=trace['before'], after=last_state)
-                    write_worker((json.dumps(response, allow_nan=False) + '\n').encode())
+                         error=response.get('error'), before=trace['before'], after=last_state,
+                         parent_call_id=trace.get('parent_call_id'), end_step=trace.get('end_step'))
+                    response_line = (json.dumps(response, allow_nan=False) + '\n').encode()
+                    if len(response_line) > 4096:
+                        raise ValueError('bridge response line limit')
+                    write_worker(response_line)
                     if 'error' in response:
                         raise RuntimeGuardError(response['error'])
                 if len(buffers[stream]) >= 4096:
@@ -211,14 +283,16 @@ def execute_policy(source: str, *, expected_initial: dict | None = None,
         if buffers['stdout']:
             raise ValueError('unterminated bridge request')
         code = worker.wait(timeout=remaining())
+        if code == 0 and helper_stack:
+            raise ValueError('incomplete helper trace')
         record.update(status='completed' if code == 0 else 'runtime_error',
                       worker_exit_code=code, stderr=buffers['stderr'].decode(errors='replace'))
-        parent.send(None)
+        parent.send({'finish': code == 0} if controls in ('physical-policy-controls-v1', 'physical-policy-controls-v2') else None)
         record.update(receive())
     except RuntimeGuardError as error:
         record.update(status='runtime_error', error=str(error))
         try:
-            parent.send(None)
+            parent.send({'finish': False} if controls in ('physical-policy-controls-v1', 'physical-policy-controls-v2') else None)
             record.update(receive())
         except (OSError, EOFError, TimeoutError) as final_error:
             record.update(status='infrastructure_error', error=str(final_error))
@@ -227,6 +301,17 @@ def execute_policy(source: str, *, expected_initial: dict | None = None,
                       else 'infrastructure_error' if isinstance(error, (OSError, EOFError))
                       else 'execution_error', error=str(error))
     finally:
+        if controls in ('physical-policy-controls-v1', 'physical-policy-controls-v2'):
+            for call_id in reversed(helper_stack):
+                entry = next(item for item in record['helper_trace']
+                             if item['event'] == 'helper_enter' and item['call_id'] == call_id)
+                event = dict(event='helper_aborted', call_id=call_id, name=entry.get('name'),
+                             parent_call_id=entry.get('parent_call_id'),
+                             error=record.get('error') or record['status'],
+                             step=record.get('physical_trace', [{}])[-1].get('step'),
+                             timestamp=datetime.now(timezone.utc).isoformat(), origin='supervisor')
+                record['helper_trace'].append(event)
+                emit(event['event'], **{key: value for key, value in event.items() if key != 'event'})
         selector.close()
         if simulator.pid is not None:
             if simulator.is_alive():

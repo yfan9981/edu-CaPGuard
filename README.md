@@ -255,6 +255,25 @@ live API integration. No final benchmark was frozen or evaluated.
 
 ## Physical robot development check (M7)
 
+The completed phase is [Baseline Robot (v1), M10–M13 and the v2 follow-up](docs/tasks/TASK_M10_to_M13.md):
+one DeepSeek response containing a complete physical policy and episode-local
+helpers, followed by contained execution, trace/replay and a short report
+generated from actual run artifacts without another model call. M11 execution
+and M12 trace/report/replay are implemented and Docker acceptance has passed.
+M13 made one authorized live request: generation succeeded, but forbidden
+indexing caused language rejection before any policy action. That v1 attempt did not execute policy actions; the later authorized v2
+follow-up completed the physical task with observed safety false. The [M10 physical policy contract](docs/design/M10_PHYSICAL_POLICY_CONTRACT.md)
+and [fixed prompt](prompts/physical_policy_v1.txt) now specify the new API,
+helper language and common budgets. The separate M11 Python entry point
+`execute_physical_policy` supports contained physical execution; the existing
+model-facing v0 runner still uses relocation. See the
+[M11 checks](docs/design/M11_OFFLINE_EXECUTION.md),
+[M12 report/replay guide](docs/design/M12_TRACE_REPORT_REPLAY.md) and
+[M13 handoff](docs/design/M13_HANDOFF.md).
+The [proposal/upstream review](docs/design/BASELINE_ROBOT_V1_PLAN.md)
+records why recursive helper generation and cross-episode function reuse are
+excluded. The existing v0 relocation prompt/API are not yet this physical API.
+
 The separate trusted Panda scene now supports bounded initialization, settling,
 empty-space gripper checks and one approach waypoint. Run
 `.venv/bin/python -m experiments.run_robot_check` from the repository root.
@@ -281,3 +300,15 @@ release impact. See [M8 evidence and settings](docs/design/M8_MANIPULATION.md).
 M9 verification is recorded in [the handoff](docs/design/M9_HANDOFF.md):
 the Docker-enabled full suite passed all 117 tests after daemon startup
 and environment permission approval. Task completion does not imply passing v1 safety observations.
+
+## Physical policy v2 development follow-up
+
+The [v2 coordinate contract](docs/design/PHYSICAL_POLICY_V2.md) widens coordinate
+expressions and corrects the held-lift phase boundary. An unchanged saved model
+policy now completes the physical task under v2; safety observations remain false.
+The run can be watched as standalone recorded-pose HTML playback and replayed
+without a model. See [v2 results and commands](docs/design/PHYSICAL_POLICY_V2_RESULTS.md).
+A fresh v2 paid generation has now completed the physical task and matched its
+offline replay; safety observations remain false. The live run includes a
+standalone pose playback. Of ten additionally authorized paid calls, one was
+used and nine remain; no further call followed success.

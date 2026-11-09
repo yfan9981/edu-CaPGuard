@@ -1,0 +1,19 @@
+```python
+def policy():
+    ball_pos = get_object_position("ball")
+    bowl_pos = get_object_position("bowl")
+    approach = (ball_pos[0], ball_pos[1], 0.12)
+    grasp = (ball_pos[0], ball_pos[1], ball_pos[2])
+    lift = (ball_pos[0], ball_pos[1], 0.20)
+    over_bowl = (bowl_pos[0], bowl_pos[1], 0.20)
+    drop = (bowl_pos[0], bowl_pos[1], 0.10)
+    retreat = (bowl_pos[0], bowl_pos[1], 0.30)
+    move_tcp(approach)
+    move_tcp(grasp)
+    close_gripper("ball")
+    move_tcp(lift)
+    move_tcp(over_bowl)
+    move_tcp(drop)
+    open_gripper()
+    move_tcp(retreat)
+```

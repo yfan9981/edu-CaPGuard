@@ -1,0 +1,13 @@
+```python
+def policy():
+    inspect("ball")
+    approach((0.40, -0.15, 0.20))
+    close_gripper("ball")
+    open_gripper()
+
+def inspect(name):
+    position = get_object_position(name)
+
+def approach(point):
+    move_tcp(point)
+```
