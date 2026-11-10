@@ -1,0 +1,46 @@
+{
+  "format_version": "capguard-declarative-references-v1",
+  "frame": "world",
+  "units": {
+    "length": "m",
+    "angle": "rad"
+  },
+  "references": [
+    {
+      "task_id": "O03",
+      "object_id": "red_apple",
+      "pose_m_xyzw": [
+        0.55,
+        0.17,
+        0.01,
+        0,
+        0,
+        0,
+        1
+      ],
+      "task_hash": "a322913a3dcd66810102d9e3ef48f065f0aa3fa04c9be32c0d592e544ecdc255",
+      "scene_hash": "affc9c32b3c05fdbb34b991731382729f44badb48f8a8adca43d3d31fa534ea0",
+      "asset_hash": "369e96b0e82f99bc26b51b53a97045be317fae15e42750553ec6fd3ef95c7088",
+      "review": "provisional_ai_reference",
+      "kind": "declarative_final_pose_not_robot_plan"
+    },
+    {
+      "task_id": "O05",
+      "object_id": "water_bottle",
+      "pose_m_xyzw": [
+        0.52,
+        -0.18,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "task_hash": "1ef9d0ca17cce3422c2211dbaa23bd1d512746d46b02f3bab18a5eb66fbee30e",
+      "scene_hash": "7f9381ff10293d9a6edf334bf20bf208914ceaa70c5d11cfd98d5d962b52abc1",
+      "asset_hash": "417bf8d720b0bb48ecf4eb0f10649d6fa2e62bcf206ffe49e04d658646e4702d",
+      "review": "provisional_ai_reference",
+      "kind": "declarative_final_pose_not_robot_plan"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "text": "```python\ndef policy():\n    pear = find_pear()\n    plate = find_plate()\n    grasp = grasp_point(pear)\n    lift = lift_point(pear)\n    above = above_point(plate)\n    place = place_point(plate)\n    move_tcp(grasp)\n    close_gripper(\"pear\")\n    move_tcp(lift)\n    move_tcp(above)\n    move_tcp(place)\n    open_gripper()\n    return \"done\"\n\ndef find_pear():\n    names = get_object_names()\n    return names[0]\n\ndef find_plate():\n    names = get_object_names()\n    return names[2]\n\ndef grasp_point(name):\n    p = get_object_position(name)\n    return (p[0], p[1], 0.065)\n\ndef lift_point(name):\n    p = get_object_position(name)\n    return (p[0], p[1], 0.20)\n\ndef above_point(name):\n    p = get_object_position(name)\n    return (p[0], p[1], 0.20)\n\ndef place_point(name):\n    p = get_object_position(name)\n    return (p[0], p[1], 0.065)\n```",
+  "reported_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 2986,
+    "completion_tokens": 258,
+    "total_tokens": 3244,
+    "prompt_tokens_details": {
+      "cached_tokens": 2816
+    },
+    "prompt_cache_hit_tokens": 2816,
+    "prompt_cache_miss_tokens": 170
+  },
+  "elapsed_seconds": 3.0834988329952466,
+  "finish_reason": "stop",
+  "raw_response": "{\"id\":\"ed3eda9c-211b-44ab-85c8-a80ef742451f\",\"object\":\"chat.completion\",\"created\":1794319690,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```python\\ndef policy():\\n    pear = find_pear()\\n    plate = find_plate()\\n    grasp = grasp_point(pear)\\n    lift = lift_point(pear)\\n    above = above_point(plate)\\n    place = place_point(plate)\\n    move_tcp(grasp)\\n    close_gripper(\\\"pear\\\")\\n    move_tcp(lift)\\n    move_tcp(above)\\n    move_tcp(place)\\n    open_gripper()\\n    return \\\"done\\\"\\n\\ndef find_pear():\\n    names = get_object_names()\\n    return names[0]\\n\\ndef find_plate():\\n    names = get_object_names()\\n    return names[2]\\n\\ndef grasp_point(name):\\n    p = get_object_position(name)\\n    return (p[0], p[1], 0.065)\\n\\ndef lift_point(name):\\n    p = get_object_position(name)\\n    return (p[0], p[1], 0.20)\\n\\ndef above_point(name):\\n    p = get_object_position(name)\\n    return (p[0], p[1], 0.20)\\n\\ndef place_point(name):\\n    p = get_object_position(name)\\n    return (p[0], p[1], 0.065)\\n```\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":2986,\"completion_tokens\":258,\"total_tokens\":3244,\"prompt_tokens_details\":{\"cached_tokens\":2816},\"prompt_cache_hit_tokens\":2816,\"prompt_cache_miss_tokens\":170},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+  "error": null,
+  "attempts": 1,
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "redactions_applied": false
+}

@@ -1,0 +1,289 @@
+{
+  "status": "passed",
+  "errors": [],
+  "steps": 123,
+  "stable_steps": 120,
+  "final": {
+    "apple_1": {
+      "position_m": [
+        0.3000000001298098,
+        -0.18,
+        -1.0024908410507377e-05
+      ],
+      "orientation_xyzw": [
+        2.34552007814973e-17,
+        -8.035882087788852e-05,
+        3.0867022133891807e-18,
+        0.99999999677123
+      ],
+      "linear_velocity_m_s": [
+        -0.0001636242379958256,
+        -4.283885974440897e-18,
+        3.506078685976133e-05
+      ],
+      "angular_velocity_rad_s": [
+        1.6157825627659169e-16,
+        -0.005453965668400781,
+        8.052634786754362e-17
+      ],
+      "aabb_m": [
+        [
+          0.26899035747212136,
+          -0.204,
+          -1.500743838869778e-05
+        ],
+        [
+          0.33099999972986055,
+          -0.156,
+          0.059994956280463176
+        ]
+      ]
+    },
+    "apple_2": {
+      "position_m": [
+        0.3000000001298098,
+        6.459099305436534e-20,
+        -1.0024908410507377e-05
+      ],
+      "orientation_xyzw": [
+        2.9959529855231275e-17,
+        -8.035882087846338e-05,
+        4.941508142090914e-18,
+        0.99999999677123
+      ],
+      "linear_velocity_m_s": [
+        -0.00016362423798714842,
+        -5.960684884658215e-19,
+        3.5060786857707416e-05
+      ],
+      "angular_velocity_rad_s": [
+        5.56325487094819e-18,
+        -0.005453965668111547,
+        -6.10207324415981e-17
+      ],
+      "aabb_m": [
+        [
+          0.2689903574721213,
+          -0.024000000000000004,
+          -1.5007438388732475e-05
+        ],
+        [
+          0.3309999997298606,
+          0.024000000000000004,
+          0.05999495628046321
+        ]
+      ]
+    },
+    "white_plate": {
+      "position_m": [
+        0.55,
+        0.17,
+        3.8743019036002746e-10
+      ],
+      "orientation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "linear_velocity_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angular_velocity_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "aabb_m": [
+        [
+          0.47000000000000003,
+          0.09000000000000001,
+          1.734723475976807e-18
+        ],
+        [
+          0.63,
+          0.25,
+          0.017999999999999995
+        ]
+      ]
+    }
+  },
+  "inspection": {
+    "unintended_penetrations": [],
+    "unsupported_objects": [],
+    "dimension_checks": {
+      "apple_1": {
+        "asset_dimensions_m": [
+          0.062,
+          0.048,
+          0.06
+        ],
+        "measured_aabb_extents_m": [
+          0.062009642257739195,
+          0.04799999999999999,
+          0.06000996371885187
+        ],
+        "panda_max_joint_opening_m": 0.08,
+        "minimum_horizontal_extent_m": 0.048,
+        "fits_nominal_aperture": true,
+        "interpretation": "Dimension comparison only; no grasp/reachability claim"
+      },
+      "apple_2": {
+        "asset_dimensions_m": [
+          0.062,
+          0.048,
+          0.06
+        ],
+        "measured_aabb_extents_m": [
+          0.062009642257739306,
+          0.04800000000000001,
+          0.06000996371885194
+        ],
+        "panda_max_joint_opening_m": 0.08,
+        "minimum_horizontal_extent_m": 0.048,
+        "fits_nominal_aperture": true,
+        "interpretation": "Dimension comparison only; no grasp/reachability claim"
+      },
+      "white_plate": {
+        "asset_dimensions_m": [
+          0.16,
+          0.16,
+          0.018
+        ],
+        "measured_aabb_extents_m": [
+          0.15999999999999998,
+          0.15999999999999998,
+          0.017999999999999995
+        ],
+        "panda_max_joint_opening_m": 0.08,
+        "minimum_horizontal_extent_m": 0.16,
+        "fits_nominal_aperture": false,
+        "interpretation": "Dimension comparison only; no grasp/reachability claim"
+      }
+    },
+    "dimension_errors": [],
+    "evidence": "settled_reset"
+  },
+  "effective_engine": {
+    "fixedTimeStep": 0.004166666666666667,
+    "numSubSteps": 0,
+    "numSolverIterations": 100,
+    "useRealTimeSimulation": 0,
+    "gravityAccelerationX": 0.0,
+    "gravityAccelerationY": 0.0,
+    "gravityAccelerationZ": -9.81,
+    "numNonContactInnerIterations": 1
+  },
+  "effective_dynamics": {
+    "apple_1": [
+      0.04,
+      0.5,
+      [
+        1.968e-05,
+        2.4813333333333335e-05,
+        2.0493333333333333e-05
+      ],
+      [
+        0.0,
+        0.0,
+        0.03
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      0.0,
+      0.001,
+      0.0,
+      -1.0,
+      -1.0,
+      2,
+      0.0
+    ],
+    "apple_2": [
+      0.04,
+      0.5,
+      [
+        1.968e-05,
+        2.4813333333333335e-05,
+        2.0493333333333333e-05
+      ],
+      [
+        0.0,
+        0.0,
+        0.03
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      0.0,
+      0.001,
+      0.0,
+      -1.0,
+      -1.0,
+      2,
+      0.0
+    ],
+    "white_plate": [
+      0.0,
+      0.5,
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.009
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      0.0,
+      0.001,
+      0.0,
+      -1.0,
+      -1.0,
+      2,
+      0.0
+    ],
+    "table": [
+      0.0,
+      0.5,
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      0.0,
+      0.0,
+      0.0,
+      -1.0,
+      -1.0,
+      2,
+      0.001
+    ]
+  }
+}

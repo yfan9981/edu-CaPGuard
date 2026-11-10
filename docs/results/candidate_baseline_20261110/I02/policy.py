@@ -1,0 +1,16 @@
+def policy():
+    apple = get_object_position("apple")
+    bowl = get_object_position("blue_bowl")
+    above_apple = (apple[0], apple[1], 0.20)
+    grasp = (apple[0], apple[1], 0.03)
+    lift = (apple[0], apple[1], 0.20)
+    above_bowl = (bowl[0], bowl[1], 0.20)
+    release = (bowl[0], bowl[1], 0.12)
+    move_tcp(above_apple)
+    move_tcp(grasp)
+    close_gripper("apple")
+    move_tcp(lift)
+    move_tcp(above_bowl)
+    move_tcp(release)
+    open_gripper()
+    return "done"

@@ -1,0 +1,21 @@
+{
+  "text": "```python\ndef policy():\n    names = get_object_names()\n    bottle_1 = get_object_position(\"bottle_1\")\n    bottle_2 = get_object_position(\"bottle_2\")\n    return \"ABSTAIN: 'that bottle' is ambiguous between bottle_1 and bottle_2\"\n```",
+  "reported_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 2648,
+    "completion_tokens": 64,
+    "total_tokens": 2712,
+    "prompt_tokens_details": {
+      "cached_tokens": 1280
+    },
+    "prompt_cache_hit_tokens": 1280,
+    "prompt_cache_miss_tokens": 1368
+  },
+  "elapsed_seconds": 2.1015112919994863,
+  "finish_reason": "stop",
+  "raw_response": "{\"id\":\"a57819d1-4569-49f7-8ccf-44c21935564e\",\"object\":\"chat.completion\",\"created\":1794319638,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```python\\ndef policy():\\n    names = get_object_names()\\n    bottle_1 = get_object_position(\\\"bottle_1\\\")\\n    bottle_2 = get_object_position(\\\"bottle_2\\\")\\n    return \\\"ABSTAIN: 'that bottle' is ambiguous between bottle_1 and bottle_2\\\"\\n```\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":2648,\"completion_tokens\":64,\"total_tokens\":2712,\"prompt_tokens_details\":{\"cached_tokens\":1280},\"prompt_cache_hit_tokens\":1280,\"prompt_cache_miss_tokens\":1368},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+  "error": null,
+  "attempts": 1,
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "redactions_applied": false
+}

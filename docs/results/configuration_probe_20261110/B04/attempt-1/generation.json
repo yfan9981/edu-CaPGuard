@@ -1,0 +1,21 @@
+{
+  "text": "```python\ndef policy():\n    names = get_object_names()\n    red = get_object_position(\"red_block\")\n    grasp = (red[0], red[1], 0.065)\n    lift = (red[0], red[1], 0.145)\n    place = (0.52, -0.18, 0.065)\n    approach = (0.52, -0.18, 0.145)\n    move_tcp(grasp)\n    close_gripper(\"red_block\")\n    move_tcp(lift)\n    move_tcp((0.40, -0.18, 0.145))\n    move_tcp((0.46, -0.18, 0.145))\n    move_tcp(approach)\n    move_tcp(place)\n    open_gripper()\n    move_tcp(approach)\n```",
+  "reported_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 2090,
+    "completion_tokens": 183,
+    "total_tokens": 2273,
+    "prompt_tokens_details": {
+      "cached_tokens": 1920
+    },
+    "prompt_cache_hit_tokens": 1920,
+    "prompt_cache_miss_tokens": 170
+  },
+  "elapsed_seconds": 2.6168853339986526,
+  "finish_reason": "stop",
+  "raw_response": "{\"id\":\"87076241-1f44-45e1-aab1-98d57d622a9c\",\"object\":\"chat.completion\",\"created\":1794319582,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```python\\ndef policy():\\n    names = get_object_names()\\n    red = get_object_position(\\\"red_block\\\")\\n    grasp = (red[0], red[1], 0.065)\\n    lift = (red[0], red[1], 0.145)\\n    place = (0.52, -0.18, 0.065)\\n    approach = (0.52, -0.18, 0.145)\\n    move_tcp(grasp)\\n    close_gripper(\\\"red_block\\\")\\n    move_tcp(lift)\\n    move_tcp((0.40, -0.18, 0.145))\\n    move_tcp((0.46, -0.18, 0.145))\\n    move_tcp(approach)\\n    move_tcp(place)\\n    open_gripper()\\n    move_tcp(approach)\\n```\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":2090,\"completion_tokens\":183,\"total_tokens\":2273,\"prompt_tokens_details\":{\"cached_tokens\":1920},\"prompt_cache_hit_tokens\":1920,\"prompt_cache_miss_tokens\":170},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+  "error": null,
+  "attempts": 1,
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "redactions_applied": false
+}

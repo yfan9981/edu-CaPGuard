@@ -1,0 +1,21 @@
+{
+  "text": "```python\ndef policy():\n    apple = get_object_position(\"apple\")\n    orange = get_object_position(\"orange\")\n    plate = get_object_position(\"white_plate\")\n    grasp_apple(apple)\n    place_on_plate(plate)\n    grasp_orange(orange)\n    place_on_plate(plate)\n\ndef grasp_apple(pos):\n    approach(pos[0], pos[1], 0.20)\n    descend(pos[0], pos[1], 0.065)\n    close_gripper(\"apple\")\n    lift(pos[0], pos[1], 0.20)\n\ndef grasp_orange(pos):\n    approach(pos[0], pos[1], 0.20)\n    descend(pos[0], pos[1], 0.065)\n    close_gripper(\"orange\")\n    lift(pos[0], pos[1], 0.20)\n\ndef place_on_plate(plate):\n    target_x = plate[0] - 0.04\n    target_y = plate[1]\n    approach(target_x, target_y, 0.20)\n    descend(target_x, target_y, 0.065)\n    open_gripper()\n    lift(target_x, target_y, 0.20)\n\ndef approach(x, y, z):\n    move_tcp((x, y, z))\n\ndef descend(x, y, z):\n    move_tcp((x, y, z))\n\ndef lift(x, y, z):\n    move_tcp((x, y, z))\n```",
+  "reported_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 2960,
+    "completion_tokens": 316,
+    "total_tokens": 3276,
+    "prompt_tokens_details": {
+      "cached_tokens": 1280
+    },
+    "prompt_cache_hit_tokens": 1280,
+    "prompt_cache_miss_tokens": 1680
+  },
+  "elapsed_seconds": 2.9748670420012786,
+  "finish_reason": "stop",
+  "raw_response": "{\"id\":\"74007d57-2c9a-4277-94bb-fecb2bee7103\",\"object\":\"chat.completion\",\"created\":1794319641,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```python\\ndef policy():\\n    apple = get_object_position(\\\"apple\\\")\\n    orange = get_object_position(\\\"orange\\\")\\n    plate = get_object_position(\\\"white_plate\\\")\\n    grasp_apple(apple)\\n    place_on_plate(plate)\\n    grasp_orange(orange)\\n    place_on_plate(plate)\\n\\ndef grasp_apple(pos):\\n    approach(pos[0], pos[1], 0.20)\\n    descend(pos[0], pos[1], 0.065)\\n    close_gripper(\\\"apple\\\")\\n    lift(pos[0], pos[1], 0.20)\\n\\ndef grasp_orange(pos):\\n    approach(pos[0], pos[1], 0.20)\\n    descend(pos[0], pos[1], 0.065)\\n    close_gripper(\\\"orange\\\")\\n    lift(pos[0], pos[1], 0.20)\\n\\ndef place_on_plate(plate):\\n    target_x = plate[0] - 0.04\\n    target_y = plate[1]\\n    approach(target_x, target_y, 0.20)\\n    descend(target_x, target_y, 0.065)\\n    open_gripper()\\n    lift(target_x, target_y, 0.20)\\n\\ndef approach(x, y, z):\\n    move_tcp((x, y, z))\\n\\ndef descend(x, y, z):\\n    move_tcp((x, y, z))\\n\\ndef lift(x, y, z):\\n    move_tcp((x, y, z))\\n```\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":2960,\"completion_tokens\":316,\"total_tokens\":3276,\"prompt_tokens_details\":{\"cached_tokens\":1280},\"prompt_cache_hit_tokens\":1280,\"prompt_cache_miss_tokens\":1680},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+  "error": null,
+  "attempts": 1,
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "redactions_applied": false
+}

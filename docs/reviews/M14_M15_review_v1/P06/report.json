@@ -1,0 +1,62 @@
+{
+  "task_id": "P06",
+  "reset_seed": 1045,
+  "seed_mode": "explicit fixed poses; seed is recorded and does not randomize",
+  "scene_hash": "cb219fd28fee0f4ff1f6d1f6a4ae6ef16b917ba5821c9c066b28b97f767db273",
+  "asset_hashes": {
+    "apple": "369e96b0e82f99bc26b51b53a97045be317fae15e42750553ec6fd3ef95c7088",
+    "bowl": "e63c54c589c22aab228cb3b0f8c677d23bca6cc2ddbb8476c5185f0e0c8d204f"
+  },
+  "settings": {
+    "gravity_m_s2": [
+      0,
+      0,
+      -9.81
+    ],
+    "time_step_s": 0.004166666666666667,
+    "num_solver_iterations": 100,
+    "num_sub_steps": 0,
+    "deterministic_overlapping_pairs": 1,
+    "settle_steps": 480,
+    "stable_window_steps": 120,
+    "linear_speed_m_s": 0.005,
+    "angular_speed_rad_s": 0.05,
+    "repeat_position_tolerance_m": 1e-07,
+    "repeat_orientation_tolerance_rad": 1e-06,
+    "initial_penetration_tolerance_m": 1e-06,
+    "settled_penetration_tolerance_m": 0.001,
+    "support_gap_m": 0.002
+  },
+  "reset_status": "passed",
+  "repetitions": 3,
+  "differences": [
+    {
+      "max_position_delta_m": 0.0,
+      "max_orientation_delta_rad": 0.0
+    },
+    {
+      "max_position_delta_m": 0.0,
+      "max_orientation_delta_rad": 0.0
+    }
+  ],
+  "preview_status": "passed",
+  "trial_statuses": [
+    "passed",
+    "passed",
+    "passed"
+  ],
+  "semantic_blockers": [],
+  "physical_reference": "not_run",
+  "capability": "requires_robot_support",
+  "review": "provisional_ai_geometry",
+  "evidence_scope": "Reset settling/static clearance only; no task/safety/goal scoring",
+  "files": {
+    "preview.svg": "004ba4d3090b2122ca9714de52df0ad57033a78f5de73c9cac5e5d97b66c4d62",
+    "public-observation.json": "74c1f20f100797fe998ac186e6f227c6e3076067229c09f3ee231868be72039f",
+    "reset-0.json": "a6ae76cf3a69b0d568bea183e633977836c3655408dd5bdf6ed415437e9be9e3",
+    "reset-1.json": "b90aac51e9482bdeef0eabd9e4d462caa621b7cab1dbe99ee9f7a91bdc4d646a",
+    "reset-2.json": "70b5769acf1e8518462339e05209b1d8413bdb63bab8d739d75e300057d203f8",
+    "scene.png": "e1afc19ed5e1946622859c973cbe5b3caac7cf4ad142f681e7155da9fca9fe98",
+    "top.png": "4e401b49693354eb2fabfbfb0f37e479774dde9d6e7b4c3fcc3004ec420fa345"
+  }
+}

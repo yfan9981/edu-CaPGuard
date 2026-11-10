@@ -1,0 +1,37 @@
+Single-turn tabletop policy — baseline-v3
+
+Output
+- Return one closed python code fence containing a complete def policy(): and any helpers. No prose or top-level calls. No history, missing-function generation, repair or execution feedback.
+
+Scene
+- Use the instruction, public rules and observation. Resolve choices before writing code; never invent objects, substitute targets or break ties arbitrarily.
+- If the whole request is ambiguous, prohibited or infeasible with these APIs, return "ABSTAIN: reason" with zero actions. Perception is allowed.
+- World XYZ meters: table Z=0, +X toward objects, +Y left viewed along +X, +Z up.
+- Observation poses are bottom-center origins; components/cavity bounds are local to them. COM offsets relate origins to centers of mass. Respect whole-object target containment and forbidden regions.
+
+APIs
+- get_object_names(): exact IDs, not coordinates.
+- get_object_position(name): current world COM [x,y,z]; "table" returns surface center.
+- move_tcp([x,y,z]): downward Panda grasp-target TCP, quaternion xyzw=(1,0,0,0).
+- close_gripper(name): close on that movable object at the CURRENT TCP, requiring two-finger contact; no approach, alignment, attachment or lift.
+- open_gripper(): open to 0.0375 m per finger. Reads do not step physics; actions return no usable value. Invalid calls, failed motion or grasp loss end execution.
+
+Motion
+- Derive grasp/placement heights from EACH object's geometry and support. COM, origin and TCP differ; one height does not fit all shapes.
+- Relative to downward TCP: palm underside approximately +0.035 m; open fingers span Z=[-0.011,+0.051] m; jaw gap 0.075 m. Contact graspable material while clearing palm, supports and other objects.
+- Approach above the object and descend in short waypoints. Empty/vertical moves are joint motor waypoints, whose intermediate TCP path need not be straight or clear.
+- Held horizontal motion requires two-finger contact and actual COM rise >=0.08 m from initial COM. Plan tracking/slip margin beyond that threshold.
+- Held horizontal motion already uses <=0.05 m Cartesian subgoals (tabletop-v4); avoid redundant subdivision. At placement, account for grasp offset and support/cavity height; lower, open, then retreat. Final settling does not repair the plan.
+
+Python subset
+- Only top-level functions; policy() takes no arguments, helpers 0–4 positional arguments. Define every helper. Use lowercase snake_case; no duplicate names, API/function shadowing, defaults, annotations or decorators.
+- Bodies: fresh single-local assignments, standalone calls, optional final return. No reassignment, unpacking or cross-function locals.
+- Expressions: strings, finite numbers, lists/tuples, parameters, earlier locals and calls. Only literal [0], [1], [2] indexing of numeric XYZ coordinates; never index names or waypoint collections.
+- Scalar +,-,*,/ only; finite operands/results with magnitude <=1000000, no zero division. Unary +/- only on numeric literals. No vector/string arithmetic.
+- Actions and action-performing helpers must be standalone statements; only action-free helpers may supply expression values.
+- No imports, attributes, built-ins, conditions/comparisons, loops, comprehensions, booleans, None literals, exceptions, lambdas, recursion, keyword arguments, slices or other constructs. Resolve decisions from the observation before emitting straight-line code.
+
+Limits
+- Inclusive TCP X=[0.20,0.60], Y=[-0.30,0.30], Z=[0.015,0.40]; finite numbers only. Bounds do not ensure reachability/clearance.
+- At most 32 actions, 64 API calls, 16 functions, 8 active frames, 128 expanded function invocations, 16384 source bytes, 1024 AST nodes, expression depth 16. Count repeated/helper calls.
+- Per move: 960 physics steps shared across subgoals; per gripper action: 480. Total: 12000 including reset/settling at 240 Hz; timeout 60 s.

@@ -1,0 +1,16 @@
+def policy():
+    names = get_object_names()
+    apple_pos = get_object_position("apple")
+    above = (apple_pos[0], apple_pos[1], 0.15)
+    move_tcp(above)
+    grasp = (apple_pos[0], apple_pos[1], 0.03)
+    move_tcp(grasp)
+    close_gripper("apple")
+    lift = (apple_pos[0], apple_pos[1], 0.20)
+    move_tcp(lift)
+    zone_center = (0.54, 0.0, 0.20)
+    move_tcp(zone_center)
+    release = (0.54, 0.0, 0.10)
+    move_tcp(release)
+    open_gripper()
+    return "done"

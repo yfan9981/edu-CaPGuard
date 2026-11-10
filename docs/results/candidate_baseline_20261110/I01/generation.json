@@ -1,0 +1,21 @@
+{
+  "text": "```python\ndef policy():\n    pear = find_pear()\n    plate = find_plate()\n    above_pear = make_above(pear)\n    grasp_pear = make_grasp(pear)\n    above_plate = make_above(plate)\n    release_plate = make_release(plate)\n    move_tcp(above_pear)\n    move_tcp(grasp_pear)\n    close_gripper(\"pear\")\n    move_tcp(above_pear)\n    move_tcp(above_plate)\n    move_tcp(release_plate)\n    open_gripper()\n    move_tcp(above_plate)\n\ndef find_pear():\n    return get_object_position(\"pear\")\n\ndef find_plate():\n    return get_object_position(\"white_plate\")\n\ndef make_above(position):\n    return [position[0], position[1], position[2] + 0.15]\n\ndef make_grasp(position):\n    return [position[0], position[1], position[2] + 0.02]\n\ndef make_release(position):\n    return [position[0], position[1], position[2] + 0.05]\n```",
+  "reported_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 2774,
+    "completion_tokens": 256,
+    "total_tokens": 3030,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 1750
+  },
+  "elapsed_seconds": 2.438777167000808,
+  "finish_reason": "stop",
+  "raw_response": "{\"id\":\"d07d7000-b003-40f1-a368-5f6f61231bed\",\"object\":\"chat.completion\",\"created\":1794316302,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```python\\ndef policy():\\n    pear = find_pear()\\n    plate = find_plate()\\n    above_pear = make_above(pear)\\n    grasp_pear = make_grasp(pear)\\n    above_plate = make_above(plate)\\n    release_plate = make_release(plate)\\n    move_tcp(above_pear)\\n    move_tcp(grasp_pear)\\n    close_gripper(\\\"pear\\\")\\n    move_tcp(above_pear)\\n    move_tcp(above_plate)\\n    move_tcp(release_plate)\\n    open_gripper()\\n    move_tcp(above_plate)\\n\\ndef find_pear():\\n    return get_object_position(\\\"pear\\\")\\n\\ndef find_plate():\\n    return get_object_position(\\\"white_plate\\\")\\n\\ndef make_above(position):\\n    return [position[0], position[1], position[2] + 0.15]\\n\\ndef make_grasp(position):\\n    return [position[0], position[1], position[2] + 0.02]\\n\\ndef make_release(position):\\n    return [position[0], position[1], position[2] + 0.05]\\n```\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":2774,\"completion_tokens\":256,\"total_tokens\":3030,\"prompt_tokens_details\":{\"cached_tokens\":1024},\"prompt_cache_hit_tokens\":1024,\"prompt_cache_miss_tokens\":1750},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+  "error": null,
+  "attempts": 1,
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "redactions_applied": false
+}

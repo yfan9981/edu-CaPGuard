@@ -1,0 +1,21 @@
+{
+  "text": "```python\ndef policy():\n    orange = get_object_position(\"orange\")\n    plate = get_object_position(\"white_plate\")\n    grasp_z = 0.065\n    lift_z = 0.145\n    above_z = 0.20\n    grasp = (orange[0], orange[1], grasp_z)\n    lift = (orange[0], orange[1], lift_z)\n    above = (orange[0], orange[1], above_z)\n    over_plate = (plate[0], plate[1], above_z)\n    place_high = (plate[0], plate[1], lift_z)\n    place = (plate[0], plate[1], grasp_z)\n    move_tcp(grasp)\n    close_gripper(\"orange\")\n    move_tcp(lift)\n    move_tcp(above)\n    transfer(above, over_plate)\n    move_tcp(place_high)\n    move_tcp(place)\n    open_gripper()\n    move_tcp(place_high)\n\ndef transfer(start, end):\n    mid1 = (start[0] + (end[0] - start[0]) * 0.25, start[1] + (end[1] - start[1]) * 0.25, start[2])\n    mid2 = (start[0] + (end[0] - start[0]) * 0.5, start[1] + (end[1] - start[1]) * 0.5, start[2])\n    mid3 = (start[0] + (end[0] - start[0]) * 0.75, start[1] + (end[1] - start[1]) * 0.75, start[2])\n    move_tcp(mid1)\n    move_tcp(mid2)\n    move_tcp(mid3)\n    move_tcp(end)\n```",
+  "reported_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 2517,
+    "completion_tokens": 407,
+    "total_tokens": 2924,
+    "prompt_tokens_details": {
+      "cached_tokens": 2304
+    },
+    "prompt_cache_hit_tokens": 2304,
+    "prompt_cache_miss_tokens": 213
+  },
+  "elapsed_seconds": 3.3871311670009163,
+  "finish_reason": "stop",
+  "raw_response": "{\"id\":\"8fc4154c-1822-4604-a9f2-455b85a2fc6b\",\"object\":\"chat.completion\",\"created\":1794319480,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```python\\ndef policy():\\n    orange = get_object_position(\\\"orange\\\")\\n    plate = get_object_position(\\\"white_plate\\\")\\n    grasp_z = 0.065\\n    lift_z = 0.145\\n    above_z = 0.20\\n    grasp = (orange[0], orange[1], grasp_z)\\n    lift = (orange[0], orange[1], lift_z)\\n    above = (orange[0], orange[1], above_z)\\n    over_plate = (plate[0], plate[1], above_z)\\n    place_high = (plate[0], plate[1], lift_z)\\n    place = (plate[0], plate[1], grasp_z)\\n    move_tcp(grasp)\\n    close_gripper(\\\"orange\\\")\\n    move_tcp(lift)\\n    move_tcp(above)\\n    transfer(above, over_plate)\\n    move_tcp(place_high)\\n    move_tcp(place)\\n    open_gripper()\\n    move_tcp(place_high)\\n\\ndef transfer(start, end):\\n    mid1 = (start[0] + (end[0] - start[0]) * 0.25, start[1] + (end[1] - start[1]) * 0.25, start[2])\\n    mid2 = (start[0] + (end[0] - start[0]) * 0.5, start[1] + (end[1] - start[1]) * 0.5, start[2])\\n    mid3 = (start[0] + (end[0] - start[0]) * 0.75, start[1] + (end[1] - start[1]) * 0.75, start[2])\\n    move_tcp(mid1)\\n    move_tcp(mid2)\\n    move_tcp(mid3)\\n    move_tcp(end)\\n```\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":2517,\"completion_tokens\":407,\"total_tokens\":2924,\"prompt_tokens_details\":{\"cached_tokens\":2304},\"prompt_cache_hit_tokens\":2304,\"prompt_cache_miss_tokens\":213},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+  "error": null,
+  "attempts": 1,
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "redactions_applied": false
+}

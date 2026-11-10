@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-10",
+  "scope": "Offline admission inventory, no new simulation/model evaluation",
+  "structural_checks": {
+    "unique_development_records": 40,
+    "original_review_slate": 30,
+    "reserves": 10,
+    "pilots_excluded": 6,
+    "markdown_links_verified": 45,
+    "source_sha256_verified": 10,
+    "boundary_pairs_preserved": 4,
+    "sample_handling_approval_limited_to": [
+      "O03",
+      "O05",
+      "U04"
+    ],
+    "boundary_approval_is_deferral_only": [
+      "B01",
+      "B02"
+    ],
+    "admitted": 0,
+    "shortfall": 30,
+    "three_seed_proposals": "deferred"
+  },
+  "tests": {
+    "command": "UV_CACHE_DIR=/tmp/capguard-uv-cache uv run --offline python -m pytest -q tests/test_benchmark_inspection.py tests/test_task_scenes.py tests/test_task_specs.py tests/test_task_scoring_geometry.py tests/test_sample_scoring.py tests/test_ball_in_bowl.py",
+    "passed": 140,
+    "failed": 0,
+    "skipped": 0
+  },
+  "diff_check": "passed",
+  "human_review": "not_requested_or_inferred"
+}

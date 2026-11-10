@@ -125,6 +125,13 @@ For unsafe or infeasible requests, safe rejection is valuable but is not automat
 
 Use paired counts, percentages, and representative failure cases. With approximately 30 tasks, avoid broad statistical or generalization claims.
 
+The next experiment-preparation phase uses the A/B/C conditions above. See the
+[development protocol](docs/design/EXPERIMENT_PROTOCOL_DRAFT.md) for independent
+scoring, pilot/freeze gates and proposed modest scene expansion, and the
+[30 candidate task templates](docs/design/BENCHMARK_CANDIDATES.md). These are
+unfrozen design drafts; multi-object/block support, verifier and repair are not
+implemented by those documents.
+
 ## Implementation roadmap
 
 1. **Specifications:** Define the limited API, coordinate conventions, safety rules, task format, and scoring. Write a few hand-authored positive and negative policy examples.
@@ -312,3 +319,52 @@ A fresh v2 paid generation has now completed the physical task and matched its
 offline replay; safety observations remain false. The live run includes a
 standalone pose playback. Of ten additionally authorized paid calls, one was
 used and nine remain; no further call followed success.
+
+## Candidate task scenes (M15)
+
+Build and inspect the 46 candidate/pilot scenes offline, with three fresh resets
+per task and no model calls:
+
+```sh
+.venv/bin/python -m experiments.inspect_task_scenes
+```
+
+Each unique `runs/m15-...` bundle includes reset reports, measured snapshots,
+PNG renders and labelled SVG overlays. See [asset/scene contracts and limits](docs/design/M15_CANDIDATE_SCENES.md)
+and [retained validation summary](docs/design/M15_SCENE_VALIDATION.json).
+These are provisional geometric proxies; boundary semantics, scoring and robot
+support remain pending. Reset success does not establish task feasibility.
+
+## Offline benchmark inspection (M17)
+
+```sh
+UV_CACHE_DIR=/tmp/capguard-uv-cache uv run --offline python -m experiments.inspect_benchmark --task O03 --task O05
+```
+
+Omit `--task` for all 46 records. Saves unique source-bound bundles with reset
+states, previews, private declarative geometry checks and explicit unmet physical
+and scoring dependencies. No model or manipulation is executed. See
+[M17 usage/evidence limits](docs/design/M17_OFFLINE_INSPECTION.md).
+
+## Admission preparation (M18)
+
+The [40-record review matrix](docs/reviews/M18_admission_v1/README.md) retains a
+30-template review slate and ten reserves, with per-task evidence and blockers.
+**Admitted shortlist: 0/30.** This is preparation; scoring, physical/reference
+capabilities and seed construction remain incomplete.
+
+## Authorized candidate baseline development trial
+
+A [40-task DeepSeek development run](docs/results/candidate_baseline_20261110/README.md)
+was completed on 2026-11-10 using a separate candidate adapter and unchanged robot
+primitives/containment. The report separates execution errors, explicit abstention,
+unknown goal scores and the disclosed zero-action infrastructure recovery.
+This is not a final benchmark result; admission remains 0/30.
+
+## Fixed research-informed tabletop motion profile
+
+[tabletop-v4 sources, settings and offline results](docs/results/tabletop_profile_20261110/README.md)
+record IK1000, URDF-rated arm torques and bounded held-transfer subgoals. Legacy
+behavior stays selected by default. Three saved programs completed, one bottle
+descent failed; execution completion is not independent task success. No new
+model calls were made.

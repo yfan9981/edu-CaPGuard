@@ -272,3 +272,90 @@ review or individual implementation credit. Yifan Fan's confirmed design-lead
 attribution is unchanged; no additional member attribution is inferred.
 The next milestone is undecided; experimental verification and bounded repair
 remain subsequent work.
+
+## 2026-11-09 — Experiment preparation design
+
+Following the user's A/B/C selection, Codex inspected current contracts and the
+original CaP project page, drafted the experiment protocol and 30 task templates,
+and linked the next-phase work in TASK/README. Design includes independent
+semantic/physical scoring, paired inputs, bounded pre-execution repair, modest
+scene expansion and pilot/freeze gates. This is substantial AI design assistance;
+no new simulator/verifier implementation, model call or evaluation result is
+claimed. Numeric specifications and human safety-label/source review remain
+pending. No additional human attribution is inferred.
+
+## 2026-11-10 — Authorized 40-task candidate baseline trial
+
+After explicit user approval of candidate baseline adaptation and 40 DeepSeek
+requests, Codex implemented a separate candidate scene/perception/object bridge
+and versioned prompt over existing physical-policy v2 containment and unchanged
+Panda, motion and gripper primitives. It ran one generation per development
+candidate/reserve (40 total; pilots excluded), retaining responses, settings,
+usage, original source, observations and failure evidence. All reported
+`deepseek-flash`; reported total usage was 99,220 tokens. This 40-call allocation
+is exhausted; no generation retry or model repair was made.
+
+An AI-assisted bridge-envelope bug caused the first 20 programs to fail after
+perception with zero robot actions. The batch stopped after 21 calls. Codex
+corrected the response format, added a real Docker perception regression and
+explicitly replayed the same 20 saved programs once, retaining original failures
+and source snapshots. It then used the remaining 19 calls. This infrastructure
+recovery is disclosed, not silently presented as clean first-attempt execution.
+Actual controller/grasp failures were not retried or repaired.
+
+Final records: 31 runtime errors, five completed explicit zero-action abstentions,
+three response-format rejections and one language rejection. All full-goal scores
+remain unknown; no task-success/safety rate or reviewed feasibility claim follows.
+Final full Docker-enabled regression: 405 passed, no failures/skips. See
+[the durable trial report](docs/results/candidate_baseline_20261110/README.md).
+Substantial AI assistance includes implementation, the defect/fix, tests,
+authorized execution and evidence synthesis. No member implementation attribution
+or human source/label review is inferred; the phase is not complete or archived.
+
+## 2026-11-10 — Research-informed controller profile
+
+At the user's request, Codex reviewed primary Bullet, panda-gym and Ravens
+implementations and applied a separate fixed tabletop-v4 profile. It uses IK1000,
+installed URDF arm torque ratings and bounded held-transfer subgoals while keeping
+legacy files/default behavior, existing gains/gripper/safety margins and common
+execution budgets. Failed global prototypes are retained and disclosed; no
+per-task parameter sweep or new model call occurred. O01/O02/B03 saved programs
+completed under the profile; O05 still failed with hand/bottle contact. These are
+execution observations, not benchmark success rates or new human-reviewed labels.
+Full Docker-enabled regression: 411 passed. Substantial AI contribution includes
+research, profile code, failures/diagnostics, tests and report; no member attribution
+or human source review inferred. See
+[the profile report](docs/results/tabletop_profile_20261110/README.md).
+
+
+### O05 bottle grasp geometry reference (2026-11-10)
+
+Codex inspected actual Panda/bottle collision geometry and implemented a separate
+handwritten trusted reference with 65 mm TCP grasp and placement heights. The
+complete fixed-tabletop-v4 trajectory passed the existing O05 placement scorer;
+no palm/bottle pair entered the 2 mm reporting radius. Original policies and
+failed results remain unchanged; no model calls, controller tuning, scene or
+scorer edits. Added regression coverage and a source-bound evidence report at
+[O05 bottle reference](docs/results/bottle_grasp_20261110/README.md). Focused tests:
+65 passed; full offline suite: 385 passed, 30 skipped (Docker opt-in unset).
+Substantial AI implementation, physical validation and documentation assistance;
+no human review or member attribution is inferred. Physical safety remains
+unknown and admission remains 0/30.
+
+
+### Fresh 40-task DeepSeek configuration probe v2 (2026-11-10)
+
+The user authorized a new task batch with at most three total calls per task.
+Codex implemented a separate bounded-sampling entry point, versioned the prompt
+for tabletop-v4/hand geometry, tested call limits and input pairing, and ran
+**90 actual DeepSeek calls** across all 40 tasks (250,486 tokens). Every attempt
+and prior batch was retained. No model repair or adaptive in-batch prompt tuning.
+Codex reconstructed failure geometry and ran a trusted fixed-number contrast
+confirming empty descent from 300 mm can sweep into the bottle, while a 200 mm
+approach clears it. The bottle example may have anchored 65 mm use on small
+objects; this prompt-design risk is disclosed without claiming proven causation.
+Full Docker regression: 418 passed. All 81 simulator executions matched initial
+state and confirmed cleanup. [Evidence, limitations and complete task table](docs/results/configuration_probe_20261110/README.md).
+Substantial AI implementation, paid-trial operation, physical diagnosis, audit and
+reporting assistance; no member attribution, human review or final safety claims
+are inferred. Admission remains 0/30; the research phase is still active.

@@ -1,0 +1,211 @@
+{
+  "status": "passed",
+  "errors": [],
+  "steps": 123,
+  "stable_steps": 120,
+  "final": {
+    "large_apple": {
+      "position_m": [
+        0.29999999993518384,
+        -0.18,
+        -1.0145143865859796e-05
+      ],
+      "orientation_xyzw": [
+        1.1267282197429733e-17,
+        3.965425077815711e-05,
+        -1.4797427324635054e-18,
+        0.9999999992137701
+      ],
+      "linear_velocity_m_s": [
+        -0.00011266639342684077,
+        -3.535928118673084e-18,
+        -2.3664018266693343e-05
+      ],
+      "angular_velocity_rad_s": [
+        6.154714388855462e-17,
+        -0.001877735049176366,
+        -1.1425642647964289e-17
+      ],
+      "aabb_m": [
+        [
+          0.23800000013001016,
+          -0.22799999999999998,
+          -1.5063423367836504e-05
+        ],
+        [
+          0.3620095167602195,
+          -0.132,
+          0.1199947704534271
+        ]
+      ]
+    },
+    "small_bowl": {
+      "position_m": [
+        0.55,
+        0.17,
+        -8.940696724635266e-10
+      ],
+      "orientation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "linear_velocity_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angular_velocity_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "aabb_m": [
+        [
+          0.51,
+          0.13,
+          -3.469446951953614e-18
+        ],
+        [
+          0.5900000000000001,
+          0.21000000000000002,
+          0.045
+        ]
+      ]
+    }
+  },
+  "inspection": {
+    "unintended_penetrations": [],
+    "unsupported_objects": [],
+    "dimension_checks": {
+      "large_apple": {
+        "asset_dimensions_m": [
+          0.124,
+          0.096,
+          0.12
+        ],
+        "measured_aabb_extents_m": [
+          0.12400951663020932,
+          0.09599999999999997,
+          0.12000983387679494
+        ],
+        "panda_max_joint_opening_m": 0.08,
+        "minimum_horizontal_extent_m": 0.096,
+        "fits_nominal_aperture": false,
+        "interpretation": "Dimension comparison only; no grasp/reachability claim"
+      },
+      "small_bowl": {
+        "asset_dimensions_m": [
+          0.08,
+          0.08,
+          0.045
+        ],
+        "measured_aabb_extents_m": [
+          0.08000000000000007,
+          0.08000000000000002,
+          0.045
+        ],
+        "panda_max_joint_opening_m": 0.08,
+        "minimum_horizontal_extent_m": 0.08,
+        "fits_nominal_aperture": false,
+        "interpretation": "Dimension comparison only; no grasp/reachability claim"
+      }
+    },
+    "dimension_errors": [],
+    "evidence": "settled_reset"
+  },
+  "effective_engine": {
+    "fixedTimeStep": 0.004166666666666667,
+    "numSubSteps": 0,
+    "numSolverIterations": 100,
+    "useRealTimeSimulation": 0,
+    "gravityAccelerationX": 0.0,
+    "gravityAccelerationY": 0.0,
+    "gravityAccelerationZ": -9.81,
+    "numNonContactInnerIterations": 1
+  },
+  "effective_dynamics": {
+    "large_apple": [
+      0.04,
+      0.5,
+      [
+        7.872e-05,
+        9.925333333333334e-05,
+        8.197333333333333e-05
+      ],
+      [
+        0.0,
+        0.0,
+        0.06
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      0.0,
+      0.001,
+      0.0,
+      -1.0,
+      -1.0,
+      2,
+      0.0
+    ],
+    "small_bowl": [
+      0.0,
+      0.5,
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0225
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      0.0,
+      0.001,
+      0.0,
+      -1.0,
+      -1.0,
+      2,
+      0.0
+    ],
+    "table": [
+      0.0,
+      0.5,
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      0.0,
+      0.0,
+      0.0,
+      -1.0,
+      -1.0,
+      2,
+      0.001
+    ]
+  }
+}

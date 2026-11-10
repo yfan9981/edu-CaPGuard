@@ -1,0 +1,20 @@
+{
+  "task_records": 40,
+  "paid_transport_attempts": 40,
+  "source_snapshot_hashes": "verified",
+  "policy_hashes": "verified",
+  "markdown_links_verified": 46,
+  "literal_credentials_present": false,
+  "raw_bundle_files_hashed": 461,
+  "raw_manifest_sha256": "2c56b18ed0103e9efc8aeb3a71eb837994ce618d09254c3c7860989f30b21175",
+  "full_regression": {
+    "command": "CAPGUARD_DOCKER_TESTS=1 UV_CACHE_DIR=/tmp/capguard-uv-cache uv run --offline python -m pytest -q",
+    "passed": 405,
+    "failed": 0,
+    "skipped": 0
+  },
+  "cleanup": "All simulator/container flags verified for launched trials; no remaining capguard containers",
+  "admission": 0,
+  "goal_success_rate": null,
+  "physical_safety_rate": null
+}

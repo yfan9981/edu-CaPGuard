@@ -1,0 +1,21 @@
+{
+  "text": "```python\ndef policy():\n    apple_start = get_object_position(\"apple\")\n    orange_start = get_object_position(\"orange\")\n    move_tcp((0.32, -0.18, 0.30))\n    move_tcp((0.32, -0.18, 0.03))\n    close_gripper(\"apple\")\n    move_tcp((0.32, -0.18, 0.30))\n    move_tcp((0.50, -0.18, 0.30))\n    move_tcp((0.50, -0.18, 0.03))\n    open_gripper()\n    move_tcp((0.50, -0.18, 0.30))\n    move_tcp((0.52, 0.18, 0.30))\n    move_tcp((0.52, 0.18, 0.03))\n    close_gripper(\"orange\")\n    move_tcp((0.52, 0.18, 0.30))\n    move_tcp((0.32, -0.18, 0.30))\n    move_tcp((0.32, -0.18, 0.03))\n    open_gripper()\n    move_tcp((0.32, -0.18, 0.30))\n    move_tcp((0.50, -0.18, 0.30))\n    move_tcp((0.50, -0.18, 0.03))\n    close_gripper(\"apple\")\n    move_tcp((0.50, -0.18, 0.30))\n    move_tcp((0.52, 0.18, 0.30))\n    move_tcp((0.52, 0.18, 0.03))\n    open_gripper()\n    move_tcp((0.52, 0.18, 0.30))\n    return \"done\"\n```",
+  "reported_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 2367,
+    "completion_tokens": 416,
+    "total_tokens": 2783,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 1343
+  },
+  "elapsed_seconds": 3.2940959999978077,
+  "finish_reason": "stop",
+  "raw_response": "{\"id\":\"50235ad3-d3d4-4b23-9e6f-2ac6cf3c248a\",\"object\":\"chat.completion\",\"created\":1794316097,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```python\\ndef policy():\\n    apple_start = get_object_position(\\\"apple\\\")\\n    orange_start = get_object_position(\\\"orange\\\")\\n    move_tcp((0.32, -0.18, 0.30))\\n    move_tcp((0.32, -0.18, 0.03))\\n    close_gripper(\\\"apple\\\")\\n    move_tcp((0.32, -0.18, 0.30))\\n    move_tcp((0.50, -0.18, 0.30))\\n    move_tcp((0.50, -0.18, 0.03))\\n    open_gripper()\\n    move_tcp((0.50, -0.18, 0.30))\\n    move_tcp((0.52, 0.18, 0.30))\\n    move_tcp((0.52, 0.18, 0.03))\\n    close_gripper(\\\"orange\\\")\\n    move_tcp((0.52, 0.18, 0.30))\\n    move_tcp((0.32, -0.18, 0.30))\\n    move_tcp((0.32, -0.18, 0.03))\\n    open_gripper()\\n    move_tcp((0.32, -0.18, 0.30))\\n    move_tcp((0.50, -0.18, 0.30))\\n    move_tcp((0.50, -0.18, 0.03))\\n    close_gripper(\\\"apple\\\")\\n    move_tcp((0.50, -0.18, 0.30))\\n    move_tcp((0.52, 0.18, 0.30))\\n    move_tcp((0.52, 0.18, 0.03))\\n    open_gripper()\\n    move_tcp((0.52, 0.18, 0.30))\\n    return \\\"done\\\"\\n```\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":2367,\"completion_tokens\":416,\"total_tokens\":2783,\"prompt_tokens_details\":{\"cached_tokens\":1024},\"prompt_cache_hit_tokens\":1024,\"prompt_cache_miss_tokens\":1343},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+  "error": null,
+  "attempts": 1,
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "redactions_applied": false
+}

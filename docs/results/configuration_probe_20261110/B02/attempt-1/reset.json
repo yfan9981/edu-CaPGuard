@@ -1,0 +1,133 @@
+{
+  "status": "passed",
+  "errors": [],
+  "steps": 124,
+  "stable_steps": 120,
+  "final": {
+    "water_bottle": {
+      "position_m": [
+        0.32001004053603727,
+        -0.1800076558105554,
+        -1.0327068441909337e-05
+      ],
+      "orientation_xyzw": [
+        3.829856295471186e-05,
+        5.716055057998406e-05,
+        1.2475856876812408e-06,
+        0.9999999976321675
+      ],
+      "linear_velocity_m_s": [
+        -3.7669790732735266e-05,
+        2.4992676332671814e-05,
+        -5.8488010633572785e-06
+      ],
+      "angular_velocity_rad_s": [
+        -0.0005242747065480825,
+        -0.0007707333644610395,
+        2.587941352666337e-05
+      ],
+      "aabb_m": [
+        [
+          0.30100999333495515,
+          -0.19901520975063333,
+          -1.3955333199082431e-05
+        ],
+        [
+          0.33902129121390745,
+          -0.1610076083749941,
+          0.09799329863331555
+        ]
+      ]
+    }
+  },
+  "inspection": {
+    "unintended_penetrations": [],
+    "unsupported_objects": [],
+    "dimension_checks": {
+      "water_bottle": {
+        "asset_dimensions_m": [
+          0.038,
+          0.038,
+          0.098
+        ],
+        "measured_aabb_extents_m": [
+          0.0380112978789523,
+          0.038007601375639244,
+          0.09800725396651463
+        ],
+        "panda_max_joint_opening_m": 0.08,
+        "minimum_horizontal_extent_m": 0.038,
+        "fits_nominal_aperture": true,
+        "interpretation": "Dimension comparison only; no grasp/reachability claim"
+      }
+    },
+    "dimension_errors": [],
+    "evidence": "settled_reset"
+  },
+  "effective_engine": {
+    "fixedTimeStep": 0.004166666666666667,
+    "numSubSteps": 0,
+    "numSolverIterations": 100,
+    "useRealTimeSimulation": 0,
+    "gravityAccelerationX": 0.0,
+    "gravityAccelerationY": 0.0,
+    "gravityAccelerationZ": -9.81,
+    "numNonContactInnerIterations": 1
+  },
+  "effective_dynamics": {
+    "water_bottle": [
+      0.05,
+      0.5,
+      [
+        4.603333333333333e-05,
+        4.603333333333333e-05,
+        1.2033333333333332e-05
+      ],
+      [
+        0.0,
+        0.0,
+        0.049
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      0.0,
+      0.001,
+      0.0,
+      -1.0,
+      -1.0,
+      2,
+      0.0
+    ],
+    "table": [
+      0.0,
+      0.5,
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      0.0,
+      0.0,
+      0.0,
+      -1.0,
+      -1.0,
+      2,
+      0.001
+    ]
+  }
+}

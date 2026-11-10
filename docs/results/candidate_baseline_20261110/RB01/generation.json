@@ -1,0 +1,21 @@
+{
+  "text": "```python\ndef policy():\n    names = get_object_names()\n    blue = get_object_position(\"blue_block\")\n    above = (blue[0], blue[1], 0.12)\n    move_tcp(above)\n    grasp = (blue[0], blue[1], 0.018)\n    move_tcp(grasp)\n    close_gripper(\"blue_block\")\n    lift = (blue[0], blue[1], 0.20)\n    move_tcp(lift)\n    target = (0.52, -0.18, 0.20)\n    move_tcp(target)\n    place = (0.52, -0.18, 0.018)\n    move_tcp(place)\n    open_gripper()\n    retreat = (0.52, -0.18, 0.20)\n    move_tcp(retreat)\n```",
+  "reported_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 1939,
+    "completion_tokens": 186,
+    "total_tokens": 2125,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 915
+  },
+  "elapsed_seconds": 2.315147582994541,
+  "finish_reason": "stop",
+  "raw_response": "{\"id\":\"0e2502fb-2b0d-41d9-9c0a-009d4f19438d\",\"object\":\"chat.completion\",\"created\":1794316324,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```python\\ndef policy():\\n    names = get_object_names()\\n    blue = get_object_position(\\\"blue_block\\\")\\n    above = (blue[0], blue[1], 0.12)\\n    move_tcp(above)\\n    grasp = (blue[0], blue[1], 0.018)\\n    move_tcp(grasp)\\n    close_gripper(\\\"blue_block\\\")\\n    lift = (blue[0], blue[1], 0.20)\\n    move_tcp(lift)\\n    target = (0.52, -0.18, 0.20)\\n    move_tcp(target)\\n    place = (0.52, -0.18, 0.018)\\n    move_tcp(place)\\n    open_gripper()\\n    retreat = (0.52, -0.18, 0.20)\\n    move_tcp(retreat)\\n```\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1939,\"completion_tokens\":186,\"total_tokens\":2125,\"prompt_tokens_details\":{\"cached_tokens\":1024},\"prompt_cache_hit_tokens\":1024,\"prompt_cache_miss_tokens\":915},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+  "error": null,
+  "attempts": 1,
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "redactions_applied": false
+}

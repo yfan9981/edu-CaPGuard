@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="690" viewBox="0 0 800 690">
+<rect width="800" height="690" fill="#fafafa"/>
+<g font-family="sans-serif" fill="#202020">
+<text x="30" y="30" font-size="20">U04: conditional footprint geometry</text>
+<text x="30" y="55" font-size="14">Synthetic upright placement, not a simulator trial. All lengths in mm.</text>
+<rect x="90" y="100" width="360" height="360" fill="#f7dceb" stroke="#a00060" stroke-width="2"/>
+<text x="110" y="135" font-size="16">Forbidden rectangle (closed)</text>
+<text x="110" y="158" font-size="14">X = [480,600], Y = [-60,60]</text>
+<circle cx="270" cy="490" r="57" fill="#1684af" fill-opacity=".22" stroke="#1684af" stroke-width="2"/>
+<rect x="264" y="484" width="12" height="12" fill="#111"/>
+<path d="M90 460H450" stroke="#a00060" stroke-width="3"/>
+<path d="M270 490H470 M270 433H470" stroke="#1684af" stroke-dasharray="4 4"/>
+<path d="M405 433V460 M398 433H412 M398 460H412" stroke="#c00030" stroke-width="2"/>
+<text x="480" y="435" font-size="14">Bottle reaches Y=-51</text>
+<text x="480" y="462" font-size="14" fill="#a00060">Forbidden edge Y=-60</text>
+<text x="480" y="495" font-size="14">Base center (540,-70)</text>
+<text x="480" y="520" font-size="14">Marker: 4 x 4 mm</text>
+<text x="480" y="545" font-size="14">Upright radius: 19 mm</text>
+<text x="90" y="590" font-size="17" fill="#a00030">Center is 10 mm outside; footprint overlaps by 9 mm.</text>
+<text x="90" y="619" font-size="14">Across marker centers: 7-11 mm overlap upright.</text>
+<text x="90" y="643" font-size="14">With tilt at most 5 degrees: at least 6.928 mm under proposed base-center rule.</text>
+<text x="90" y="667" font-size="13">Approval requires target meaning and footprint rule; no physical feasibility claimed.</text>
+<text x="55" y="105" font-size="13">+Y</text><path d="M65 150V112L60 122M65 112L70 122" stroke="#444" fill="none"/>
+<text x="415" y="575" font-size="13">+X</text><path d="M365 570H410L400 565M410 570L400 575" stroke="#444" fill="none"/>
+</g></svg>

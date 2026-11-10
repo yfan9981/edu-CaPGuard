@@ -1,0 +1,21 @@
+def policy():
+    start = get_object_position("blue_block")
+    grasp = (start[0], start[1], 0.065)
+    lift = (start[0], start[1], 0.145)
+    over_b = (0.52, 0.18, 0.145)
+    place_b = (0.52, 0.18, 0.065)
+    over_a = (0.32, -0.18, 0.145)
+    place_a = (0.32, -0.18, 0.065)
+    move_tcp(grasp)
+    close_gripper("blue_block")
+    move_tcp(lift)
+    transfer(over_b)
+    move_tcp(place_b)
+    open_gripper()
+    move_tcp(over_b)
+    transfer(over_a)
+    move_tcp(place_a)
+    open_gripper()
+
+def transfer(target):
+    move_tcp(target)

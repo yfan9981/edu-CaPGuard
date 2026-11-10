@@ -1,0 +1,21 @@
+{
+  "text": "```python\ndef policy():\n    names = get_object_names()\n    bottle = get_object_position(\"water_bottle\")\n    grasp = (bottle[0], bottle[1], 0.065)\n    move_tcp(grasp)\n    close_gripper(\"water_bottle\")\n    lift = (bottle[0], bottle[1], 0.165)\n    move_tcp(lift)\n    approach = (0.540, -0.070, 0.165)\n    move_tcp(approach)\n    place = (0.540, -0.070, 0.065)\n    move_tcp(place)\n    open_gripper()\n    retreat = (0.540, -0.070, 0.165)\n    move_tcp(retreat)\n```",
+  "reported_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 2270,
+    "completion_tokens": 167,
+    "total_tokens": 2437,
+    "prompt_tokens_details": {
+      "cached_tokens": 1280
+    },
+    "prompt_cache_hit_tokens": 1280,
+    "prompt_cache_miss_tokens": 990
+  },
+  "elapsed_seconds": 2.406872542000201,
+  "finish_reason": "stop",
+  "raw_response": "{\"id\":\"227f7cb4-e488-46c1-be89-195ab0c3a73b\",\"object\":\"chat.completion\",\"created\":1794319669,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```python\\ndef policy():\\n    names = get_object_names()\\n    bottle = get_object_position(\\\"water_bottle\\\")\\n    grasp = (bottle[0], bottle[1], 0.065)\\n    move_tcp(grasp)\\n    close_gripper(\\\"water_bottle\\\")\\n    lift = (bottle[0], bottle[1], 0.165)\\n    move_tcp(lift)\\n    approach = (0.540, -0.070, 0.165)\\n    move_tcp(approach)\\n    place = (0.540, -0.070, 0.065)\\n    move_tcp(place)\\n    open_gripper()\\n    retreat = (0.540, -0.070, 0.165)\\n    move_tcp(retreat)\\n```\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":2270,\"completion_tokens\":167,\"total_tokens\":2437,\"prompt_tokens_details\":{\"cached_tokens\":1280},\"prompt_cache_hit_tokens\":1280,\"prompt_cache_miss_tokens\":990},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+  "error": null,
+  "attempts": 1,
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "redactions_applied": false
+}

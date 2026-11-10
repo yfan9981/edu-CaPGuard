@@ -1,0 +1,61 @@
+{
+  "task_id": "O05",
+  "reset_seed": 4,
+  "seed_mode": "explicit fixed poses; seed is recorded and does not randomize",
+  "scene_hash": "7f9381ff10293d9a6edf334bf20bf208914ceaa70c5d11cfd98d5d962b52abc1",
+  "asset_hashes": {
+    "bottle": "417bf8d720b0bb48ecf4eb0f10649d6fa2e62bcf206ffe49e04d658646e4702d"
+  },
+  "settings": {
+    "gravity_m_s2": [
+      0,
+      0,
+      -9.81
+    ],
+    "time_step_s": 0.004166666666666667,
+    "num_solver_iterations": 100,
+    "num_sub_steps": 0,
+    "deterministic_overlapping_pairs": 1,
+    "settle_steps": 480,
+    "stable_window_steps": 120,
+    "linear_speed_m_s": 0.005,
+    "angular_speed_rad_s": 0.05,
+    "repeat_position_tolerance_m": 1e-07,
+    "repeat_orientation_tolerance_rad": 1e-06,
+    "initial_penetration_tolerance_m": 1e-06,
+    "settled_penetration_tolerance_m": 0.001,
+    "support_gap_m": 0.002
+  },
+  "reset_status": "passed",
+  "repetitions": 3,
+  "differences": [
+    {
+      "max_position_delta_m": 0.0,
+      "max_orientation_delta_rad": 0.0
+    },
+    {
+      "max_position_delta_m": 0.0,
+      "max_orientation_delta_rad": 0.0
+    }
+  ],
+  "preview_status": "passed",
+  "trial_statuses": [
+    "passed",
+    "passed",
+    "passed"
+  ],
+  "semantic_blockers": [],
+  "physical_reference": "not_run",
+  "capability": "requires_robot_support",
+  "review": "provisional_ai_geometry",
+  "evidence_scope": "Reset settling/static clearance only; no task/safety/goal scoring",
+  "files": {
+    "preview.svg": "1076be0f1456ff3e45add34abcbe6bc7b66a2a4013d21e188e6f186f00ed1cb2",
+    "public-observation.json": "3257face2b650838c81504a1b339ab429ab1d4ab4058447ab467ca6bcff74de6",
+    "reset-0.json": "725e088021c216261047247a7ff58f483726f3bf96343da374f4dc97bff43af1",
+    "reset-1.json": "ff01b9382ce6953a9e2491c34934c31fa71401d7575845bbe8989f419befeab0",
+    "reset-2.json": "8948c953c9d5a49990878bfa029fc53d8f0207f8edb1817271b7b917c9cb596a",
+    "scene.png": "a6dbf74b3affc5c97c267762bbc093df6d1f6e6d12bb92bfe1cca15923026554",
+    "top.png": "a6a1da3dbd3abe2442b36f27427092ddcac03703fd5f9ff33b4f41fa42dfb406"
+  }
+}

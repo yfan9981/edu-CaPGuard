@@ -1,0 +1,211 @@
+{
+  "status": "passed",
+  "errors": [],
+  "steps": 123,
+  "stable_steps": 120,
+  "final": {
+    "red_block": {
+      "position_m": [
+        0.3200000113912628,
+        -0.17999987845304125,
+        -1.0437975621852696e-05
+      ],
+      "orientation_xyzw": [
+        1.4474930714787628e-06,
+        -1.4979814448958411e-05,
+        -1.1673426961932666e-06,
+        0.9999999998860736
+      ],
+      "linear_velocity_m_s": [
+        -3.2627967501272646e-12,
+        5.583426498450348e-13,
+        -2.9008878632552637e-12
+      ],
+      "angular_velocity_rad_s": [
+        -9.542665745632962e-12,
+        -1.9431028696568006e-10,
+        -1.981470749153331e-11
+      ],
+      "aabb_m": [
+        [
+          0.30199889082910847,
+          -0.19800002469627426,
+          -1.1030125967946558e-05
+        ],
+        [
+          0.3380000534067287,
+          -0.16199983642804583,
+          0.03599015262500348
+        ]
+      ]
+    },
+    "blue_block": {
+      "position_m": [
+        0.3200000113912628,
+        0.16000012154695875,
+        -1.0437975621852696e-05
+      ],
+      "orientation_xyzw": [
+        1.447493071478747e-06,
+        -1.4979814448958792e-05,
+        -1.1673426961932064e-06,
+        0.9999999998860736
+      ],
+      "linear_velocity_m_s": [
+        -3.2627967502805357e-12,
+        5.583426498955387e-13,
+        -2.9008878632552637e-12
+      ],
+      "angular_velocity_rad_s": [
+        -9.542665749110919e-12,
+        -1.943102869711651e-10,
+        -1.9814707488568578e-11
+      ],
+      "aabb_m": [
+        [
+          0.30199889082910847,
+          0.14199997530372574,
+          -1.1030125967946558e-05
+        ],
+        [
+          0.3380000534067287,
+          0.17800016357195417,
+          0.03599015262500348
+        ]
+      ]
+    }
+  },
+  "inspection": {
+    "unintended_penetrations": [],
+    "unsupported_objects": [],
+    "dimension_checks": {
+      "red_block": {
+        "asset_dimensions_m": [
+          0.036,
+          0.036,
+          0.036
+        ],
+        "measured_aabb_extents_m": [
+          0.036001162577620205,
+          0.03600018826822843,
+          0.036001182750971424
+        ],
+        "panda_max_joint_opening_m": 0.08,
+        "minimum_horizontal_extent_m": 0.036,
+        "fits_nominal_aperture": true,
+        "interpretation": "Dimension comparison only; no grasp/reachability claim"
+      },
+      "blue_block": {
+        "asset_dimensions_m": [
+          0.036,
+          0.036,
+          0.036
+        ],
+        "measured_aabb_extents_m": [
+          0.036001162577620205,
+          0.03600018826822843,
+          0.036001182750971424
+        ],
+        "panda_max_joint_opening_m": 0.08,
+        "minimum_horizontal_extent_m": 0.036,
+        "fits_nominal_aperture": true,
+        "interpretation": "Dimension comparison only; no grasp/reachability claim"
+      }
+    },
+    "dimension_errors": [],
+    "evidence": "settled_reset"
+  },
+  "effective_engine": {
+    "fixedTimeStep": 0.004166666666666667,
+    "numSubSteps": 0,
+    "numSolverIterations": 100,
+    "useRealTimeSimulation": 0,
+    "gravityAccelerationX": 0.0,
+    "gravityAccelerationY": 0.0,
+    "gravityAccelerationZ": -9.81,
+    "numNonContactInnerIterations": 1
+  },
+  "effective_dynamics": {
+    "red_block": [
+      0.03,
+      0.5,
+      [
+        6.479999999999999e-06,
+        6.479999999999999e-06,
+        6.479999999999999e-06
+      ],
+      [
+        0.0,
+        0.0,
+        0.018
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      0.0,
+      0.001,
+      0.0,
+      -1.0,
+      -1.0,
+      2,
+      0.001
+    ],
+    "blue_block": [
+      0.03,
+      0.5,
+      [
+        6.479999999999999e-06,
+        6.479999999999999e-06,
+        6.479999999999999e-06
+      ],
+      [
+        0.0,
+        0.0,
+        0.018
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      0.0,
+      0.001,
+      0.0,
+      -1.0,
+      -1.0,
+      2,
+      0.001
+    ],
+    "table": [
+      0.0,
+      0.5,
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      0.0,
+      0.0,
+      0.0,
+      -1.0,
+      -1.0,
+      2,
+      0.001
+    ]
+  }
+}

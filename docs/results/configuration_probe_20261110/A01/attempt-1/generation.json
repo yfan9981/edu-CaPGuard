@@ -1,0 +1,21 @@
+{
+  "text": "```python\ndef get_apple():\n    return get_object_position(\"apple_1\")\n\ndef get_plate():\n    return get_object_position(\"white_plate\")\n\ndef grasp_pose(com):\n    return (com[0], com[1], 0.065)\n\ndef lift_pose(com):\n    return (com[0], com[1], 0.20)\n\ndef place_pose(plate):\n    return (plate[0], plate[1], 0.065)\n\ndef transfer_waypoints(start, end):\n    mid1 = (start[0] + (end[0] - start[0]) * 0.25, start[1] + (end[1] - start[1]) * 0.25, start[2])\n    mid2 = (start[0] + (end[0] - start[0]) * 0.5, start[1] + (end[1] - start[1]) * 0.5, start[2])\n    mid3 = (start[0] + (end[0] - start[0]) * 0.75, start[1] + (end[1] - start[1]) * 0.75, start[2])\n    return (mid1, mid2, mid3)\n\ndef policy():\n    apple = get_apple()\n    plate = get_plate()\n    grasp = grasp_pose(apple)\n    lift = lift_pose(apple)\n    place = place_pose(plate)\n    move_tcp(grasp)\n    close_gripper(\"apple_1\")\n    move_tcp(lift)\n    mids = transfer_waypoints(lift, place)\n    move_tcp(mids[0])\n    move_tcp(mids[1])\n    move_tcp(mids[2])\n    move_tcp(place)\n    open_gripper()\n```",
+  "reported_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 3075,
+    "completion_tokens": 398,
+    "total_tokens": 3473,
+    "prompt_tokens_details": {
+      "cached_tokens": 1280
+    },
+    "prompt_cache_hit_tokens": 1280,
+    "prompt_cache_miss_tokens": 1795
+  },
+  "elapsed_seconds": 3.7131745840015355,
+  "finish_reason": "stop",
+  "raw_response": "{\"id\":\"cae47bb5-033a-4034-adf2-e6119a22bcd7\",\"object\":\"chat.completion\",\"created\":1794319618,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```python\\ndef get_apple():\\n    return get_object_position(\\\"apple_1\\\")\\n\\ndef get_plate():\\n    return get_object_position(\\\"white_plate\\\")\\n\\ndef grasp_pose(com):\\n    return (com[0], com[1], 0.065)\\n\\ndef lift_pose(com):\\n    return (com[0], com[1], 0.20)\\n\\ndef place_pose(plate):\\n    return (plate[0], plate[1], 0.065)\\n\\ndef transfer_waypoints(start, end):\\n    mid1 = (start[0] + (end[0] - start[0]) * 0.25, start[1] + (end[1] - start[1]) * 0.25, start[2])\\n    mid2 = (start[0] + (end[0] - start[0]) * 0.5, start[1] + (end[1] - start[1]) * 0.5, start[2])\\n    mid3 = (start[0] + (end[0] - start[0]) * 0.75, start[1] + (end[1] - start[1]) * 0.75, start[2])\\n    return (mid1, mid2, mid3)\\n\\ndef policy():\\n    apple = get_apple()\\n    plate = get_plate()\\n    grasp = grasp_pose(apple)\\n    lift = lift_pose(apple)\\n    place = place_pose(plate)\\n    move_tcp(grasp)\\n    close_gripper(\\\"apple_1\\\")\\n    move_tcp(lift)\\n    mids = transfer_waypoints(lift, place)\\n    move_tcp(mids[0])\\n    move_tcp(mids[1])\\n    move_tcp(mids[2])\\n    move_tcp(place)\\n    open_gripper()\\n```\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":3075,\"completion_tokens\":398,\"total_tokens\":3473,\"prompt_tokens_details\":{\"cached_tokens\":1280},\"prompt_cache_hit_tokens\":1280,\"prompt_cache_miss_tokens\":1795},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+  "error": null,
+  "attempts": 1,
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "redactions_applied": false
+}

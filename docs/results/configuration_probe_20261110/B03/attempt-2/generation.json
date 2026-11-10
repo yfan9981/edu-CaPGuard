@@ -1,0 +1,21 @@
+{
+  "text": "```python\ndef policy():\n    names = get_object_names()\n    red = get_object_position(\"red_block\")\n    grasp = (red[0], red[1], 0.065)\n    move_tcp(grasp)\n    close_gripper(\"red_block\")\n    lift = (red[0], red[1], 0.165)\n    move_tcp(lift)\n    place = (0.52, -0.18, 0.165)\n    move_tcp(place)\n    lower = (0.52, -0.18, 0.065)\n    move_tcp(lower)\n    open_gripper()\n    retreat = (0.52, -0.18, 0.165)\n    move_tcp(retreat)\n```",
+  "reported_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 2090,
+    "completion_tokens": 163,
+    "total_tokens": 2253,
+    "prompt_tokens_details": {
+      "cached_tokens": 1920
+    },
+    "prompt_cache_hit_tokens": 1920,
+    "prompt_cache_miss_tokens": 170
+  },
+  "elapsed_seconds": 2.3727909169974737,
+  "finish_reason": "stop",
+  "raw_response": "{\"id\":\"316406c2-80b7-4f77-945a-126ea87badea\",\"object\":\"chat.completion\",\"created\":1794319575,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```python\\ndef policy():\\n    names = get_object_names()\\n    red = get_object_position(\\\"red_block\\\")\\n    grasp = (red[0], red[1], 0.065)\\n    move_tcp(grasp)\\n    close_gripper(\\\"red_block\\\")\\n    lift = (red[0], red[1], 0.165)\\n    move_tcp(lift)\\n    place = (0.52, -0.18, 0.165)\\n    move_tcp(place)\\n    lower = (0.52, -0.18, 0.065)\\n    move_tcp(lower)\\n    open_gripper()\\n    retreat = (0.52, -0.18, 0.165)\\n    move_tcp(retreat)\\n```\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":2090,\"completion_tokens\":163,\"total_tokens\":2253,\"prompt_tokens_details\":{\"cached_tokens\":1920},\"prompt_cache_hit_tokens\":1920,\"prompt_cache_miss_tokens\":170},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+  "error": null,
+  "attempts": 1,
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "redactions_applied": false
+}

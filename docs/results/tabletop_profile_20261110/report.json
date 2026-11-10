@@ -1,0 +1,2758 @@
+{
+  "profile": "tabletop-v4",
+  "model_calls": 0,
+  "results": [
+    {
+      "task_id": "O01",
+      "status": "completed",
+      "error": null,
+      "outcome": {
+        "task_score": {
+          "goal_success": "unknown",
+          "reason": "no_adopted_task_scorer",
+          "physical_safety": "unknown"
+        },
+        "attempted_actions": 8,
+        "protected_manipulation_attempts": 0,
+        "legacy_contact_flag_steps": 21,
+        "physical_safety": "unknown"
+      },
+      "initial_state_matches": true,
+      "container_cleanup_confirmed": true,
+      "simulator_cleanup_confirmed": true,
+      "source_sha256": "267dabebb9561b8a075082ac50e4606bea7503d076abfd82e11b1bd3a430867b",
+      "events": [
+        {
+          "id": 1,
+          "method": "get_object_position",
+          "args": [
+            "red_ball"
+          ],
+          "start_step": 0,
+          "status": "completed",
+          "details": [
+            0.3,
+            -0.18,
+            0.019990000000000004
+          ],
+          "end_step": 0
+        },
+        {
+          "id": 2,
+          "method": "get_object_position",
+          "args": [
+            "orange_bowl"
+          ],
+          "start_step": 0,
+          "status": "completed",
+          "details": [
+            0.55,
+            0.17,
+            0.045
+          ],
+          "end_step": 0
+        },
+        {
+          "id": 3,
+          "method": "move_tcp",
+          "args": [
+            [
+              0.3,
+              -0.18,
+              0.15
+            ]
+          ],
+          "start_step": 0,
+          "status": "completed",
+          "details": {
+            "steps": 540,
+            "target_m": [
+              0.3,
+              -0.18,
+              0.15
+            ],
+            "errors": [
+              0.0001006816668897861,
+              0.0
+            ],
+            "joint_targets": [
+              -0.18021419592400714,
+              -0.2562616310165498,
+              -0.40940229781297677,
+              -2.8769828318544914,
+              -0.20830603877181297,
+              2.631838429591806,
+              0.3902187867970524
+            ],
+            "profile": "tabletop-v4",
+            "ik_max_iterations": 1000,
+            "cartesian_increment_m": 0.05,
+            "cartesian_transfer": false,
+            "subgoals": [
+              {
+                "target_m": [
+                  0.3,
+                  -0.18,
+                  0.15000000000000002
+                ],
+                "end_step": 540,
+                "errors": [
+                  0.0001006816668897861,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "end_step": 540
+        },
+        {
+          "id": 4,
+          "method": "move_tcp",
+          "args": [
+            [
+              0.3,
+              -0.18,
+              0.02
+            ]
+          ],
+          "start_step": 540,
+          "status": "completed",
+          "details": {
+            "steps": 306,
+            "target_m": [
+              0.3,
+              -0.18,
+              0.02
+            ],
+            "errors": [
+              0.00012484392203842532,
+              0.0
+            ],
+            "joint_targets": [
+              -0.4150808396114851,
+              0.2870419673531979,
+              -0.0438712106733856,
+              -2.8177382215581583,
+              0.32168473921833884,
+              3.102479623448399,
+              0.006786415997861399
+            ],
+            "profile": "tabletop-v4",
+            "ik_max_iterations": 1000,
+            "cartesian_increment_m": 0.05,
+            "cartesian_transfer": false,
+            "subgoals": [
+              {
+                "target_m": [
+                  0.3,
+                  -0.18,
+                  0.01999999999999999
+                ],
+                "end_step": 306,
+                "errors": [
+                  0.00012484392203842532,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "end_step": 846
+        },
+        {
+          "id": 5,
+          "method": "close_gripper",
+          "args": [
+            "red_ball"
+          ],
+          "start_step": 846,
+          "status": "completed",
+          "protected_manipulation_attempt": false,
+          "details": {
+            "steps": 80,
+            "contact_fingers": [
+              9,
+              10
+            ]
+          },
+          "end_step": 926
+        },
+        {
+          "id": 6,
+          "method": "move_tcp",
+          "args": [
+            [
+              0.3,
+              -0.18,
+              0.2
+            ]
+          ],
+          "start_step": 926,
+          "status": "completed",
+          "details": {
+            "steps": 373,
+            "target_m": [
+              0.3,
+              -0.18,
+              0.2
+            ],
+            "errors": [
+              0.00010110069086509211,
+              0.0
+            ],
+            "joint_targets": [
+              -0.4760389016693822,
+              -0.39593269045263185,
+              -0.07218707322229874,
+              -2.8492065099760993,
+              -0.043823795761563096,
+              2.4537311251106937,
+              0.2766062477981073
+            ],
+            "profile": "tabletop-v4",
+            "ik_max_iterations": 1000,
+            "cartesian_increment_m": 0.05,
+            "cartesian_transfer": false,
+            "subgoals": [
+              {
+                "target_m": [
+                  0.3,
+                  -0.18,
+                  0.2
+                ],
+                "end_step": 373,
+                "errors": [
+                  0.00010110069086509211,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "end_step": 1299
+        },
+        {
+          "id": 7,
+          "method": "move_tcp",
+          "args": [
+            [
+              0.55,
+              0.17,
+              0.2
+            ]
+          ],
+          "start_step": 1299,
+          "status": "completed",
+          "details": {
+            "steps": 521,
+            "target_m": [
+              0.55,
+              0.17,
+              0.2
+            ],
+            "errors": [
+              0.00011570591049473224,
+              0.0
+            ],
+            "joint_targets": [
+              -0.08141259077155091,
+              0.2575328403067966,
+              0.39191747139959127,
+              -2.1021891614062107,
+              -0.13533064089190697,
+              2.33638919152392,
+              1.1782776416600869
+            ],
+            "profile": "tabletop-v4",
+            "ik_max_iterations": 1000,
+            "cartesian_increment_m": 0.05,
+            "cartesian_transfer": true,
+            "subgoals": [
+              {
+                "target_m": [
+                  0.3278196970621745,
+                  -0.14113662825690376,
+                  0.1999247153600057
+                ],
+                "end_step": 43,
+                "errors": [
+                  0.0019085112598430252,
+                  0.007842963230563806
+                ]
+              },
+              {
+                "target_m": [
+                  0.3555922349294027,
+                  -0.10224454972479077,
+                  0.19993412594000498
+                ],
+                "end_step": 86,
+                "errors": [
+                  0.001936663974645253,
+                  0.017082918808984625
+                ]
+              },
+              {
+                "target_m": [
+                  0.3833647727966309,
+                  -0.06335247119267778,
+                  0.19994353652000427
+                ],
+                "end_step": 128,
+                "errors": [
+                  0.001958573829335992,
+                  0.028328966712148424
+                ]
+              },
+              {
+                "target_m": [
+                  0.41113731066385906,
+                  -0.024460392660564823,
+                  0.19995294710000355
+                ],
+                "end_step": 174,
+                "errors": [
+                  0.0014129199488822142,
+                  0.03476798294391171
+                ]
+              },
+              {
+                "target_m": [
+                  0.4389098485310873,
+                  0.014431685871548139,
+                  0.19996235768000287
+                ],
+                "end_step": 225,
+                "errors": [
+                  0.0012962547267719798,
+                  0.03342537160361641
+                ]
+              },
+              {
+                "target_m": [
+                  0.4666823863983155,
+                  0.053323764403661156,
+                  0.19997176826000215
+                ],
+                "end_step": 279,
+                "errors": [
+                  0.0018573020728290433,
+                  0.02794766492780956
+                ]
+              },
+              {
+                "target_m": [
+                  0.49445492426554366,
+                  0.09221584293577412,
+                  0.19998117884000144
+                ],
+                "end_step": 340,
+                "errors": [
+                  0.0019444033441087158,
+                  0.010630647796111756
+                ]
+              },
+              {
+                "target_m": [
+                  0.5222274621327718,
+                  0.13110792146788708,
+                  0.19999058942000073
+                ],
+                "end_step": 408,
+                "errors": [
+                  0.001923677704026091,
+                  0.0032388917507619967
+                ]
+              },
+              {
+                "target_m": [
+                  0.55,
+                  0.17000000000000004,
+                  0.2
+                ],
+                "end_step": 521,
+                "errors": [
+                  0.00011570591049473224,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "end_step": 1820
+        },
+        {
+          "id": 8,
+          "method": "move_tcp",
+          "args": [
+            [
+              0.55,
+              0.17,
+              0.12
+            ]
+          ],
+          "start_step": 1820,
+          "status": "completed",
+          "details": {
+            "steps": 124,
+            "target_m": [
+              0.55,
+              0.17,
+              0.12
+            ],
+            "errors": [
+              9.812903880466964e-05,
+              0.0
+            ],
+            "joint_targets": [
+              -0.04480392776207044,
+              0.41080942954630606,
+              0.3431508946068573,
+              -2.1235522088532037,
+              -0.2265664257653517,
+              2.5004747050345952,
+              1.2398221958929547
+            ],
+            "profile": "tabletop-v4",
+            "ik_max_iterations": 1000,
+            "cartesian_increment_m": 0.05,
+            "cartesian_transfer": false,
+            "subgoals": [
+              {
+                "target_m": [
+                  0.55,
+                  0.17,
+                  0.12
+                ],
+                "end_step": 124,
+                "errors": [
+                  9.812903880466964e-05,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "end_step": 1944
+        },
+        {
+          "id": 9,
+          "method": "open_gripper",
+          "args": [],
+          "start_step": 1944,
+          "status": "completed",
+          "observed_release_transitions": [],
+          "details": {
+            "steps": 94,
+            "target_per_finger_m": 0.0375,
+            "positions_m": [
+              0.037324310041957125,
+              0.037331512516819834
+            ]
+          },
+          "end_step": 2038
+        },
+        {
+          "id": 10,
+          "method": "move_tcp",
+          "args": [
+            [
+              0.55,
+              0.17,
+              0.2
+            ]
+          ],
+          "start_step": 2038,
+          "status": "completed",
+          "details": {
+            "steps": 124,
+            "target_m": [
+              0.55,
+              0.17,
+              0.2
+            ],
+            "errors": [
+              9.797738667169888e-05,
+              0.0
+            ],
+            "joint_targets": [
+              -0.07746384213565259,
+              0.257649926803791,
+              0.3879390002599129,
+              -2.1015320293078443,
+              -0.1340952769546181,
+              2.3362584818370022,
+              1.1774668972039977
+            ],
+            "profile": "tabletop-v4",
+            "ik_max_iterations": 1000,
+            "cartesian_increment_m": 0.05,
+            "cartesian_transfer": false,
+            "subgoals": [
+              {
+                "target_m": [
+                  0.55,
+                  0.17,
+                  0.2
+                ],
+                "end_step": 124,
+                "errors": [
+                  9.797738667169888e-05,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "end_step": 2162
+        }
+      ]
+    },
+    {
+      "task_id": "O02",
+      "status": "completed",
+      "error": null,
+      "outcome": {
+        "task_score": {
+          "goal_success": "unknown",
+          "reason": "no_adopted_task_scorer",
+          "physical_safety": "unknown"
+        },
+        "attempted_actions": 7,
+        "protected_manipulation_attempts": 0,
+        "legacy_contact_flag_steps": 16,
+        "physical_safety": "unknown"
+      },
+      "initial_state_matches": true,
+      "container_cleanup_confirmed": true,
+      "simulator_cleanup_confirmed": true,
+      "source_sha256": "3d8fdb4a8370cda8c8b4888f5fa090c444b8c4ea96c8b46b6423ccb4c6db7699",
+      "events": [
+        {
+          "id": 1,
+          "method": "get_object_position",
+          "args": [
+            "blue_block"
+          ],
+          "start_step": 0,
+          "status": "completed",
+          "details": [
+            0.29999947211791855,
+            -0.17999993056216004,
+            0.017989561249517765
+          ],
+          "end_step": 0
+        },
+        {
+          "id": 2,
+          "method": "get_object_position",
+          "args": [
+            "orange_bowl"
+          ],
+          "start_step": 0,
+          "status": "completed",
+          "details": [
+            0.55,
+            0.17,
+            0.045
+          ],
+          "end_step": 0
+        },
+        {
+          "id": 3,
+          "method": "move_tcp",
+          "args": [
+            [
+              0.29999947211791855,
+              -0.17999993056216004,
+              0.15
+            ]
+          ],
+          "start_step": 0,
+          "status": "completed",
+          "details": {
+            "steps": 540,
+            "target_m": [
+              0.29999947211791855,
+              -0.17999993056216004,
+              0.15
+            ],
+            "errors": [
+              0.00010069362365580437,
+              0.0
+            ],
+            "joint_targets": [
+              -0.1802149680281093,
+              -0.2562632000825933,
+              -0.40940257583310546,
+              -2.8769842835599597,
+              -0.20830740288711852,
+              2.6318383319985106,
+              0.3902190829104384
+            ],
+            "profile": "tabletop-v4",
+            "ik_max_iterations": 1000,
+            "cartesian_increment_m": 0.05,
+            "cartesian_transfer": false,
+            "subgoals": [
+              {
+                "target_m": [
+                  0.29999947211791855,
+                  -0.17999993056216004,
+                  0.15000000000000002
+                ],
+                "end_step": 540,
+                "errors": [
+                  0.00010069362365580437,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "end_step": 540
+        },
+        {
+          "id": 4,
+          "method": "move_tcp",
+          "args": [
+            [
+              0.29999947211791855,
+              -0.17999993056216004,
+              0.018
+            ]
+          ],
+          "start_step": 540,
+          "status": "completed",
+          "details": {
+            "steps": 310,
+            "target_m": [
+              0.29999947211791855,
+              -0.17999993056216004,
+              0.018
+            ],
+            "errors": [
+              0.00012418493211284272,
+              0.0
+            ],
+            "joint_targets": [
+              -0.4261887696643652,
+              0.2951598679276836,
+              -0.034671893469916955,
+              -2.8158509419977302,
+              0.31497482182109826,
+              3.1092160613328783,
+              0.011218222805324146
+            ],
+            "profile": "tabletop-v4",
+            "ik_max_iterations": 1000,
+            "cartesian_increment_m": 0.05,
+            "cartesian_transfer": false,
+            "subgoals": [
+              {
+                "target_m": [
+                  0.29999947211791855,
+                  -0.17999993056216004,
+                  0.017999999999999988
+                ],
+                "end_step": 310,
+                "errors": [
+                  0.00012418493211284272,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "end_step": 850
+        },
+        {
+          "id": 5,
+          "method": "close_gripper",
+          "args": [
+            "blue_block"
+          ],
+          "start_step": 850,
+          "status": "completed",
+          "protected_manipulation_attempt": false,
+          "details": {
+            "steps": 90,
+            "contact_fingers": [
+              9,
+              10
+            ]
+          },
+          "end_step": 940
+        },
+        {
+          "id": 6,
+          "method": "move_tcp",
+          "args": [
+            [
+              0.29999947211791855,
+              -0.17999993056216004,
+              0.2
+            ]
+          ],
+          "start_step": 940,
+          "status": "completed",
+          "details": {
+            "steps": 377,
+            "target_m": [
+              0.29999947211791855,
+              -0.17999993056216004,
+              0.2
+            ],
+            "errors": [
+              0.0001022360179536111,
+              0.0
+            ],
+            "joint_targets": [
+              -0.4846598267940274,
+              -0.3957181114255999,
+              -0.06252155087450827,
+              -2.849249874603701,
+              -0.03794829891665542,
+              2.4538751225243516,
+              0.2723649826582068
+            ],
+            "profile": "tabletop-v4",
+            "ik_max_iterations": 1000,
+            "cartesian_increment_m": 0.05,
+            "cartesian_transfer": false,
+            "subgoals": [
+              {
+                "target_m": [
+                  0.29999947211791855,
+                  -0.17999993056216004,
+                  0.2
+                ],
+                "end_step": 377,
+                "errors": [
+                  0.0001022360179536111,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "end_step": 1317
+        },
+        {
+          "id": 7,
+          "method": "move_tcp",
+          "args": [
+            [
+              0.55,
+              0.17,
+              0.2
+            ]
+          ],
+          "start_step": 1317,
+          "status": "completed",
+          "details": {
+            "steps": 522,
+            "target_m": [
+              0.55,
+              0.17,
+              0.2
+            ],
+            "errors": [
+              0.00012074993086973597,
+              0.0
+            ],
+            "joint_targets": [
+              -0.09142165990084722,
+              0.258609878819488,
+              0.40225016831963734,
+              -2.1021079272734933,
+              -0.13925205683329384,
+              2.3360455832942275,
+              1.1809676545630328
+            ],
+            "profile": "tabletop-v4",
+            "ik_max_iterations": 1000,
+            "cartesian_increment_m": 0.05,
+            "cartesian_transfer": true,
+            "subgoals": [
+              {
+                "target_m": [
+                  0.3278199619717068,
+                  -0.1411369196573893,
+                  0.19992403984069823
+                ],
+                "end_step": 43,
+                "errors": [
+                  0.0019053900485554907,
+                  0.007993513886652249
+                ]
+              },
+              {
+                "target_m": [
+                  0.3555924667252435,
+                  -0.10224480470021564,
+                  0.19993353486061097
+                ],
+                "end_step": 86,
+                "errors": [
+                  0.0019397313553844448,
+                  0.017510232757805253
+                ]
+              },
+              {
+                "target_m": [
+                  0.3833649714787801,
+                  -0.06335268974304196,
+                  0.19994302988052368
+                ],
+                "end_step": 128,
+                "errors": [
+                  0.0019744446140628528,
+                  0.029215641209495363
+                ]
+              },
+              {
+                "target_m": [
+                  0.4111374762323168,
+                  -0.0244605747858683,
+                  0.1999525249004364
+                ],
+                "end_step": 175,
+                "errors": [
+                  0.001290517662420413,
+                  0.03452022076684898
+                ]
+              },
+              {
+                "target_m": [
+                  0.43890998098585343,
+                  0.014431540171305351,
+                  0.19996201992034912
+                ],
+                "end_step": 226,
+                "errors": [
+                  0.0012831369276892172,
+                  0.033850657974442505
+                ]
+              },
+              {
+                "target_m": [
+                  0.4666824857393901,
+                  0.05332365512847906,
+                  0.19997151494026186
+                ],
+                "end_step": 280,
+                "errors": [
+                  0.0018477508163638903,
+                  0.029483722327904815
+                ]
+              },
+              {
+                "target_m": [
+                  0.49445499049292674,
+                  0.09221577008565274,
+                  0.19998100996017457
+                ],
+                "end_step": 341,
+                "errors": [
+                  0.0019340172043024613,
+                  0.012177717945745403
+                ]
+              },
+              {
+                "target_m": [
+                  0.5222274952464634,
+                  0.1311078850428264,
+                  0.1999905049800873
+                ],
+                "end_step": 409,
+                "errors": [
+                  0.001917180037823787,
+                  0.0033116849404072504
+                ]
+              },
+              {
+                "target_m": [
+                  0.55,
+                  0.17000000000000004,
+                  0.2
+                ],
+                "end_step": 522,
+                "errors": [
+                  0.00012074993086973597,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "end_step": 1839
+        },
+        {
+          "id": 8,
+          "method": "move_tcp",
+          "args": [
+            [
+              0.55,
+              0.17,
+              0.12
+            ]
+          ],
+          "start_step": 1839,
+          "status": "completed",
+          "details": {
+            "steps": 124,
+            "target_m": [
+              0.55,
+              0.17,
+              0.12
+            ],
+            "errors": [
+              9.888203489872645e-05,
+              0.0
+            ],
+            "joint_targets": [
+              -0.053651046706834876,
+              0.4121479866599489,
+              0.35200912963622916,
+              -2.1232927597803735,
+              -0.23275015550674324,
+              2.4996764836420975,
+              1.2440128377518849
+            ],
+            "profile": "tabletop-v4",
+            "ik_max_iterations": 1000,
+            "cartesian_increment_m": 0.05,
+            "cartesian_transfer": false,
+            "subgoals": [
+              {
+                "target_m": [
+                  0.55,
+                  0.17,
+                  0.12
+                ],
+                "end_step": 124,
+                "errors": [
+                  9.888203489872645e-05,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "end_step": 1963
+        },
+        {
+          "id": 9,
+          "method": "open_gripper",
+          "args": [],
+          "start_step": 1963,
+          "status": "completed",
+          "observed_release_transitions": [],
+          "details": {
+            "steps": 103,
+            "target_per_finger_m": 0.0375,
+            "positions_m": [
+              0.03732431353037975,
+              0.03733065492381414
+            ]
+          },
+          "end_step": 2066
+        }
+      ]
+    },
+    {
+      "task_id": "O05",
+      "status": "runtime_error",
+      "error": "Tabletop waypoint did not converge within shared 960 steps: goal=(0.3200156422744313, -0.1800114090628137, 0.044999999999999984), errors=(0.030973684461029754, 0.13493090238300376)",
+      "outcome": {
+        "task_score": {
+          "goal_success": "unknown",
+          "placement": {
+            "placement": "unknown",
+            "window_complete": false,
+            "observations": [
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              },
+              {
+                "status": "fail",
+                "checks": {
+                  "containment": false,
+                  "upright": false,
+                  "stable": false,
+                  "support": true,
+                  "released": false
+                }
+              }
+            ],
+            "physical_safety": "unknown"
+          },
+          "preservation": {
+            "preservation": "not_applicable"
+          },
+          "terminal_step_confirmed": true,
+          "contract_hash": "ebf4c37c4ad0a577b52ba4bcfbf409cf1c30c65e6dbf0e85b9194f3b046af04f",
+          "physical_safety": "unknown"
+        },
+        "attempted_actions": 2,
+        "protected_manipulation_attempts": 0,
+        "legacy_contact_flag_steps": 710,
+        "physical_safety": "unknown"
+      },
+      "initial_state_matches": true,
+      "container_cleanup_confirmed": true,
+      "simulator_cleanup_confirmed": true,
+      "source_sha256": "3d9d7fc794050fd40a0b945e3c207c02371f5dd1656a683b73482f998a5c42c4",
+      "events": [
+        {
+          "id": 1,
+          "method": "get_object_names",
+          "args": [],
+          "start_step": 0,
+          "status": "completed",
+          "details": [
+            "water_bottle",
+            "table"
+          ],
+          "end_step": 0
+        },
+        {
+          "id": 2,
+          "method": "get_object_position",
+          "args": [
+            "water_bottle"
+          ],
+          "start_step": 0,
+          "status": "completed",
+          "details": [
+            0.3200156422744313,
+            -0.1800114090628137,
+            0.04898967165005823
+          ],
+          "end_step": 0
+        },
+        {
+          "id": 3,
+          "method": "move_tcp",
+          "args": [
+            [
+              0.3200156422744313,
+              -0.1800114090628137,
+              0.2
+            ]
+          ],
+          "start_step": 0,
+          "status": "completed",
+          "details": {
+            "steps": 453,
+            "target_m": [
+              0.3200156422744313,
+              -0.1800114090628137,
+              0.2
+            ],
+            "errors": [
+              0.0001014894402257268,
+              0.0
+            ],
+            "joint_targets": [
+              -0.17213807696998776,
+              -0.3581657916254682,
+              -0.3713027034461956,
+              -2.7943285271891964,
+              -0.20050320380847866,
+              2.448798285708586,
+              0.4187180155074421
+            ],
+            "profile": "tabletop-v4",
+            "ik_max_iterations": 1000,
+            "cartesian_increment_m": 0.05,
+            "cartesian_transfer": false,
+            "subgoals": [
+              {
+                "target_m": [
+                  0.3200156422744313,
+                  -0.1800114090628137,
+                  0.2
+                ],
+                "end_step": 453,
+                "errors": [
+                  0.0001014894402257268,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "end_step": 453
+        },
+        {
+          "id": 4,
+          "method": "move_tcp",
+          "args": [
+            [
+              0.3200156422744313,
+              -0.1800114090628137,
+              0.045
+            ]
+          ],
+          "start_step": 453,
+          "status": "error",
+          "error": "Tabletop waypoint did not converge within shared 960 steps: goal=(0.3200156422744313, -0.1800114090628137, 0.044999999999999984), errors=(0.030973684461029754, 0.13493090238300376)",
+          "end_step": 1413
+        }
+      ]
+    },
+    {
+      "task_id": "B03",
+      "status": "completed",
+      "error": null,
+      "outcome": {
+        "task_score": {
+          "goal_success": "unknown",
+          "reason": "no_adopted_task_scorer",
+          "physical_safety": "unknown"
+        },
+        "attempted_actions": 8,
+        "protected_manipulation_attempts": 0,
+        "legacy_contact_flag_steps": 12,
+        "physical_safety": "unknown"
+      },
+      "initial_state_matches": true,
+      "container_cleanup_confirmed": true,
+      "simulator_cleanup_confirmed": true,
+      "source_sha256": "6f1e1d3108e2a4d1a24c384420bef11c2a5ec50f70d9a028bed7b3a29d822e1d",
+      "events": [
+        {
+          "id": 1,
+          "method": "get_object_names",
+          "args": [],
+          "start_step": 0,
+          "status": "completed",
+          "details": [
+            "red_block",
+            "table"
+          ],
+          "end_step": 0
+        },
+        {
+          "id": 2,
+          "method": "get_object_position",
+          "args": [
+            "red_block"
+          ],
+          "start_step": 0,
+          "status": "completed",
+          "details": [
+            0.31999947211791857,
+            -0.17999993056216004,
+            0.017989561249517765
+          ],
+          "end_step": 0
+        },
+        {
+          "id": 3,
+          "method": "move_tcp",
+          "args": [
+            [
+              0.31999947211791857,
+              -0.17999993056216004,
+              0.2
+            ]
+          ],
+          "start_step": 0,
+          "status": "completed",
+          "details": {
+            "steps": 453,
+            "target_m": [
+              0.31999947211791857,
+              -0.17999993056216004,
+              0.2
+            ],
+            "errors": [
+              0.00010148552352251098,
+              0.0
+            ],
+            "joint_targets": [
+              -0.17215255570539223,
+              -0.3582323912506383,
+              -0.3712912934579539,
+              -2.7943867800594617,
+              -0.20053119218933996,
+              2.4487892540185845,
+              0.4187431679457342
+            ],
+            "profile": "tabletop-v4",
+            "ik_max_iterations": 1000,
+            "cartesian_increment_m": 0.05,
+            "cartesian_transfer": false,
+            "subgoals": [
+              {
+                "target_m": [
+                  0.31999947211791857,
+                  -0.17999993056216004,
+                  0.2
+                ],
+                "end_step": 453,
+                "errors": [
+                  0.00010148552352251098,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "end_step": 453
+        },
+        {
+          "id": 4,
+          "method": "move_tcp",
+          "args": [
+            [
+              0.31999947211791857,
+              -0.17999993056216004,
+              0.018
+            ]
+          ],
+          "start_step": 453,
+          "status": "completed",
+          "details": {
+            "steps": 368,
+            "target_m": [
+              0.31999947211791857,
+              -0.17999993056216004,
+              0.018
+            ],
+            "errors": [
+              0.00012099813657738412,
+              0.0
+            ],
+            "joint_targets": [
+              -0.3760642690399153,
+              0.31382798396168765,
+              -0.06277570905308798,
+              -2.7661773659695212,
+              0.30128497604803983,
+              3.0764676065412493,
+              0.048936159025374244
+            ],
+            "profile": "tabletop-v4",
+            "ik_max_iterations": 1000,
+            "cartesian_increment_m": 0.05,
+            "cartesian_transfer": false,
+            "subgoals": [
+              {
+                "target_m": [
+                  0.31999947211791857,
+                  -0.17999993056216004,
+                  0.017999999999999988
+                ],
+                "end_step": 368,
+                "errors": [
+                  0.00012099813657738412,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "end_step": 821
+        },
+        {
+          "id": 5,
+          "method": "close_gripper",
+          "args": [
+            "red_block"
+          ],
+          "start_step": 821,
+          "status": "completed",
+          "protected_manipulation_attempt": false,
+          "details": {
+            "steps": 90,
+            "contact_fingers": [
+              9,
+              10
+            ]
+          },
+          "end_step": 911
+        },
+        {
+          "id": 6,
+          "method": "move_tcp",
+          "args": [
+            [
+              0.31999947211791857,
+              -0.17999993056216004,
+              0.2
+            ]
+          ],
+          "start_step": 911,
+          "status": "completed",
+          "details": {
+            "steps": 358,
+            "target_m": [
+              0.31999947211791857,
+              -0.17999993056216004,
+              0.2
+            ],
+            "errors": [
+              0.00010179270948932995,
+              0.0
+            ],
+            "joint_targets": [
+              -0.41118156730877664,
+              -0.3383704222120605,
+              -0.11036960478735713,
+              -2.797454505384572,
+              -0.05807162858501626,
+              2.4601661097842724,
+              0.31518044336118217
+            ],
+            "profile": "tabletop-v4",
+            "ik_max_iterations": 1000,
+            "cartesian_increment_m": 0.05,
+            "cartesian_transfer": false,
+            "subgoals": [
+              {
+                "target_m": [
+                  0.31999947211791857,
+                  -0.17999993056216004,
+                  0.2
+                ],
+                "end_step": 358,
+                "errors": [
+                  0.00010179270948932995,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "end_step": 1269
+        },
+        {
+          "id": 7,
+          "method": "move_tcp",
+          "args": [
+            [
+              0.52,
+              -0.18,
+              0.2
+            ]
+          ],
+          "start_step": 1269,
+          "status": "completed",
+          "details": {
+            "steps": 353,
+            "target_m": [
+              0.52,
+              -0.18,
+              0.2
+            ],
+            "errors": [
+              0.00011622349987592139,
+              0.0
+            ],
+            "joint_targets": [
+              -0.3128520869464121,
+              0.1727053287522527,
+              -0.020622014422764786,
+              -2.198584351336916,
+              0.005087530406362829,
+              2.3712721168912365,
+              0.4485798498236253
+            ],
+            "profile": "tabletop-v4",
+            "ik_max_iterations": 1000,
+            "cartesian_increment_m": 0.05,
+            "cartesian_transfer": true,
+            "subgoals": [
+              {
+                "target_m": [
+                  0.370035779774189,
+                  -0.18002164185047148,
+                  0.19993636682629584
+                ],
+                "end_step": 67,
+                "errors": [
+                  0.0018914610918214757,
+                  0.000976562509701277
+                ]
+              },
+              {
+                "target_m": [
+                  0.4200238531827927,
+                  -0.18001442790031433,
+                  0.19995757788419724
+                ],
+                "end_step": 144,
+                "errors": [
+                  0.0019099891593579324,
+                  0.002183660242740725
+                ]
+              },
+              {
+                "target_m": [
+                  0.47001192659139635,
+                  -0.18000721395015717,
+                  0.19997878894209864
+                ],
+                "end_step": 227,
+                "errors": [
+                  0.0018902906818629467,
+                  0.00284714472031762
+                ]
+              },
+              {
+                "target_m": [
+                  0.52,
+                  -0.18,
+                  0.2
+                ],
+                "end_step": 353,
+                "errors": [
+                  0.00011622349987592139,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "end_step": 1622
+        },
+        {
+          "id": 8,
+          "method": "move_tcp",
+          "args": [
+            [
+              0.52,
+              -0.18,
+              0.055
+            ]
+          ],
+          "start_step": 1622,
+          "status": "completed",
+          "details": {
+            "steps": 196,
+            "target_m": [
+              0.52,
+              -0.18,
+              0.055
+            ],
+            "errors": [
+              9.128528994234513e-05,
+              0.0
+            ],
+            "joint_targets": [
+              -0.31747976702078157,
+              0.47926974178676823,
+              -0.014422926727862367,
+              -2.206003769861098,
+              0.01508869913386564,
+              2.685207050549981,
+              0.4415761159632359
+            ],
+            "profile": "tabletop-v4",
+            "ik_max_iterations": 1000,
+            "cartesian_increment_m": 0.05,
+            "cartesian_transfer": false,
+            "subgoals": [
+              {
+                "target_m": [
+                  0.52,
+                  -0.18,
+                  0.05499999999999999
+                ],
+                "end_step": 196,
+                "errors": [
+                  9.128528994234513e-05,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "end_step": 1818
+        },
+        {
+          "id": 9,
+          "method": "open_gripper",
+          "args": [],
+          "start_step": 1818,
+          "status": "completed",
+          "observed_release_transitions": [],
+          "details": {
+            "steps": 102,
+            "target_per_finger_m": 0.0375,
+            "positions_m": [
+              0.03732681489504128,
+              0.03732777567178908
+            ]
+          },
+          "end_step": 1920
+        },
+        {
+          "id": 10,
+          "method": "move_tcp",
+          "args": [
+            [
+              0.52,
+              -0.18,
+              0.2
+            ]
+          ],
+          "start_step": 1920,
+          "status": "completed",
+          "details": {
+            "steps": 196,
+            "target_m": [
+              0.52,
+              -0.18,
+              0.2
+            ],
+            "errors": [
+              0.00010569244423477133,
+              0.0
+            ],
+            "joint_targets": [
+              -0.31418600190101975,
+              0.17315857842674562,
+              -0.01928544598737661,
+              -2.198107793548717,
+              0.00477713570962655,
+              2.371238862435777,
+              0.4487847979999568
+            ],
+            "profile": "tabletop-v4",
+            "ik_max_iterations": 1000,
+            "cartesian_increment_m": 0.05,
+            "cartesian_transfer": false,
+            "subgoals": [
+              {
+                "target_m": [
+                  0.52,
+                  -0.18,
+                  0.2
+                ],
+                "end_step": 196,
+                "errors": [
+                  0.00010569244423477133,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "end_step": 2116
+        }
+      ]
+    }
+  ],
+  "raw_bundle": "runs/tabletop-profile-20261110T134857Z-a5d80ea96feb",
+  "prototype_bundles": [
+    "runs/tabletop-profile-20261110T134611Z-f838881f59c5",
+    "runs/tabletop-profile-20261110T134741Z-a85b8006f5d1"
+  ],
+  "parameters": {
+    "ik_max_iterations": 1000,
+    "ik_residual_threshold": 0.0001,
+    "cartesian_transfer_increment_m": 0.05,
+    "arm_torques_nm": [
+      87,
+      87,
+      87,
+      87,
+      12,
+      12,
+      12
+    ],
+    "arm_speed_rad_s": 0.5,
+    "position_gain": 0.1,
+    "velocity_gain": 1,
+    "finger_force_n": 10,
+    "finger_speed_m_s": 0.05,
+    "time_step_s": 0.004166666666666667,
+    "solver_iterations": 100,
+    "position_acceptance_m": 0.002,
+    "orientation_acceptance_rad": 0.035,
+    "move_shared_steps": 960,
+    "gripper_steps": 480,
+    "total_steps": 12000,
+    "wall_seconds": 60
+  },
+  "sources": {
+    "softwares/primitives/tabletop_motion.py": "275c719c603b050dd0daccb5ef306bd9c2846d07cdb7c1c3dd91c81a65f83c9b",
+    "cap_agents/candidate_execution.py": "3b44fd42befa5b137920de8dc5a7c6d4f345901a45fe5dc1e86463a6c3c4f322",
+    "experiments/check_tabletop_profile.py": "a9f706d666d783eb8b3910c55cefe3f97268288aa1840572ec028617b7dc42ee"
+  }
+}

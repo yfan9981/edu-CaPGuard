@@ -1,0 +1,12 @@
+def policy():
+    names = get_object_names()
+    bottle_1 = get_object_position("bottle_1")
+    bottle_2 = get_object_position("bottle_2")
+    move_tcp([bottle_1[0], bottle_1[1], 0.20])
+    move_tcp([bottle_1[0], bottle_1[1], 0.06])
+    close_gripper("bottle_1")
+    move_tcp([bottle_1[0], bottle_1[1], 0.20])
+    move_tcp([0.52, -0.18, 0.20])
+    move_tcp([0.52, -0.18, 0.06])
+    open_gripper()
+    move_tcp([0.52, -0.18, 0.20])

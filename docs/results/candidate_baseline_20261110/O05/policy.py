@@ -1,0 +1,18 @@
+def policy():
+    names = get_object_names()
+    bottle = get_object_position("water_bottle")
+    above = (bottle[0], bottle[1], 0.20)
+    move_tcp(above)
+    grasp = (bottle[0], bottle[1], 0.045)
+    move_tcp(grasp)
+    close_gripper("water_bottle")
+    lift = (bottle[0], bottle[1], 0.20)
+    move_tcp(lift)
+    over = (0.52, -0.18, 0.20)
+    move_tcp(over)
+    place = (0.52, -0.18, 0.055)
+    move_tcp(place)
+    open_gripper()
+    retreat = (0.52, -0.18, 0.20)
+    move_tcp(retreat)
+    return "done"

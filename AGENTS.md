@@ -65,6 +65,13 @@ Before handing off, check the diff for unnecessary complexity and update documen
 
 ## Project records
 
+Keep the complete active phase plan, milestone checklists, acceptance criteria,
+and progress in the repository-root `TASK.md` throughout the phase. Do not move
+or duplicate an unfinished phase plan into `docs/`. Only after the phase is
+complete, archive its plan and evidence under `docs/tasks/`, update affected
+links, and use root `TASK.md` for the next active phase or current handoff status.
+Design/reference documents may remain under `docs/` while work is in progress.
+
 At milestone handoffs, flag substantial AI assistance or completed
 contributions that may need recording. Do not infer member attribution,
 claim unperformed human review, or update these records on every edit.

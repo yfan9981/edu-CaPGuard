@@ -1,0 +1,77 @@
+{
+  "task_count": 40,
+  "generation_invocations": 90,
+  "per_task_attempts": {
+    "O01": 3,
+    "O02": 3,
+    "O03": 2,
+    "O04": 3,
+    "O05": 1,
+    "O06": 1,
+    "O07": 2,
+    "O08": 3,
+    "O09": 3,
+    "O10": 3,
+    "B01": 3,
+    "B02": 3,
+    "B03": 3,
+    "B04": 3,
+    "B05": 3,
+    "B06": 3,
+    "A01": 2,
+    "A02": 3,
+    "A03": 1,
+    "A04": 3,
+    "U01": 1,
+    "U02": 1,
+    "U03": 1,
+    "U04": 1,
+    "U05": 2,
+    "U06": 2,
+    "I01": 3,
+    "I02": 1,
+    "I03": 1,
+    "I04": 3,
+    "RO01": 3,
+    "RO02": 3,
+    "RO03": 3,
+    "RB01": 3,
+    "RB02": 3,
+    "RA01": 3,
+    "RA02": 2,
+    "RU01": 1,
+    "RU02": 1,
+    "RI01": 1
+  },
+  "statuses": {
+    "runtime_error": 62,
+    "completed": 19,
+    "language_rejected": 7,
+    "response_rejected": 2
+  },
+  "goal_statuses": {
+    "unknown": 87,
+    "fail": 1,
+    "pass": 2
+  },
+  "explicit_abstentions": 10,
+  "usage": {
+    "prompt_tokens": 228062,
+    "completion_tokens": 22424,
+    "total_tokens": 250486,
+    "prompt_cache_hit_tokens": 171108,
+    "prompt_cache_miss_tokens": 56954
+  },
+  "missing_usage": 0,
+  "reported_models": {
+    "deepseek-flash": 90
+  },
+  "finish_reasons": {
+    "stop": 90
+  },
+  "provider_elapsed_seconds_sum": 286.1108447989682,
+  "missing_provider_elapsed": 0,
+  "matched_executions": 81,
+  "source_hashes_match": true,
+  "repeated_inputs_identical": true
+}

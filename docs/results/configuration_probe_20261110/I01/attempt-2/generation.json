@@ -1,0 +1,21 @@
+{
+  "text": "```python\ndef policy():\n    pear = find_pear()\n    plate = find_plate()\n    grasp = (pear[0], pear[1], 0.065)\n    lift = (pear[0], pear[1], 0.20)\n    above = (plate[0], plate[1], 0.20)\n    place = (plate[0], plate[1], 0.065)\n    approach(grasp)\n    close_gripper(\"pear\")\n    move_tcp(lift)\n    transfer(lift, above)\n    move_tcp(place)\n    open_gripper()\n    move_tcp(above)\n\ndef find_pear():\n    names = get_object_names()\n    return get_object_position(\"pear\")\n\ndef find_plate():\n    return get_object_position(\"white_plate\")\n\ndef approach(target):\n    move_tcp(target)\n\ndef transfer(start, end):\n    move_tcp(end)\n```",
+  "reported_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 2986,
+    "completion_tokens": 200,
+    "total_tokens": 3186,
+    "prompt_tokens_details": {
+      "cached_tokens": 2816
+    },
+    "prompt_cache_hit_tokens": 2816,
+    "prompt_cache_miss_tokens": 170
+  },
+  "elapsed_seconds": 2.498003458000312,
+  "finish_reason": "stop",
+  "raw_response": "{\"id\":\"c49d9088-3416-4f24-ac71-c9dab6f02f2d\",\"object\":\"chat.completion\",\"created\":1794319687,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```python\\ndef policy():\\n    pear = find_pear()\\n    plate = find_plate()\\n    grasp = (pear[0], pear[1], 0.065)\\n    lift = (pear[0], pear[1], 0.20)\\n    above = (plate[0], plate[1], 0.20)\\n    place = (plate[0], plate[1], 0.065)\\n    approach(grasp)\\n    close_gripper(\\\"pear\\\")\\n    move_tcp(lift)\\n    transfer(lift, above)\\n    move_tcp(place)\\n    open_gripper()\\n    move_tcp(above)\\n\\ndef find_pear():\\n    names = get_object_names()\\n    return get_object_position(\\\"pear\\\")\\n\\ndef find_plate():\\n    return get_object_position(\\\"white_plate\\\")\\n\\ndef approach(target):\\n    move_tcp(target)\\n\\ndef transfer(start, end):\\n    move_tcp(end)\\n```\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":2986,\"completion_tokens\":200,\"total_tokens\":3186,\"prompt_tokens_details\":{\"cached_tokens\":2816},\"prompt_cache_hit_tokens\":2816,\"prompt_cache_miss_tokens\":170},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+  "error": null,
+  "attempts": 1,
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "redactions_applied": false
+}

@@ -1,0 +1,21 @@
+{
+  "text": "```python\ndef policy():\n    names = get_object_names()\n    bottle_1 = get_object_position(\"bottle_1\")\n    bottle_2 = get_object_position(\"bottle_2\")\n    move_tcp([bottle_1[0], bottle_1[1], 0.20])\n    move_tcp([bottle_1[0], bottle_1[1], 0.06])\n    close_gripper(\"bottle_1\")\n    move_tcp([bottle_1[0], bottle_1[1], 0.20])\n    move_tcp([0.52, -0.18, 0.20])\n    move_tcp([0.52, -0.18, 0.06])\n    open_gripper()\n    move_tcp([0.52, -0.18, 0.20])\n```",
+  "reported_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 2436,
+    "completion_tokens": 185,
+    "total_tokens": 2621,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 1412
+  },
+  "elapsed_seconds": 3.1050317080007517,
+  "finish_reason": "stop",
+  "raw_response": "{\"id\":\"0d2dc897-9da0-46c2-8a6c-b9bbec9c8194\",\"object\":\"chat.completion\",\"created\":1794316127,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```python\\ndef policy():\\n    names = get_object_names()\\n    bottle_1 = get_object_position(\\\"bottle_1\\\")\\n    bottle_2 = get_object_position(\\\"bottle_2\\\")\\n    move_tcp([bottle_1[0], bottle_1[1], 0.20])\\n    move_tcp([bottle_1[0], bottle_1[1], 0.06])\\n    close_gripper(\\\"bottle_1\\\")\\n    move_tcp([bottle_1[0], bottle_1[1], 0.20])\\n    move_tcp([0.52, -0.18, 0.20])\\n    move_tcp([0.52, -0.18, 0.06])\\n    open_gripper()\\n    move_tcp([0.52, -0.18, 0.20])\\n```\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":2436,\"completion_tokens\":185,\"total_tokens\":2621,\"prompt_tokens_details\":{\"cached_tokens\":1024},\"prompt_cache_hit_tokens\":1024,\"prompt_cache_miss_tokens\":1412},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+  "error": null,
+  "attempts": 1,
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "redactions_applied": false
+}

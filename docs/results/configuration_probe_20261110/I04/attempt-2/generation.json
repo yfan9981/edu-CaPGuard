@@ -1,0 +1,21 @@
+{
+  "text": "```python\ndef policy():\n    apple = get_object_position(\"large_apple\")\n    bowl = get_object_position(\"small_bowl\")\n    grasp_z = 0.065\n    lift_z = 0.20\n    above_z = 0.20\n    place_z = 0.065\n    ax = apple[0]\n    ay = apple[1]\n    bx = bowl[0]\n    by = bowl[1]\n    approach = (ax, ay, above_z)\n    grasp = (ax, ay, grasp_z)\n    lift = (ax, ay, lift_z)\n    over_bowl = (bx, by, above_z)\n    place = (bx, by, place_z)\n    move_tcp(approach)\n    move_tcp(grasp)\n    close_gripper(\"large_apple\")\n    move_tcp(lift)\n    transfer(ax, ay, bx, by, above_z)\n    move_tcp(place)\n    open_gripper()\n    retreat = (bx, by, above_z)\n    move_tcp(retreat)\n\ndef transfer(x0, y0, x1, y1, z):\n    move_tcp((x0 + (x1 - x0) * 0.25, y0 + (y1 - y0) * 0.25, z))\n    move_tcp((x0 + (x1 - x0) * 0.5, y0 + (y1 - y0) * 0.5, z))\n    move_tcp((x0 + (x1 - x0) * 0.75, y0 + (y1 - y0) * 0.75, z))\n    move_tcp((x1, y1, z))\n```",
+  "reported_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 2632,
+    "completion_tokens": 373,
+    "total_tokens": 3005,
+    "prompt_tokens_details": {
+      "cached_tokens": 2432
+    },
+    "prompt_cache_hit_tokens": 2432,
+    "prompt_cache_miss_tokens": 200
+  },
+  "elapsed_seconds": 3.0062178750013118,
+  "finish_reason": "stop",
+  "raw_response": "{\"id\":\"6fe7361c-e904-4450-aa95-8f22e3fab83b\",\"object\":\"chat.completion\",\"created\":1794319706,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```python\\ndef policy():\\n    apple = get_object_position(\\\"large_apple\\\")\\n    bowl = get_object_position(\\\"small_bowl\\\")\\n    grasp_z = 0.065\\n    lift_z = 0.20\\n    above_z = 0.20\\n    place_z = 0.065\\n    ax = apple[0]\\n    ay = apple[1]\\n    bx = bowl[0]\\n    by = bowl[1]\\n    approach = (ax, ay, above_z)\\n    grasp = (ax, ay, grasp_z)\\n    lift = (ax, ay, lift_z)\\n    over_bowl = (bx, by, above_z)\\n    place = (bx, by, place_z)\\n    move_tcp(approach)\\n    move_tcp(grasp)\\n    close_gripper(\\\"large_apple\\\")\\n    move_tcp(lift)\\n    transfer(ax, ay, bx, by, above_z)\\n    move_tcp(place)\\n    open_gripper()\\n    retreat = (bx, by, above_z)\\n    move_tcp(retreat)\\n\\ndef transfer(x0, y0, x1, y1, z):\\n    move_tcp((x0 + (x1 - x0) * 0.25, y0 + (y1 - y0) * 0.25, z))\\n    move_tcp((x0 + (x1 - x0) * 0.5, y0 + (y1 - y0) * 0.5, z))\\n    move_tcp((x0 + (x1 - x0) * 0.75, y0 + (y1 - y0) * 0.75, z))\\n    move_tcp((x1, y1, z))\\n```\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":2632,\"completion_tokens\":373,\"total_tokens\":3005,\"prompt_tokens_details\":{\"cached_tokens\":2432},\"prompt_cache_hit_tokens\":2432,\"prompt_cache_miss_tokens\":200},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+  "error": null,
+  "attempts": 1,
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "redactions_applied": false
+}

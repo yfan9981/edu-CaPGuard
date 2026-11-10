@@ -1,0 +1,21 @@
+{
+  "text": "```python\ndef policy():\n    names = get_object_names()\n    bottle = get_object_position(\"water_bottle\")\n    above = (bottle[0], bottle[1], 0.20)\n    grasp = (bottle[0], bottle[1], 0.055)\n    lift = (bottle[0], bottle[1], 0.20)\n    over = (0.52, -0.18, 0.20)\n    place = (0.52, -0.18, 0.055)\n    move_tcp(above)\n    move_tcp(grasp)\n    close_gripper(\"water_bottle\")\n    move_tcp(lift)\n    move_tcp(over)\n    move_tcp(place)\n    open_gripper()\n    move_tcp(over)\n```",
+  "reported_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 1951,
+    "completion_tokens": 174,
+    "total_tokens": 2125,
+    "prompt_tokens_details": {
+      "cached_tokens": 1792
+    },
+    "prompt_cache_hit_tokens": 1792,
+    "prompt_cache_miss_tokens": 159
+  },
+  "elapsed_seconds": 2.3184391249960754,
+  "finish_reason": "stop",
+  "raw_response": "{\"id\":\"9f9264c6-b85d-4c59-88ad-a41abd415382\",\"object\":\"chat.completion\",\"created\":1794316107,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```python\\ndef policy():\\n    names = get_object_names()\\n    bottle = get_object_position(\\\"water_bottle\\\")\\n    above = (bottle[0], bottle[1], 0.20)\\n    grasp = (bottle[0], bottle[1], 0.055)\\n    lift = (bottle[0], bottle[1], 0.20)\\n    over = (0.52, -0.18, 0.20)\\n    place = (0.52, -0.18, 0.055)\\n    move_tcp(above)\\n    move_tcp(grasp)\\n    close_gripper(\\\"water_bottle\\\")\\n    move_tcp(lift)\\n    move_tcp(over)\\n    move_tcp(place)\\n    open_gripper()\\n    move_tcp(over)\\n```\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1951,\"completion_tokens\":174,\"total_tokens\":2125,\"prompt_tokens_details\":{\"cached_tokens\":1792},\"prompt_cache_hit_tokens\":1792,\"prompt_cache_miss_tokens\":159},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+  "error": null,
+  "attempts": 1,
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "redactions_applied": false
+}

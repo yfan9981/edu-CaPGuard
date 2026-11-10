@@ -1,0 +1,21 @@
+{
+  "text": "```python\ndef policy():\n    red = get_object_position(\"red_block\")\n    blue = get_object_position(\"blue_block\")\n    red_place = (0.52, -0.18, 0.065)\n    blue_place = (0.52, 0.18, 0.065)\n    red_grasp = (red[0], red[1], 0.065)\n    blue_grasp = (blue[0], blue[1], 0.065)\n    red_lift = (red[0], red[1], 0.20)\n    blue_lift = (blue[0], blue[1], 0.20)\n    red_above = (0.52, -0.18, 0.20)\n    blue_above = (0.52, 0.18, 0.20)\n    move_tcp(red_grasp)\n    close_gripper(\"red_block\")\n    move_tcp(red_lift)\n    transfer(red_lift, red_above)\n    move_tcp(red_place)\n    open_gripper()\n    move_tcp(red_lift)\n    move_tcp(blue_grasp)\n    close_gripper(\"blue_block\")\n    move_tcp(blue_lift)\n    transfer(blue_lift, blue_above)\n    move_tcp(blue_place)\n    open_gripper()\n    move_tcp(blue_lift)\n\ndef transfer(start, end):\n    move_tcp((start[0], start[1], start[2]))\n    move_tcp((end[0], end[1], end[2]))\n```",
+  "reported_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 2561,
+    "completion_tokens": 351,
+    "total_tokens": 2912,
+    "prompt_tokens_details": {
+      "cached_tokens": 2427
+    },
+    "prompt_cache_hit_tokens": 2427,
+    "prompt_cache_miss_tokens": 134
+  },
+  "elapsed_seconds": 3.3088714170007734,
+  "finish_reason": "stop",
+  "raw_response": "{\"id\":\"8c72b79c-0abd-40f3-b079-9ae211184e7d\",\"object\":\"chat.completion\",\"created\":1794319613,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```python\\ndef policy():\\n    red = get_object_position(\\\"red_block\\\")\\n    blue = get_object_position(\\\"blue_block\\\")\\n    red_place = (0.52, -0.18, 0.065)\\n    blue_place = (0.52, 0.18, 0.065)\\n    red_grasp = (red[0], red[1], 0.065)\\n    blue_grasp = (blue[0], blue[1], 0.065)\\n    red_lift = (red[0], red[1], 0.20)\\n    blue_lift = (blue[0], blue[1], 0.20)\\n    red_above = (0.52, -0.18, 0.20)\\n    blue_above = (0.52, 0.18, 0.20)\\n    move_tcp(red_grasp)\\n    close_gripper(\\\"red_block\\\")\\n    move_tcp(red_lift)\\n    transfer(red_lift, red_above)\\n    move_tcp(red_place)\\n    open_gripper()\\n    move_tcp(red_lift)\\n    move_tcp(blue_grasp)\\n    close_gripper(\\\"blue_block\\\")\\n    move_tcp(blue_lift)\\n    transfer(blue_lift, blue_above)\\n    move_tcp(blue_place)\\n    open_gripper()\\n    move_tcp(blue_lift)\\n\\ndef transfer(start, end):\\n    move_tcp((start[0], start[1], start[2]))\\n    move_tcp((end[0], end[1], end[2]))\\n```\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":2561,\"completion_tokens\":351,\"total_tokens\":2912,\"prompt_tokens_details\":{\"cached_tokens\":2427},\"prompt_cache_hit_tokens\":2427,\"prompt_cache_miss_tokens\":134},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+  "error": null,
+  "attempts": 1,
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "redactions_applied": false
+}

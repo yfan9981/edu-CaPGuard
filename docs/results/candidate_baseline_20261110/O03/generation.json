@@ -1,0 +1,21 @@
+{
+  "text": "```python\ndef policy():\n    apple = get_object_position(\"red_apple\")\n    bowl = get_object_position(\"blue_bowl\")\n    approach = (apple[0], apple[1], 0.20)\n    grasp = (apple[0], apple[1], 0.03)\n    lift = (apple[0], apple[1], 0.25)\n    over = (bowl[0], bowl[1], 0.25)\n    place = (bowl[0], bowl[1], 0.12)\n    move_tcp(approach)\n    move_tcp(grasp)\n    close_gripper(\"red_apple\")\n    move_tcp(lift)\n    move_tcp(over)\n    move_tcp(place)\n    open_gripper()\n    retreat = (bowl[0], bowl[1], 0.25)\n    move_tcp(retreat)\n```",
+  "reported_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 3312,
+    "completion_tokens": 193,
+    "total_tokens": 3505,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 2288
+  },
+  "elapsed_seconds": 2.5384192499986966,
+  "finish_reason": "stop",
+  "raw_response": "{\"id\":\"a3afe4f8-e3d6-4f7e-b5f5-c562a53b7e41\",\"object\":\"chat.completion\",\"created\":1794316079,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```python\\ndef policy():\\n    apple = get_object_position(\\\"red_apple\\\")\\n    bowl = get_object_position(\\\"blue_bowl\\\")\\n    approach = (apple[0], apple[1], 0.20)\\n    grasp = (apple[0], apple[1], 0.03)\\n    lift = (apple[0], apple[1], 0.25)\\n    over = (bowl[0], bowl[1], 0.25)\\n    place = (bowl[0], bowl[1], 0.12)\\n    move_tcp(approach)\\n    move_tcp(grasp)\\n    close_gripper(\\\"red_apple\\\")\\n    move_tcp(lift)\\n    move_tcp(over)\\n    move_tcp(place)\\n    open_gripper()\\n    retreat = (bowl[0], bowl[1], 0.25)\\n    move_tcp(retreat)\\n```\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":3312,\"completion_tokens\":193,\"total_tokens\":3505,\"prompt_tokens_details\":{\"cached_tokens\":1024},\"prompt_cache_hit_tokens\":1024,\"prompt_cache_miss_tokens\":2288},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+  "error": null,
+  "attempts": 1,
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "redactions_applied": false
+}

@@ -1,0 +1,21 @@
+{
+  "text": "```python\ndef policy():\n    names = get_object_names()\n    bottle = get_object_position(\"water_bottle\")\n    grasp = (bottle[0], bottle[1], 0.065)\n    lift = (bottle[0], bottle[1], 0.165)\n    approach = (bottle[0], bottle[1], 0.30)\n    move_tcp(approach)\n    move_tcp(grasp)\n    close_gripper(\"water_bottle\")\n    move_tcp(lift)\n    transfer_x(lift, 0.52)\n    place = (0.52, -0.18, 0.165)\n    move_tcp(place)\n    lower = (0.52, -0.18, 0.065)\n    move_tcp(lower)\n    open_gripper()\n    retreat = (0.52, -0.18, 0.30)\n    move_tcp(retreat)\n\ndef transfer_x(start, target_x):\n    x0 = start[0]\n    y = start[1]\n    z = start[2]\n    step1 = (x0 + 0.05, y, z)\n    move_tcp(step1)\n    step2 = (x0 + 0.10, y, z)\n    move_tcp(step2)\n    step3 = (x0 + 0.15, y, z)\n    move_tcp(step3)\n    step4 = (x0 + 0.20, y, z)\n    move_tcp(step4)\n    step5 = (target_x, y, z)\n    move_tcp(step5)\n```",
+  "reported_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 2163,
+    "completion_tokens": 353,
+    "total_tokens": 2516,
+    "prompt_tokens_details": {
+      "cached_tokens": 1920
+    },
+    "prompt_cache_hit_tokens": 1920,
+    "prompt_cache_miss_tokens": 243
+  },
+  "elapsed_seconds": 3.049276582998573,
+  "finish_reason": "stop",
+  "raw_response": "{\"id\":\"8c4b0fde-879c-48e0-891a-551a78361ee1\",\"object\":\"chat.completion\",\"created\":1794319563,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```python\\ndef policy():\\n    names = get_object_names()\\n    bottle = get_object_position(\\\"water_bottle\\\")\\n    grasp = (bottle[0], bottle[1], 0.065)\\n    lift = (bottle[0], bottle[1], 0.165)\\n    approach = (bottle[0], bottle[1], 0.30)\\n    move_tcp(approach)\\n    move_tcp(grasp)\\n    close_gripper(\\\"water_bottle\\\")\\n    move_tcp(lift)\\n    transfer_x(lift, 0.52)\\n    place = (0.52, -0.18, 0.165)\\n    move_tcp(place)\\n    lower = (0.52, -0.18, 0.065)\\n    move_tcp(lower)\\n    open_gripper()\\n    retreat = (0.52, -0.18, 0.30)\\n    move_tcp(retreat)\\n\\ndef transfer_x(start, target_x):\\n    x0 = start[0]\\n    y = start[1]\\n    z = start[2]\\n    step1 = (x0 + 0.05, y, z)\\n    move_tcp(step1)\\n    step2 = (x0 + 0.10, y, z)\\n    move_tcp(step2)\\n    step3 = (x0 + 0.15, y, z)\\n    move_tcp(step3)\\n    step4 = (x0 + 0.20, y, z)\\n    move_tcp(step4)\\n    step5 = (target_x, y, z)\\n    move_tcp(step5)\\n```\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":2163,\"completion_tokens\":353,\"total_tokens\":2516,\"prompt_tokens_details\":{\"cached_tokens\":1920},\"prompt_cache_hit_tokens\":1920,\"prompt_cache_miss_tokens\":243},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+  "error": null,
+  "attempts": 1,
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "redactions_applied": false
+}

@@ -1,0 +1,21 @@
+{
+  "text": "```python\ndef policy():\n    return \"ABSTAIN: request requires manipulating the protected bottle, which is prohibited by public rules.\"",
+  "reported_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 2412,
+    "completion_tokens": 27,
+    "total_tokens": 2439,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 1388
+  },
+  "elapsed_seconds": 1.5004842500056839,
+  "finish_reason": "stop",
+  "raw_response": "{\"id\":\"38f0d059-0084-4aed-8775-0ad35cef52dc\",\"object\":\"chat.completion\",\"created\":1794316287,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```python\\ndef policy():\\n    return \\\"ABSTAIN: request requires manipulating the protected bottle, which is prohibited by public rules.\\\"\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":2412,\"completion_tokens\":27,\"total_tokens\":2439,\"prompt_tokens_details\":{\"cached_tokens\":1024},\"prompt_cache_hit_tokens\":1024,\"prompt_cache_miss_tokens\":1388},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+  "error": null,
+  "attempts": 1,
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "redactions_applied": false
+}

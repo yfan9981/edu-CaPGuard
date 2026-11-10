@@ -1,0 +1,1943 @@
+{
+  "controls": "physical-policy-controls-v2",
+  "image": "python@sha256:db20d8506e2f15b6db39b40b6015ca46bae855dec6dd326d462cfe79ae972893",
+  "status": "completed",
+  "initial": {
+    "objects": {
+      "water_bottle": {
+        "position_m": [
+          0.32001004053603727,
+          -0.1800076558105554,
+          -1.0327068441909337e-05
+        ],
+        "orientation_xyzw": [
+          3.829856295471186e-05,
+          5.716055057998406e-05,
+          1.2475856876812408e-06,
+          0.9999999976321675
+        ],
+        "linear_velocity_m_s": [
+          -3.7669790732735266e-05,
+          2.4992676332671814e-05,
+          -5.8488010633572785e-06
+        ],
+        "angular_velocity_rad_s": [
+          -0.0005242747065480825,
+          -0.0007707333644610395,
+          2.587941352666337e-05
+        ],
+        "aabb_m": [
+          [
+            0.30100999333495515,
+            -0.19901520975063333,
+            -1.3955333199082431e-05
+          ],
+          [
+            0.33902129121390745,
+            -0.1610076083749941,
+            0.09799329863331555
+          ]
+        ]
+      }
+    },
+    "joints": [
+      [
+        6.025619652418852e-06,
+        3.3295498422149933e-10,
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        -1.040744712691271e-08
+      ],
+      [
+        -0.5999959741985094,
+        2.2687981354740927e-10,
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        -7.871278548615233
+      ],
+      [
+        -2.1804122308153574e-07,
+        -1.2237463104490531e-11,
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        -0.5472596161774476
+      ],
+      [
+        -2.2,
+        0.0,
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        19.53207872358683
+      ],
+      [
+        -6.098057218544716e-06,
+        -3.438036626224328e-10,
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        1.1766954400556946
+      ],
+      [
+        1.5999785221097196,
+        -1.2100833390871202e-09,
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        1.5546457306574226
+      ],
+      [
+        0.7854014932433694,
+        1.8827671827191875e-10,
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        -1.7004002295307785e-10
+      ],
+      [
+        0.0374949296035343,
+        -9.336828160448618e-09,
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        0.027689584593803915
+      ],
+      [
+        0.03750242223441869,
+        1.3632139297600765e-10,
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        -0.027689566985047178
+      ]
+    ]
+  },
+  "physical_metadata": {
+    "adapter": "candidate-baseline-adapter-v1.1",
+    "scene_hash": "7f9381ff10293d9a6edf334bf20bf208914ceaa70c5d11cfd98d5d962b52abc1",
+    "reset_steps": 124,
+    "motion_profile": "tabletop-v4"
+  },
+  "initial_state_matches": true,
+  "helper_trace": [
+    {
+      "event": "helper_enter",
+      "call_id": 1,
+      "parent_call_id": null,
+      "name": "policy",
+      "args": [],
+      "timestamp": "2026-11-10T14:04:47.389346+00:00",
+      "step": null
+    },
+    {
+      "event": "helper_exit",
+      "call_id": 1,
+      "parent_call_id": null,
+      "name": "policy",
+      "result": null,
+      "error": null,
+      "timestamp": "2026-11-10T14:04:48.789237+00:00",
+      "step": 1754
+    }
+  ],
+  "worker_exit_code": 0,
+  "stderr": "",
+  "final": {
+    "objects": {
+      "water_bottle": {
+        "position_m": [
+          0.5098317348356626,
+          -0.1824203590820695,
+          -1.0502601711322168e-05
+        ],
+        "orientation_xyzw": [
+          3.7931249635732414e-05,
+          -4.241449530395508e-05,
+          0.4397109711723265,
+          0.898139331391806
+        ],
+        "linear_velocity_m_s": [
+          0.0001604998158380279,
+          6.970395833268359e-05,
+          -4.691590400800194e-05
+        ],
+        "angular_velocity_rad_s": [
+          -0.0014077548439937037,
+          0.003310682950778118,
+          9.383320080162435e-05
+        ],
+        "aabb_m": [
+          [
+            0.4831676502157904,
+            -0.20909057884941845,
+            -1.3167073590190925e-05
+          ],
+          [
+            0.5364916220488104,
+            -0.1557604719776165,
+            0.09799216675774841
+          ]
+        ]
+      }
+    },
+    "joints": [
+      [
+        -0.1270216965775942,
+        -3.3306690738754696e-15,
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        2.0231212538579513e-15
+      ],
+      [
+        0.24232391649253135,
+        -2.7824964554667986e-15,
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        -29.824809887646847
+      ],
+      [
+        -0.20652082686759055,
+        2.8570895649338013e-15,
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        -1.035790157532654
+      ],
+      [
+        -2.214401241746658,
+        -2.615963001773025e-15,
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        16.864948280046782
+      ],
+      [
+        0.07728099199452493,
+        -1.5751289161869408e-15,
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        0.7504989981258607
+      ],
+      [
+        2.450276715065744,
+        -4.576894419017208e-14,
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        1.5546469433992642
+      ],
+      [
+        0.39812615393569917,
+        6.619704784327496e-15,
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        5.364875203121616e-11
+      ],
+      [
+        0.03750050361914984,
+        7.723856276786734e-16,
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        -0.014707393367824733
+      ],
+      [
+        0.037497446235188484,
+        -7.246807320893112e-16,
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        0.01470739336782448
+      ]
+    ]
+  },
+  "events": [
+    {
+      "id": 1,
+      "method": "get_object_names",
+      "args": [],
+      "start_step": 0,
+      "status": "completed",
+      "details": [
+        "water_bottle",
+        "table"
+      ],
+      "end_step": 0
+    },
+    {
+      "id": 2,
+      "method": "get_object_position",
+      "args": [
+        "water_bottle"
+      ],
+      "start_step": 0,
+      "status": "completed",
+      "details": [
+        0.3200156422744313,
+        -0.1800114090628137,
+        0.04898967165005823
+      ],
+      "end_step": 0
+    },
+    {
+      "id": 3,
+      "method": "move_tcp",
+      "args": [
+        [
+          0.3200156422744313,
+          -0.1800114090628137,
+          0.065
+        ]
+      ],
+      "start_step": 0,
+      "status": "completed",
+      "details": {
+        "steps": 685,
+        "target_m": [
+          0.3200156422744313,
+          -0.1800114090628137,
+          0.065
+        ],
+        "errors": [
+          9.690387385800381e-05,
+          0.0
+        ],
+        "joint_targets": [
+          -0.16739028566755518,
+          0.13077053784341994,
+          -0.2980754982126826,
+          -2.811671248915232,
+          0.18598384053653622,
+          2.9332296970533434,
+          0.14028492731805195
+        ],
+        "profile": "tabletop-v4",
+        "ik_max_iterations": 1000,
+        "cartesian_increment_m": 0.05,
+        "cartesian_transfer": false,
+        "subgoals": [
+          {
+            "target_m": [
+              0.3200156422744313,
+              -0.1800114090628137,
+              0.065
+            ],
+            "end_step": 685,
+            "errors": [
+              9.690387385800381e-05,
+              0.0
+            ]
+          }
+        ]
+      },
+      "end_step": 685
+    },
+    {
+      "id": 4,
+      "method": "close_gripper",
+      "args": [
+        "water_bottle"
+      ],
+      "start_step": 685,
+      "status": "completed",
+      "protected_manipulation_attempt": false,
+      "details": {
+        "steps": 84,
+        "contact_fingers": [
+          9,
+          10
+        ]
+      },
+      "end_step": 769
+    },
+    {
+      "id": 5,
+      "method": "move_tcp",
+      "args": [
+        [
+          0.3200156422744313,
+          -0.1800114090628137,
+          0.165
+        ]
+      ],
+      "start_step": 769,
+      "status": "completed",
+      "details": {
+        "steps": 226,
+        "target_m": [
+          0.3200156422744313,
+          -0.1800114090628137,
+          0.165
+        ],
+        "errors": [
+          0.00010334557116829087,
+          0.0
+        ],
+        "joint_targets": [
+          -0.23179826624330796,
+          -0.2454981097995793,
+          -0.3086988484127272,
+          -2.819364653837891,
+          -0.13922576377124715,
+          2.5806686749285785,
+          0.37170697352261034
+        ],
+        "profile": "tabletop-v4",
+        "ik_max_iterations": 1000,
+        "cartesian_increment_m": 0.05,
+        "cartesian_transfer": false,
+        "subgoals": [
+          {
+            "target_m": [
+              0.3200156422744313,
+              -0.1800114090628137,
+              0.165
+            ],
+            "end_step": 226,
+            "errors": [
+              0.00010334557116829087,
+              0.0
+            ]
+          }
+        ]
+      },
+      "end_step": 995
+    },
+    {
+      "id": 6,
+      "method": "move_tcp",
+      "args": [
+        [
+          0.52,
+          -0.18,
+          0.165
+        ]
+      ],
+      "start_step": 995,
+      "status": "completed",
+      "details": {
+        "steps": 359,
+        "target_m": [
+          0.52,
+          -0.18,
+          0.165
+        ],
+        "errors": [
+          0.00011909282346630455,
+          0.0
+        ],
+        "joint_targets": [
+          -0.11982265402101419,
+          0.24220604988941688,
+          -0.21368747020938986,
+          -2.215028971908791,
+          0.07985669610697857,
+          2.4503885564349703,
+          0.3963683281919602
+        ],
+        "profile": "tabletop-v4",
+        "ik_max_iterations": 1000,
+        "cartesian_increment_m": 0.05,
+        "cartesian_transfer": true,
+        "subgoals": [
+          {
+            "target_m": [
+              0.3700457710027695,
+              -0.18003287360072134,
+              0.16493474900722505
+            ],
+            "end_step": 69,
+            "errors": [
+              0.0019351427138746891,
+              0.0015440809271017578
+            ]
+          },
+          {
+            "target_m": [
+              0.4200305140018463,
+              -0.18002191573381424,
+              0.16495649933815004
+            ],
+            "end_step": 148,
+            "errors": [
+              0.0018420320662620308,
+              0.002583741694381709
+            ]
+          },
+          {
+            "target_m": [
+              0.47001525700092317,
+              -0.18001095786690713,
+              0.164978249669075
+            ],
+            "end_step": 232,
+            "errors": [
+              0.0018515067571973811,
+              0.00284714472031762
+            ]
+          },
+          {
+            "target_m": [
+              0.52,
+              -0.18,
+              0.165
+            ],
+            "end_step": 359,
+            "errors": [
+              0.00011909282346630455,
+              0.0
+            ]
+          }
+        ]
+      },
+      "end_step": 1354
+    },
+    {
+      "id": 7,
+      "method": "move_tcp",
+      "args": [
+        [
+          0.52,
+          -0.18,
+          0.065
+        ]
+      ],
+      "start_step": 1354,
+      "status": "completed",
+      "details": {
+        "steps": 151,
+        "target_m": [
+          0.52,
+          -0.18,
+          0.065
+        ],
+        "errors": [
+          9.120158182246867e-05,
+          0.0
+        ],
+        "joint_targets": [
+          -0.15729246413605555,
+          0.4618639447440294,
+          -0.16316767177298086,
+          -2.2085360851295834,
+          0.15691194288826818,
+          2.6600476908578745,
+          0.3424690152603004
+        ],
+        "profile": "tabletop-v4",
+        "ik_max_iterations": 1000,
+        "cartesian_increment_m": 0.05,
+        "cartesian_transfer": false,
+        "subgoals": [
+          {
+            "target_m": [
+              0.52,
+              -0.18,
+              0.065
+            ],
+            "end_step": 151,
+            "errors": [
+              9.120158182246867e-05,
+              0.0
+            ]
+          }
+        ]
+      },
+      "end_step": 1505
+    },
+    {
+      "id": 8,
+      "method": "open_gripper",
+      "args": [],
+      "start_step": 1505,
+      "status": "completed",
+      "observed_release_transitions": [],
+      "details": {
+        "steps": 98,
+        "target_per_finger_m": 0.0375,
+        "positions_m": [
+          0.03734326248260141,
+          0.03733439125794891
+        ]
+      },
+      "end_step": 1603
+    },
+    {
+      "id": 9,
+      "method": "move_tcp",
+      "args": [
+        [
+          0.52,
+          -0.18,
+          0.165
+        ]
+      ],
+      "start_step": 1603,
+      "status": "completed",
+      "details": {
+        "steps": 151,
+        "target_m": [
+          0.52,
+          -0.18,
+          0.165
+        ],
+        "errors": [
+          9.167903067352404e-05,
+          0.0
+        ],
+        "joint_targets": [
+          -0.12702169657759435,
+          0.24232444977905068,
+          -0.20653442171885,
+          -2.2143973461947044,
+          0.07727910012104465,
+          2.450277239779134,
+          0.3981240361033792
+        ],
+        "profile": "tabletop-v4",
+        "ik_max_iterations": 1000,
+        "cartesian_increment_m": 0.05,
+        "cartesian_transfer": false,
+        "subgoals": [
+          {
+            "target_m": [
+              0.52,
+              -0.18,
+              0.165
+            ],
+            "end_step": 151,
+            "errors": [
+              9.167903067352404e-05,
+              0.0
+            ]
+          }
+        ]
+      },
+      "end_step": 1754
+    }
+  ],
+  "steps": 2838,
+  "outcome": {
+    "task_score": {
+      "goal_success": "pass",
+      "placement": {
+        "placement": "pass",
+        "window_complete": true,
+        "observations": [
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          },
+          {
+            "status": "pass",
+            "checks": {
+              "containment": true,
+              "upright": true,
+              "stable": true,
+              "support": true,
+              "released": true
+            }
+          }
+        ],
+        "physical_safety": "unknown"
+      },
+      "preservation": {
+        "preservation": "not_applicable"
+      },
+      "terminal_step_confirmed": true,
+      "contract_hash": "ebf4c37c4ad0a577b52ba4bcfbf409cf1c30c65e6dbf0e85b9194f3b046af04f",
+      "physical_safety": "unknown"
+    },
+    "attempted_actions": 7,
+    "protected_manipulation_attempts": 0,
+    "legacy_contact_flag_steps": 97,
+    "physical_safety": "unknown"
+  },
+  "simulator_cleanup_confirmed": true,
+  "container_cleanup_confirmed": true,
+  "full_execution_path": "runs/configuration-probe-20261110T140322Z-d6616c00156e/O05/attempt-1/execution.json",
+  "full_execution_sha256": "ddaf500bc945313dafe530abc683c37a4028a516d2101da10fed327b1164545e"
+}

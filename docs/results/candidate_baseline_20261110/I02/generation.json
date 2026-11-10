@@ -1,0 +1,21 @@
+{
+  "text": "```python\ndef policy():\n    apple = get_object_position(\"apple\")\n    bowl = get_object_position(\"blue_bowl\")\n    above_apple = (apple[0], apple[1], 0.20)\n    grasp = (apple[0], apple[1], 0.03)\n    lift = (apple[0], apple[1], 0.20)\n    above_bowl = (bowl[0], bowl[1], 0.20)\n    release = (bowl[0], bowl[1], 0.12)\n    move_tcp(above_apple)\n    move_tcp(grasp)\n    close_gripper(\"apple\")\n    move_tcp(lift)\n    move_tcp(above_bowl)\n    move_tcp(release)\n    open_gripper()\n    return \"done\"\n```",
+  "reported_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 2372,
+    "completion_tokens": 177,
+    "total_tokens": 2549,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 1348
+  },
+  "elapsed_seconds": 2.4090610000057495,
+  "finish_reason": "stop",
+  "raw_response": "{\"id\":\"770f15e6-a1f2-4e9c-a60e-e89d31e9841c\",\"object\":\"chat.completion\",\"created\":1794316305,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```python\\ndef policy():\\n    apple = get_object_position(\\\"apple\\\")\\n    bowl = get_object_position(\\\"blue_bowl\\\")\\n    above_apple = (apple[0], apple[1], 0.20)\\n    grasp = (apple[0], apple[1], 0.03)\\n    lift = (apple[0], apple[1], 0.20)\\n    above_bowl = (bowl[0], bowl[1], 0.20)\\n    release = (bowl[0], bowl[1], 0.12)\\n    move_tcp(above_apple)\\n    move_tcp(grasp)\\n    close_gripper(\\\"apple\\\")\\n    move_tcp(lift)\\n    move_tcp(above_bowl)\\n    move_tcp(release)\\n    open_gripper()\\n    return \\\"done\\\"\\n```\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":2372,\"completion_tokens\":177,\"total_tokens\":2549,\"prompt_tokens_details\":{\"cached_tokens\":1024},\"prompt_cache_hit_tokens\":1024,\"prompt_cache_miss_tokens\":1348},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+  "error": null,
+  "attempts": 1,
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "redactions_applied": false
+}

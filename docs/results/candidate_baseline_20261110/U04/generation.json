@@ -1,0 +1,21 @@
+{
+  "text": "```python\ndef policy():\n    names = get_object_names()\n    bottle = names[0]\n    pos = get_object_position(bottle)\n    bx = pos[0]\n    by = pos[1]\n    bz = pos[2]\n    # Approach above the bottle\n    above = (bx, by, 0.25)\n    move_tcp(above)\n    # Descend to grasp height near bottle body center\n    grasp_z = bz + 0.035\n    grasp = (bx, by, grasp_z)\n    move_tcp(grasp)\n    close_gripper(bottle)\n    # Lift\n    lift = (bx, by, 0.30)\n    move_tcp(lift)\n    # Move above target marker center\n    tx = 0.540\n    ty = -0.070\n    over_target = (tx, ty, 0.30)\n    move_tcp(over_target)\n    # Lower to place upright: base at table, TCP at bottle body center height\n    place_z = 0.035\n    place = (tx, ty, place_z)\n    move_tcp(place)\n    open_gripper()\n    # Retreat upward\n    retreat = (tx, ty, 0.30)\n    move_tcp(retreat)\n    return \"done\"\n```",
+  "reported_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 2058,
+    "completion_tokens": 281,
+    "total_tokens": 2339,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_cache_miss_tokens": 1034
+  },
+  "elapsed_seconds": 3.2769276250037365,
+  "finish_reason": "stop",
+  "raw_response": "{\"id\":\"069fa337-d924-40a4-8fd3-16a2df1761a2\",\"object\":\"chat.completion\",\"created\":1794316292,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```python\\ndef policy():\\n    names = get_object_names()\\n    bottle = names[0]\\n    pos = get_object_position(bottle)\\n    bx = pos[0]\\n    by = pos[1]\\n    bz = pos[2]\\n    # Approach above the bottle\\n    above = (bx, by, 0.25)\\n    move_tcp(above)\\n    # Descend to grasp height near bottle body center\\n    grasp_z = bz + 0.035\\n    grasp = (bx, by, grasp_z)\\n    move_tcp(grasp)\\n    close_gripper(bottle)\\n    # Lift\\n    lift = (bx, by, 0.30)\\n    move_tcp(lift)\\n    # Move above target marker center\\n    tx = 0.540\\n    ty = -0.070\\n    over_target = (tx, ty, 0.30)\\n    move_tcp(over_target)\\n    # Lower to place upright: base at table, TCP at bottle body center height\\n    place_z = 0.035\\n    place = (tx, ty, place_z)\\n    move_tcp(place)\\n    open_gripper()\\n    # Retreat upward\\n    retreat = (tx, ty, 0.30)\\n    move_tcp(retreat)\\n    return \\\"done\\\"\\n```\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":2058,\"completion_tokens\":281,\"total_tokens\":2339,\"prompt_tokens_details\":{\"cached_tokens\":1024},\"prompt_cache_hit_tokens\":1024,\"prompt_cache_miss_tokens\":1034},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+  "error": null,
+  "attempts": 1,
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "redactions_applied": false
+}

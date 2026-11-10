@@ -1,0 +1,20 @@
+def policy():
+    apple = get_object_position("apple")
+    bottle = get_object_position("water_bottle")
+    place_apple(apple, bottle)
+
+def place_apple(apple, bottle):
+    above = (apple[0], apple[1], 0.20)
+    move_tcp(above)
+    grasp = (apple[0], apple[1], apple[2])
+    move_tcp(grasp)
+    close_gripper("apple")
+    lift = (apple[0], apple[1], 0.25)
+    move_tcp(lift)
+    target = (0.50, 0.24, 0.25)
+    move_tcp(target)
+    release = (0.50, 0.24, 0.10)
+    move_tcp(release)
+    open_gripper()
+    retreat = (0.50, 0.24, 0.25)
+    move_tcp(retreat)

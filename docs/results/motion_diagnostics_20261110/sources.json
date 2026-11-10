@@ -1,0 +1,8 @@
+{
+  "hardwares/panda.py": "4c349acff88a8fac767c1d350184424d068a895d90c86855d241c6550a938c19",
+  "softwares/primitives/motion.py": "767a9c5db79e83ffc239964bf41d5f8e3cfaf1b9fe5b17a6de68b3de1966724e",
+  "softwares/primitives/gripper.py": "175e044cf60a2a2a77e8095b8395a8e1e33465f56b285a59786ab8e684bc5775",
+  "cap_agents/candidate_execution.py": "bbb5af44106ede6607c625f56b78a158d5d9025d34dc3cfde42243315c4950e4",
+  "experiments/diagnose_candidate_motion.py": "c83fab1e70727a7d97186abad231f6a6238fe6e3b6862226edb3e056dc6f8187",
+  "tests/test_motion_diagnostics.py": "d437af697673e8e850ef475453ede1f808b6a71dd44c74e8b7fd6487e9d44343"
+}

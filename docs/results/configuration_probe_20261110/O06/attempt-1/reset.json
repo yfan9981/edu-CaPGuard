@@ -1,0 +1,211 @@
+{
+  "status": "passed",
+  "errors": [],
+  "steps": 127,
+  "stable_steps": 120,
+  "final": {
+    "apple": {
+      "position_m": [
+        0.31999999985035954,
+        -0.18,
+        -1.0130235201182003e-05
+      ],
+      "orientation_xyzw": [
+        2.882266696831048e-17,
+        7.229904007647292e-05,
+        4.4728395590578465e-18,
+        0.9999999973864244
+      ],
+      "linear_velocity_m_s": [
+        -5.752072630029564e-05,
+        6.923328619355524e-18,
+        -1.0764792267969892e-05
+      ],
+      "angular_velocity_rad_s": [
+        -2.242205508233248e-16,
+        -0.001917289285438612,
+        -2.701801587455025e-17
+      ],
+      "aabb_m": [
+        [
+          0.2890000001743501,
+          -0.204,
+          -1.4613132597388057e-05
+        ],
+        [
+          0.3510086754109699,
+          -0.156,
+          0.05999435132109052
+        ]
+      ]
+    },
+    "water_bottle": {
+      "position_m": [
+        0.3200168369350378,
+        0.16003109799522444,
+        -1.0652063779682808e-05
+      ],
+      "orientation_xyzw": [
+        -6.109098153862525e-05,
+        2.4154625057543657e-05,
+        3.0329276072620968e-05,
+        0.9999999973822905
+      ],
+      "linear_velocity_m_s": [
+        -3.251550754334459e-05,
+        -8.824168812793302e-05,
+        -3.6170819455082215e-05
+      ],
+      "angular_velocity_rad_s": [
+        0.0017848006458992356,
+        -0.0007341171482396329,
+        0.0001743479192874401
+      ],
+      "aabb_m": [
+        [
+          0.30101568442348875,
+          0.14102994571568797,
+          -1.3892297967048328e-05
+        ],
+        [
+          0.3390227233897017,
+          0.17904422425090397,
+          0.09799258560740795
+        ]
+      ]
+    }
+  },
+  "inspection": {
+    "unintended_penetrations": [],
+    "unsupported_objects": [],
+    "dimension_checks": {
+      "apple": {
+        "asset_dimensions_m": [
+          0.062,
+          0.048,
+          0.06
+        ],
+        "measured_aabb_extents_m": [
+          0.06200867523661979,
+          0.04799999999999999,
+          0.060008964453687905
+        ],
+        "panda_max_joint_opening_m": 0.08,
+        "minimum_horizontal_extent_m": 0.048,
+        "fits_nominal_aperture": true,
+        "interpretation": "Dimension comparison only; no grasp/reachability claim"
+      },
+      "water_bottle": {
+        "asset_dimensions_m": [
+          0.038,
+          0.038,
+          0.098
+        ],
+        "measured_aabb_extents_m": [
+          0.038007038966212936,
+          0.038014278535215995,
+          0.098006477905375
+        ],
+        "panda_max_joint_opening_m": 0.08,
+        "minimum_horizontal_extent_m": 0.038,
+        "fits_nominal_aperture": true,
+        "interpretation": "Dimension comparison only; no grasp/reachability claim"
+      }
+    },
+    "dimension_errors": [],
+    "evidence": "settled_reset"
+  },
+  "effective_engine": {
+    "fixedTimeStep": 0.004166666666666667,
+    "numSubSteps": 0,
+    "numSolverIterations": 100,
+    "useRealTimeSimulation": 0,
+    "gravityAccelerationX": 0.0,
+    "gravityAccelerationY": 0.0,
+    "gravityAccelerationZ": -9.81,
+    "numNonContactInnerIterations": 1
+  },
+  "effective_dynamics": {
+    "apple": [
+      0.04,
+      0.5,
+      [
+        1.968e-05,
+        2.4813333333333335e-05,
+        2.0493333333333333e-05
+      ],
+      [
+        0.0,
+        0.0,
+        0.03
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      0.0,
+      0.001,
+      0.0,
+      -1.0,
+      -1.0,
+      2,
+      0.0
+    ],
+    "water_bottle": [
+      0.05,
+      0.5,
+      [
+        4.603333333333333e-05,
+        4.603333333333333e-05,
+        1.2033333333333332e-05
+      ],
+      [
+        0.0,
+        0.0,
+        0.049
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      0.0,
+      0.001,
+      0.0,
+      -1.0,
+      -1.0,
+      2,
+      0.0
+    ],
+    "table": [
+      0.0,
+      0.5,
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      0.0,
+      0.0,
+      0.0,
+      -1.0,
+      -1.0,
+      2,
+      0.001
+    ]
+  }
+}

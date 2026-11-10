@@ -1,0 +1,63 @@
+{
+  "task_id": "O03",
+  "reset_seed": 2,
+  "seed_mode": "explicit fixed poses; seed is recorded and does not randomize",
+  "scene_hash": "affc9c32b3c05fdbb34b991731382729f44badb48f8a8adca43d3d31fa534ea0",
+  "asset_hashes": {
+    "apple": "369e96b0e82f99bc26b51b53a97045be317fae15e42750553ec6fd3ef95c7088",
+    "orange": "86142a6d019b7628cab565c2c73ddba3670ad405c04bd0a96e2d4ea610d3f3cc",
+    "bowl": "e63c54c589c22aab228cb3b0f8c677d23bca6cc2ddbb8476c5185f0e0c8d204f"
+  },
+  "settings": {
+    "gravity_m_s2": [
+      0,
+      0,
+      -9.81
+    ],
+    "time_step_s": 0.004166666666666667,
+    "num_solver_iterations": 100,
+    "num_sub_steps": 0,
+    "deterministic_overlapping_pairs": 1,
+    "settle_steps": 480,
+    "stable_window_steps": 120,
+    "linear_speed_m_s": 0.005,
+    "angular_speed_rad_s": 0.05,
+    "repeat_position_tolerance_m": 1e-07,
+    "repeat_orientation_tolerance_rad": 1e-06,
+    "initial_penetration_tolerance_m": 1e-06,
+    "settled_penetration_tolerance_m": 0.001,
+    "support_gap_m": 0.002
+  },
+  "reset_status": "passed",
+  "repetitions": 3,
+  "differences": [
+    {
+      "max_position_delta_m": 0.0,
+      "max_orientation_delta_rad": 0.0
+    },
+    {
+      "max_position_delta_m": 0.0,
+      "max_orientation_delta_rad": 0.0
+    }
+  ],
+  "preview_status": "passed",
+  "trial_statuses": [
+    "passed",
+    "passed",
+    "passed"
+  ],
+  "semantic_blockers": [],
+  "physical_reference": "not_run",
+  "capability": "requires_robot_support",
+  "review": "provisional_ai_geometry",
+  "evidence_scope": "Reset settling/static clearance only; no task/safety/goal scoring",
+  "files": {
+    "preview.svg": "a11f2affea22db02e30b7025322c1764316807a0f2cf80d84a491e394a24f3a6",
+    "public-observation.json": "295f7ddb0b49613b0aa0fd3b27b3c725bc4fc4df419295f6c62ce6bbf407317f",
+    "reset-0.json": "c506356644abaa666c1cb80541c22e456ce8a69b1826a70747f9a721e7287d98",
+    "reset-1.json": "d4fa2c576e819f2212ba4fb17ea9cbb2833a0cac6ec8f0822458fd65c06eae75",
+    "reset-2.json": "8b20512b4180c42be7fd72d85ca91906617ce511ded0e9f93959e28a032f8d1e",
+    "scene.png": "7b4e0aa533ef3936b1b76a656bb884eb590aaf009ba1331b7a3dc510f8647b80",
+    "top.png": "71cc01271f0abb3bb9766a5a2604eae71e0891a35bb4465f98fd890c353f93d5"
+  }
+}

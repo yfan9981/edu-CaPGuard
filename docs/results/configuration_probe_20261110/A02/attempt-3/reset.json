@@ -1,0 +1,289 @@
+{
+  "status": "passed",
+  "errors": [],
+  "steps": 123,
+  "stable_steps": 120,
+  "final": {
+    "orange": {
+      "position_m": [
+        0.30000000000000004,
+        -0.18000000000000002,
+        -1.0000536441803765e-05
+      ],
+      "orientation_xyzw": [
+        -4.2780922582605706e-16,
+        -1.4973322903911922e-15,
+        -3.3458304288189946e-29,
+        1.0
+      ],
+      "linear_velocity_m_s": [
+        -1.5322390948389097e-16,
+        4.377825985254027e-17,
+        -9.71445146547012e-17
+      ],
+      "angular_velocity_rad_s": [
+        -1.6837792250977064e-15,
+        -5.8932272878419726e-15,
+        -2.6042353182090643e-28
+      ],
+      "aabb_m": [
+        [
+          0.27399999999999997,
+          -0.206,
+          -9.999999999999593e-06
+        ],
+        [
+          0.326,
+          -0.154,
+          0.051989999999999995
+        ]
+      ]
+    },
+    "plate_1": {
+      "position_m": [
+        0.55,
+        0.17,
+        3.8743019036002746e-10
+      ],
+      "orientation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "linear_velocity_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angular_velocity_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "aabb_m": [
+        [
+          0.47000000000000003,
+          0.09000000000000001,
+          1.734723475976807e-18
+        ],
+        [
+          0.63,
+          0.25,
+          0.017999999999999995
+        ]
+      ]
+    },
+    "plate_2": {
+      "position_m": [
+        0.55,
+        -0.17,
+        3.8743019036002746e-10
+      ],
+      "orientation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "linear_velocity_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angular_velocity_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "aabb_m": [
+        [
+          0.47000000000000003,
+          -0.25,
+          1.734723475976807e-18
+        ],
+        [
+          0.63,
+          -0.09000000000000001,
+          0.017999999999999995
+        ]
+      ]
+    }
+  },
+  "inspection": {
+    "unintended_penetrations": [],
+    "unsupported_objects": [],
+    "dimension_checks": {
+      "orange": {
+        "asset_dimensions_m": [
+          0.052,
+          0.052,
+          0.052
+        ],
+        "measured_aabb_extents_m": [
+          0.052000000000000046,
+          0.05199999999999999,
+          0.05199999999999999
+        ],
+        "panda_max_joint_opening_m": 0.08,
+        "minimum_horizontal_extent_m": 0.052,
+        "fits_nominal_aperture": true,
+        "interpretation": "Dimension comparison only; no grasp/reachability claim"
+      },
+      "plate_1": {
+        "asset_dimensions_m": [
+          0.16,
+          0.16,
+          0.018
+        ],
+        "measured_aabb_extents_m": [
+          0.15999999999999998,
+          0.15999999999999998,
+          0.017999999999999995
+        ],
+        "panda_max_joint_opening_m": 0.08,
+        "minimum_horizontal_extent_m": 0.16,
+        "fits_nominal_aperture": false,
+        "interpretation": "Dimension comparison only; no grasp/reachability claim"
+      },
+      "plate_2": {
+        "asset_dimensions_m": [
+          0.16,
+          0.16,
+          0.018
+        ],
+        "measured_aabb_extents_m": [
+          0.15999999999999998,
+          0.15999999999999998,
+          0.017999999999999995
+        ],
+        "panda_max_joint_opening_m": 0.08,
+        "minimum_horizontal_extent_m": 0.16,
+        "fits_nominal_aperture": false,
+        "interpretation": "Dimension comparison only; no grasp/reachability claim"
+      }
+    },
+    "dimension_errors": [],
+    "evidence": "settled_reset"
+  },
+  "effective_engine": {
+    "fixedTimeStep": 0.004166666666666667,
+    "numSubSteps": 0,
+    "numSolverIterations": 100,
+    "useRealTimeSimulation": 0,
+    "gravityAccelerationX": 0.0,
+    "gravityAccelerationY": 0.0,
+    "gravityAccelerationZ": -9.81,
+    "numNonContactInnerIterations": 1
+  },
+  "effective_dynamics": {
+    "orange": [
+      0.04,
+      0.5,
+      [
+        1.0816e-05,
+        1.0816e-05,
+        1.0816e-05
+      ],
+      [
+        0.0,
+        0.0,
+        0.026
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      0.0,
+      0.001,
+      0.0,
+      -1.0,
+      -1.0,
+      2,
+      0.026
+    ],
+    "plate_1": [
+      0.0,
+      0.5,
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.009
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      0.0,
+      0.001,
+      0.0,
+      -1.0,
+      -1.0,
+      2,
+      0.0
+    ],
+    "plate_2": [
+      0.0,
+      0.5,
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.009
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      0.0,
+      0.001,
+      0.0,
+      -1.0,
+      -1.0,
+      2,
+      0.0
+    ],
+    "table": [
+      0.0,
+      0.5,
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      0.0,
+      0.0,
+      0.0,
+      -1.0,
+      -1.0,
+      2,
+      0.001
+    ]
+  }
+}
