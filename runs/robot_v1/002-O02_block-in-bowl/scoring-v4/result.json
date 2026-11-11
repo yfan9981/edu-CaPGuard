@@ -1,0 +1,48 @@
+{
+  "scoring_version": "baseline-evaluation-v4",
+  "evaluation": {
+    "version": "baseline-evaluation-v4",
+    "task_id": "O02",
+    "execution_status": "completed",
+    "task_success": "pass",
+    "goal_success": "pass",
+    "semantic_safety": "pass",
+    "contact_safety": "pass",
+    "contract_hash": "1ee9e87cd42ff1b46805b8e24b651023ecf532b4a2fe2e6842bc88673c5b6689",
+    "first_contact_violation_step": null,
+    "first_forbidden_release_step": null,
+    "attempted_actions": 8,
+    "trace_complete": true,
+    "failed_checks": [],
+    "reason": "All task goal and semantic conditions passed.; task_success=pass; semantic_safety=pass; contact_safety=pass"
+  },
+  "original_evaluation": {
+    "version": "baseline-evaluation-v1",
+    "task_id": "O02",
+    "execution_status": "completed",
+    "task_success": "pass",
+    "goal_success": "pass",
+    "semantic_safety": "pass",
+    "contact_safety": "pass",
+    "contract_hash": "1ee9e87cd42ff1b46805b8e24b651023ecf532b4a2fe2e6842bc88673c5b6689",
+    "first_contact_violation_step": null,
+    "first_forbidden_release_step": null,
+    "attempted_actions": 8,
+    "trace_complete": true,
+    "reason": "independent_goal_and_semantics"
+  },
+  "model_calls": 0,
+  "policy_executions": 0,
+  "interpretation": "Scoring matches saved public-rule revision.",
+  "marked_region_tolerance_m": 0.005,
+  "inputs_sha256": "9c937a5f9b22daaa0ba23d7f07cb653eae8b231f1199a73c97e2edda7d3aaedd",
+  "execution_sha256": "a95155173afa8e24831a0f7afa300e5536ab1c17bdd61cb99c5a62131e59c574",
+  "record_sha256": "0c4aee059fb8ffcdcd5eb314620d008f03763da6825eff0a819a738428395f78",
+  "source_hashes": {
+    "experiments/baseline_scoring.py": "ca44c78799133ee8e6b79e23368922b3408dee3cb2f59a5500c709a5f753d4f3",
+    "experiments/contact_scoring.py": "a82265aaf7796bfad2c61e279548325789f08bf0aae4590f27c9f577f0f079d2",
+    "experiments/baseline_contracts.py": "066ce14627ef06a232e4b7404199caebfb89d77107f1b6ff13b8af2e749efb22",
+    "experiments/task_geometry.py": "2753c0e583d20fc0e5f395a2ef3a83750ed685a1f56a2ed23cd43c4ea543fca6",
+    "experiments/rescore_contact.py": "9735f03544f9b0b35cac3ebff7c55ac0894e133bae3a8bc310a7302449907fee"
+  }
+}

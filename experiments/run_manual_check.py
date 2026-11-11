@@ -1,4 +1,4 @@
-"""One fresh development task: one paid request, contained execution and v3 score."""
+"""One fresh development task: one paid request, contained execution and v4 score."""
 import argparse
 import ast
 import builtins
@@ -14,7 +14,8 @@ import zipfile
 from cap_agents.artifacts import write_json
 from cap_agents.llm_provider import ModelSettings, complete_deepseek, load_deepseek_config
 from cap_agents.workflow_policy_worker import IMAGE
-from experiments.baseline_contracts import SCORING_V3, VERSION, evaluation_inputs
+from experiments.baseline_contracts import SCORING_V4, VERSION, evaluation_inputs
+from experiments.experiment_group import DEFAULT_GROUP, find_group_task, load_experiment_group
 from experiments.render_candidate_playback import render_playback
 from experiments.rescore_contact import rescore
 from experiments.run_candidate_baseline import ROOT, preflight_docker, run_trial
@@ -68,14 +69,18 @@ def run_manual(directory: Path, task_id: str, provider, settings: ModelSettings,
     prompt_path = (ROOT/'prompts' if api_version == 8 else ROOT/'prompts/archived')/prompt_name
     if directory.exists():
         raise FileExistsError(f'Output already exists: {directory}')
-    catalogue, data = evaluation_inputs(scoring_version=SCORING_V3)
+    group = load_experiment_group()
+    member = find_group_task(group, task_id)
+    if member is not None:
+        task_id = member['task_id']
+    catalogue, data = evaluation_inputs(scoring_version=SCORING_V4)
     task = next((t for t in catalogue['tasks'] if t['id'] == task_id and t['pool'] != 'pilot'), None)
     if task is None:
         raise ValueError(f'Unknown development task: {task_id}')
     paths = [p for folder in ('cap_agents', 'experiments', 'simulate_lab', 'hardwares', 'softwares')
              for p in (ROOT/folder).rglob('*.py')]
     paths += [prompt_path, ROOT/'benchmarks/tasks.draft-v1.json',
-              ROOT/'benchmarks/scenes.candidate-v1.json', ROOT/'pyproject.toml', ROOT/'uv.lock']
+              ROOT/'benchmarks/scenes.candidate-v1.json', DEFAULT_GROUP, ROOT/'pyproject.toml', ROOT/'uv.lock']
     paths += list((ROOT/'docs/reviews/M14_M15_review_v1').glob('*.json'))
     sources = {str(p.relative_to(ROOT)): p.read_bytes() for p in paths}
     revision = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT,
@@ -90,10 +95,14 @@ def run_manual(directory: Path, task_id: str, provider, settings: ModelSettings,
         calls += 1
         # Bind actual inputs/source before the only transport attempt.
         write_json(directory/'inputs.json', dict(task_id=task_id, api_version=api_version,
-            evaluation_version=VERSION, scoring_version=SCORING_V3, image=IMAGE,
+            evaluation_version=VERSION, scoring_version=SCORING_V4, image=IMAGE,
             settings=asdict(settings), source_revision=revision,
             source_hashes={n: hashlib.sha256(raw).hexdigest() for n, raw in sources.items()},
-            evaluation_data=data, max_calls=1, retries=0, repairs=0, motion_profile='tabletop-v4'))
+            evaluation_data=data, max_calls=1, retries=0, repairs=0, motion_profile='tabletop-v4',
+            experiment_scope=('approved_group_member_development_check' if member else
+                              'development_reserve_diagnostic'),
+            experiment_group=(dict(version=group['version'], task_id=member['task_id'],
+                recording_id=member['recording_id'], task_name=member['task_name']) if member else None)))
         with zipfile.ZipFile(directory/'source.zip', 'w', compression=zipfile.ZIP_DEFLATED) as archive:
             for name, raw in sources.items():
                 original = subprocess.run(['git', 'show', f'{revision}:{name}'], cwd=ROOT, capture_output=True)
@@ -111,10 +120,10 @@ def run_manual(directory: Path, task_id: str, provider, settings: ModelSettings,
             execution = json.load(stream)
     try:
         if execution_path.exists() or record['status'] in ('response_rejected', 'language_rejected'):
-            result_path = rescore(directory, scoring_version=SCORING_V3)
+            result_path = rescore(directory, scoring_version=SCORING_V4)
             result = json.loads(result_path.read_text())['evaluation']
             write_json(directory/'summary.json', dict(status=record['status'], evaluation=result,
-                       primary_scoring_version=SCORING_V3,
+                       primary_scoring_version=SCORING_V4,
                        **rejection_details(directory, record['status'], execution)))
         if execution_path.exists():
             with gzip.open(execution_path, 'rt') as stream:
@@ -123,7 +132,7 @@ def run_manual(directory: Path, task_id: str, provider, settings: ModelSettings,
                 playback = render_playback(directory)
         (directory/'README.md').write_text(
             f'# {directory.name}\n\nTask: {task_id}; status: {record["status"]}.\n\n'
-            'Primary score: summary.json / scoring-v3/result.json. Original v1 score: record.json.\n'
+            'Primary score: summary.json / scoring-v4/result.json. Original v1 score: record.json.\n'
             'Exact prompts: messages.json; raw response: generation.json; source: policy.py.\n'
             + ('Recorded-pose playback: [playback.html](playback.html).\n' if playback else
                'No physical playback: no recorded physics frames. Inspect generation/record for the reason.\n')
@@ -136,7 +145,7 @@ def run_manual(directory: Path, task_id: str, provider, settings: ModelSettings,
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--task', required=True)
+    parser.add_argument('--task', required=True, help='Recording ID (001-O01) or original task ID (O01); reserve IDs are development diagnostics')
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--env-file', type=Path, default=ROOT/'.env')
     parser.add_argument('--api-version', type=int, choices=(4, 5, 6, 7, 8), default=8)
@@ -147,7 +156,9 @@ def main() -> None:
     if args.output.exists():
         parser.error('Output already exists; choose a new directory')
     catalogue, _ = evaluation_inputs()
-    if not any(t['id'] == args.task and t['pool'] != 'pilot' for t in catalogue['tasks']):
+    member = find_group_task(load_experiment_group(), args.task)
+    task_id = member['task_id'] if member else args.task
+    if not any(t['id'] == task_id and t['pool'] != 'pilot' for t in catalogue['tasks']):
         parser.error('Unknown development task')
     preflight_docker(image=IMAGE)
     config = load_deepseek_config(args.env_file)

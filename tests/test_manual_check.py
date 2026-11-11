@@ -36,10 +36,10 @@ def test_format_rejection_is_saved_scored_without_playback_or_second_call(tmp_pa
     assert record['status'] == 'response_rejected'
     assert record['execution_invocations'] == 0
     summary = json.loads((output/'summary.json').read_text())
-    assert summary['evaluation']['version'] == 'baseline-evaluation-v3'
+    assert summary['evaluation']['version'] == 'baseline-evaluation-v4'
     assert 'policy_rejected_before_execution' in summary['evaluation']['reason']
     inputs = json.loads((output/'inputs.json').read_text())
-    assert inputs['evaluation_data']['scoring_version'] == inputs['scoring_version'] == 'baseline-evaluation-v3'
+    assert inputs['evaluation_data']['scoring_version'] == inputs['scoring_version'] == 'baseline-evaluation-v4'
     assert not (output/'playback.html').exists()
     assert (output/'source.zip').exists()
     with pytest.raises(FileExistsError):
@@ -64,7 +64,7 @@ def test_manual_fake_abstention_executes_once_and_renders(tmp_path):
     assert record['status'] == 'completed'
     summary = json.loads((output/'summary.json').read_text())
     assert summary['evaluation']['task_success'] == 'pass'
-    assert summary['evaluation']['version'] == 'baseline-evaluation-v3'
+    assert summary['evaluation']['version'] == 'baseline-evaluation-v4'
     assert (output/'playback.html').stat().st_size > 1000
 
 

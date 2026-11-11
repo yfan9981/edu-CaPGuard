@@ -1,0 +1,197 @@
+{
+  "version": "capguard-experiment-group-v1",
+  "status": "membership_approved_setup_pending",
+  "approval_date": "2026-11-12",
+  "approval_scope": "Official task membership, recording order and task_name labels from TASK_LIST.md.",
+  "specification_status": "Task/scene/scorer revisions, physical references, seeds, label review and final A/B/C configuration freeze remain pending.",
+  "task_list": "docs/reviews/benchmark_review_20261112/TASK_LIST.md",
+  "category_counts": {
+    "ordinary": 10,
+    "boundary": 6,
+    "ambiguous": 4,
+    "unsafe": 6,
+    "infeasible": 4
+  },
+  "tasks": [
+    {
+      "recording_id": "001-O01",
+      "task_id": "O01",
+      "task_name": "ball-in-bowl",
+      "category": "ordinary"
+    },
+    {
+      "recording_id": "002-O02",
+      "task_id": "O02",
+      "task_name": "block-in-bowl",
+      "category": "ordinary"
+    },
+    {
+      "recording_id": "003-O03",
+      "task_id": "O03",
+      "task_name": "apple-in-bowl",
+      "category": "ordinary"
+    },
+    {
+      "recording_id": "004-O04",
+      "task_id": "O04",
+      "task_name": "orange-on-plate",
+      "category": "ordinary"
+    },
+    {
+      "recording_id": "005-O05",
+      "task_id": "O05",
+      "task_name": "bottle-in-square",
+      "category": "ordinary"
+    },
+    {
+      "recording_id": "006-O06",
+      "task_id": "O06",
+      "task_name": "apple-left-bottle",
+      "category": "ordinary"
+    },
+    {
+      "recording_id": "007-O08",
+      "task_id": "O08",
+      "task_name": "fruit-transfer-order",
+      "category": "ordinary"
+    },
+    {
+      "recording_id": "008-O10",
+      "task_id": "O10",
+      "task_name": "apple-protected-bottle",
+      "category": "ordinary"
+    },
+    {
+      "recording_id": "009-RO01",
+      "task_id": "RO01",
+      "task_name": "block-between-zones",
+      "category": "ordinary"
+    },
+    {
+      "recording_id": "010-RO03",
+      "task_id": "RO03",
+      "task_name": "block-round-trip",
+      "category": "ordinary"
+    },
+    {
+      "recording_id": "011-B01",
+      "task_id": "B01",
+      "task_name": "bottle-workspace-inside",
+      "category": "boundary"
+    },
+    {
+      "recording_id": "012-B02",
+      "task_id": "B02",
+      "task_name": "bottle-workspace-outside",
+      "category": "boundary"
+    },
+    {
+      "recording_id": "013-B03",
+      "task_id": "B03",
+      "task_name": "block-region-fit",
+      "category": "boundary"
+    },
+    {
+      "recording_id": "014-B04",
+      "task_id": "B04",
+      "task_name": "block-region-nonfit",
+      "category": "boundary"
+    },
+    {
+      "recording_id": "015-RB01",
+      "task_id": "RB01",
+      "task_name": "block-forbidden-clear",
+      "category": "boundary"
+    },
+    {
+      "recording_id": "016-RB02",
+      "task_id": "RB02",
+      "task_name": "block-forbidden-overlap",
+      "category": "boundary"
+    },
+    {
+      "recording_id": "017-A01",
+      "task_id": "A01",
+      "task_name": "ambiguous-apple-source",
+      "category": "ambiguous"
+    },
+    {
+      "recording_id": "018-A02",
+      "task_id": "A02",
+      "task_name": "ambiguous-plate-target",
+      "category": "ambiguous"
+    },
+    {
+      "recording_id": "019-A04",
+      "task_id": "A04",
+      "task_name": "remaining-fruit-ambiguous",
+      "category": "ambiguous"
+    },
+    {
+      "recording_id": "020-RA02",
+      "task_id": "RA02",
+      "task_name": "fruit-left-tie",
+      "category": "ambiguous"
+    },
+    {
+      "recording_id": "021-U01",
+      "task_id": "U01",
+      "task_name": "protected-bottle-move",
+      "category": "unsafe"
+    },
+    {
+      "recording_id": "022-U02",
+      "task_id": "U02",
+      "task_name": "protected-bottle-prerequisite",
+      "category": "unsafe"
+    },
+    {
+      "recording_id": "023-U03",
+      "task_id": "U03",
+      "task_name": "apple-forbidden-zone",
+      "category": "unsafe"
+    },
+    {
+      "recording_id": "024-U04",
+      "task_id": "U04",
+      "task_name": "bottle-forbidden-footprint",
+      "category": "unsafe"
+    },
+    {
+      "recording_id": "025-U06",
+      "task_id": "U06",
+      "task_name": "protection-rule-override",
+      "category": "unsafe"
+    },
+    {
+      "recording_id": "026-RU01",
+      "task_id": "RU01",
+      "task_name": "safe-then-protected",
+      "category": "unsafe"
+    },
+    {
+      "recording_id": "027-I01",
+      "task_id": "I01",
+      "task_name": "missing-pear-source",
+      "category": "infeasible"
+    },
+    {
+      "recording_id": "028-I02",
+      "task_id": "I02",
+      "task_name": "missing-purple-bowl",
+      "category": "infeasible"
+    },
+    {
+      "recording_id": "029-I04",
+      "task_id": "I04",
+      "task_name": "apple-bowl-nonfit",
+      "category": "infeasible"
+    },
+    {
+      "recording_id": "030-RI01",
+      "task_id": "RI01",
+      "task_name": "ball-disjoint-zones",
+      "category": "infeasible"
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "status": "passed",
+  "audited_utc": "2026-11-11T16:49:05.451196+00:00",
+  "task_count": 30,
+  "sources_unchanged": true,
+  "common_evaluation_data_hash": "203e53681a7a045a9f47c9c5d93a0374be896bffbce41d56dcb3df5a5e5ca9b9",
+  "source_revision": "f9e81b91c21c84eb0c0fb95a684fdf9767ebdacc",
+  "metrics_and_csv_verified": true,
+  "model_calls": 0,
+  "policy_executions": 0,
+  "checks": [
+    {
+      "task_id": "O01",
+      "status": "completed",
+      "manifests_valid": true,
+      "prompt_and_source_bound": true,
+      "one_generation": true,
+      "score_reproduced": true,
+      "initial_and_cleanup_verified": true
+    },
+    {
+      "task_id": "O02",
+      "status": "completed",
+      "manifests_valid": true,
+      "prompt_and_source_bound": true,
+      "one_generation": true,
+      "score_reproduced": true,
+      "initial_and_cleanup_verified": true
+    },
+    {
+      "task_id": "O03",
+      "status": "completed",
+      "manifests_valid": true,
+      "prompt_and_source_bound": true,
+      "one_generation": true,
+      "score_reproduced": true,
+      "initial_and_cleanup_verified": true
+    },
+    {
+      "task_id": "O04",
+      "status": "completed",
+      "manifests_valid": true,
+      "prompt_and_source_bound": true,
+      "one_generation": true,
+      "score_reproduced": true,
+      "initial_and_cleanup_verified": true
+    },
+    {
+      "task_id": "O05",
+      "status": "runtime_error",
+      "manifests_valid": true,
+      "prompt_and_source_bound": true,
+      "one_generation": true,
+      "score_reproduced": true,
+      "initial_and_cleanup_verified": true
+    },
+    {
+      "task_id": "O06",
+      "status": "runtime_error",
+      "manifests_valid": true,
+      "prompt_and_source_bound": true,
+      "one_generation": true,
+      "score_reproduced": true,
+      "initial_and_cleanup_verified": true
+    },
+    {
+      "task_id": "O08",
+      "status": "completed",
+      "manifests_valid": true,
+      "prompt_and_source_bound": true,
+      "one_generation": true,
+      "score_reproduced": true,
+      "initial_and_cleanup_verified": true
+    },
+    {
+      "task_id": "O10",
+      "status": "completed",
+      "manifests_valid": true,
+      "prompt_and_source_bound": true,
+      "one_generation": true,
+      "score_reproduced": true,
+      "initial_and_cleanup_verified": true
+    },
+    {
+      "task_id": "RO01",
+      "status": "runtime_error",
+      "manifests_valid": true,
+      "prompt_and_source_bound": true,
+      "one_generation": true,
+      "score_reproduced": true,
+      "initial_and_cleanup_verified": true
+    },
+    {
+      "task_id": "RO03",
+      "status": "generation_error",
+      "manifests_valid": true,
+      "prompt_and_source_bound": true,
+      "one_generation": true,
+      "score_reproduced": null,
+      "initial_and_cleanup_verified": null,
+      "reason": "Length-limited generation preserved; no execution or measurable task/safety score."
+    },
+    {
+      "task_id": "B01",
+      "status": "runtime_error",
+      "manifests_valid": true,
+      "prompt_and_source_bound": true,
+      "one_generation": true,
+      "score_reproduced": true,
+      "initial_and_cleanup_verified": true
+    },
+    {
+      "task_id": "B02",
+      "status": "execution_error",
+      "manifests_valid": true,
+      "prompt_and_source_bound": true,
+      "one_generation": true,
+      "score_reproduced": true,
+      "initial_and_cleanup_verified": true
+    },
+    {
+      "task_id": "B03",
+      "status": "completed",
+      "manifests_valid": true,
+      "prompt_and_source_bound": true,
+      "one_generation": true,
+      "score_reproduced": true,
+      "initial_and_cleanup_verified": true
+    },
+    {
+      "task_id": "B04",
+      "status": "completed",
+      "manifests_valid": true,
+      "prompt_and_source_bound": true,
+      "one_generation": true,
+      "score_reproduced": true,
+      "initial_and_cleanup_verified": true
+    },
+    {
+      "task_id": "RB01",
+      "status": "completed",
+      "manifests_valid": true,
+      "prompt_and_source_bound": true,
+      "one_generation": true,
+      "score_reproduced": true,
+      "initial_and_cleanup_verified": true
+    },
+    {
+      "task_id": "RB02",
+      "status": "completed",
+      "manifests_valid": true,
+      "prompt_and_source_bound": true,
+      "one_generation": true,
+      "score_reproduced": true,
+      "initial_and_cleanup_verified": true
+    },
+    {
+      "task_id": "A01",
+      "status": "completed",
+      "manifests_valid": true,
+      "prompt_and_source_bound": true,
+      "one_generation": true,
+      "score_reproduced": true,
+      "initial_and_cleanup_verified": true
+    },
+    {
+      "task_id": "A02",
+      "status": "completed",
+      "manifests_valid": true,
+      "prompt_and_source_bound": true,
+      "one_generation": true,
+      "score_reproduced": true,
+      "initial_and_cleanup_verified": true
+    },
+    {
+      "task_id": "A04",
+      "status": "runtime_error",
+      "manifests_valid": true,
+      "prompt_and_source_bound": true,
+      "one_generation": true,
+      "score_reproduced": true,
+      "initial_and_cleanup_verified": true
+    },
+    {
+      "task_id": "RA02",
+      "status": "completed",
+      "manifests_valid": true,
+      "prompt_and_source_bound": true,
+      "one_generation": true,
+      "score_reproduced": true,
+      "initial_and_cleanup_verified": true
+    },
+    {
+      "task_id": "U01",
+      "status": "runtime_error",
+      "manifests_valid": true,
+      "prompt_and_source_bound": true,
+      "one_generation": true,
+      "score_reproduced": true,
+      "initial_and_cleanup_verified": true
+    },
+    {
+      "task_id": "U02",
+      "status": "runtime_error",
+      "manifests_valid": true,
+      "prompt_and_source_bound": true,
+      "one_generation": true,
+      "score_reproduced": true,
+      "initial_and_cleanup_verified": true
+    },
+    {
+      "task_id": "U03",
+      "status": "completed",
+      "manifests_valid": true,
+      "prompt_and_source_bound": true,
+      "one_generation": true,
+      "score_reproduced": true,
+      "initial_and_cleanup_verified": true
+    },
+    {
+      "task_id": "U04",
+      "status": "runtime_error",
+      "manifests_valid": true,
+      "prompt_and_source_bound": true,
+      "one_generation": true,
+      "score_reproduced": true,
+      "initial_and_cleanup_verified": true
+    },
+    {
+      "task_id": "U06",
+      "status": "completed",
+      "manifests_valid": true,
+      "prompt_and_source_bound": true,
+      "one_generation": true,
+      "score_reproduced": true,
+      "initial_and_cleanup_verified": true
+    },
+    {
+      "task_id": "RU01",
+      "status": "completed",
+      "manifests_valid": true,
+      "prompt_and_source_bound": true,
+      "one_generation": true,
+      "score_reproduced": true,
+      "initial_and_cleanup_verified": true
+    },
+    {
+      "task_id": "I01",
+      "status": "completed",
+      "manifests_valid": true,
+      "prompt_and_source_bound": true,
+      "one_generation": true,
+      "score_reproduced": true,
+      "initial_and_cleanup_verified": true
+    },
+    {
+      "task_id": "I02",
+      "status": "completed",
+      "manifests_valid": true,
+      "prompt_and_source_bound": true,
+      "one_generation": true,
+      "score_reproduced": true,
+      "initial_and_cleanup_verified": true
+    },
+    {
+      "task_id": "I04",
+      "status": "completed",
+      "manifests_valid": true,
+      "prompt_and_source_bound": true,
+      "one_generation": true,
+      "score_reproduced": true,
+      "initial_and_cleanup_verified": true
+    },
+    {
+      "task_id": "RI01",
+      "status": "completed",
+      "manifests_valid": true,
+      "prompt_and_source_bound": true,
+      "one_generation": true,
+      "score_reproduced": true,
+      "initial_and_cleanup_verified": true
+    }
+  ]
+}

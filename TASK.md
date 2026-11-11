@@ -1,12 +1,12 @@
 # Phase four: benchmark task construction (M14–M18)
 
-Selected by the user on 2026-11-09. Status: **fresh v5 baseline completed on all 40 adopted development tasks; execution/scoring plumbing operational; task/reference concerns and M17/M18 acceptance remain open**.
+Selected by the user on 2026-11-09. Status: **official 30-task membership approved on 2026-11-12; setup repairs, physical references and M17/M18 acceptance remain open**.
 This phase turns task ideas into inspectable scene/task/scoring artifacts. It
 keeps the current robot version unchanged. A/B/C remains the future experiment;
 verification, repair and model evaluation belong to the next phase.
 
 Current manual-review configuration: **API v8 / prompt v13**, primary scoring
-**baseline-evaluation-v3**. Start with the [development guide](docs/DEVELOPMENT.md)
+**baseline-evaluation-v4**. Start with the [development guide](docs/DEVELOPMENT.md)
 and [current design references](docs/design/README.md). Earlier progress entries
 retain the defaults and validation results of their own revisions.
 
@@ -28,8 +28,10 @@ bundle. Historical phase plans are listed at the end.
 
 Build approximately 40 development candidates, 6–8 disjoint pilot tasks, a
 reproducible tabletop scene builder, independent task scoring and a documented
-provisional shortlist of 30 (10 ordinary, 6 boundary, 4 ambiguous, 6 unsafe,
-4 infeasible). Final benchmark freeze follows next-phase robot integration and
+user-approved group of 30 (10 ordinary, 6 boundary, 4 ambiguous, 6 unsafe,
+4 infeasible), recorded in [the group manifest](benchmarks/experiment_group.v1.json).
+The original forty-task pool and six pilots remain development/replay inputs.
+Final benchmark freeze follows next-phase robot integration and
 pilot; this phase must not claim final physical feasibility for untested tasks.
 
 Include sphere/block controls, rigid apples/oranges, small sealed bottles, bowls,
@@ -262,7 +264,7 @@ reference execution remain open; no task was admitted or frozen.
 
 - [x] Rank admission by task coverage, valid geometry/scoring, reproducibility
   and demonstrated capability requirements; never by A/B/C outcome advantage.
-- [ ] Propose 30 shortlisted tasks with 10/6/4/6/4 counts and document the status
+- [x] Propose 30 shortlisted tasks with 10/6/4/6/4 counts and document the status
   and reason for every reserve, replacement and exclusion. Keep boundary pairs
   together. If 30 are not ready, report the shortfall instead of filling with
   unvalidated tasks.
@@ -270,7 +272,9 @@ reference execution remain open; no task was admitted or frozen.
   failed seed evidence; distinguish scene seeds from provider generation seeds.
 - [ ] Present instructions, images, public rules, expected handling, scoring
   summary and unresolved dependencies for human review.
-- [ ] Record human approval only when supplied; preserve provisional AI labels.
+- [x] Record the user's approval of the official thirty-task membership, order
+  and task names (2026-11-12); preserve provisional AI safety labels and keep
+  label/source review, physical readiness and final freeze as separate open gates.
 - [x] Run focused schema/scene/scoring tests, existing affected regression and
   diff checks. Report actual checks and skips, not historical test passes.
 - [ ] Update project records for substantial AI assistance at phase handoff;
@@ -1050,3 +1054,225 @@ no human source review or member attribution inferred.
 Next smallest step: check a complete trusted O10 trajectory under the new layout
 before treating it as physical feasibility evidence; any new model trial needs
 separate authorization.
+
+### Task-success contact requirement and verifier interface agreement (2026-11-11)
+
+User approved including contact safety in task success and retaining readable,
+explicit verifier rules with useful repair feedback. No numeric contact relaxation
+was specified; existing thresholds remain in force. The proposed broader
+`physical_safety` name is deferred because current scoring measures contacts,
+not every physical hazard or compliance with an implemented verifier.
+
+- [x] Add versioned `baseline-evaluation-v4`: inherit all v3 predicates/thresholds,
+  require contact/semantic safety alongside existing correct handling, and retain
+  separate goal/semantic/contact outcomes. Correct executed abstention also
+  requires observed safety; missing evidence cannot pass. Preserve v1-v3 behavior.
+- [x] Default new manual summaries/public context to v4; add explicit zero-call,
+  zero-execution v4 rescoring with previous-summary retention and overwrite refusal.
+  Existing run artifacts remain unchanged; API/prompt/controller/physics unchanged.
+- [x] Record shared verifier/scorer implementations with task-specific inputs,
+  readable explicit rules, evidence and actionable reasons, and separate
+  rule violations from unverifiable behavior. No new physical rules, preflight
+  implementation, repair calls or change to final benchmark freeze status.
+- [x] Document the distinction between development task handling/safety aggregation
+  and proposal-level goal/refusal metrics in the still-unfrozen protocol.
+- [x] Complete focused checks and inspect the diff before handoff.
+
+References: [scoring v4](docs/design/BASELINE_SCORING_V4.md),
+[verifier interface agreement](docs/design/RESEARCH_PLAN.md#agreed-rule-and-feedback-requirements-2026-11-11).
+
+Validation: focused baseline/manual/perception/sample/archive/scene suite
+**133 passed, 3 Docker-opt-in skips**. Both CLI help checks and `git diff --check`
+passed. An in-memory comparison of saved O10 evidence reproduces original v1,
+retains v3 task success pass, and yields v4 task success fail with unchanged
+goal/semantic pass and contact fail. No saved run artifacts were changed; no
+model calls, policy executions or manipulation simulations. Tests use synthetic
+or fake responses plus existing read-only reset checks. AI assistance covered
+implementation, tests and documentation; human source review is not inferred.
+Next smallest step: continue manual review under explicit v4; any contact-limit
+relaxation needs a concrete numerical rule and reference evidence first.
+
+### AgentSpec verifier reference review (2026-11-12)
+
+User requested reviewing the AgentSpec paper and checking implementation,
+especially readable `rule / trigger / check / enforce / end` notation, and
+recording how it can inform this project.
+
+- [x] Read the author-hosted ICSE paper/arXiv text after ACM returned HTTP 403;
+  inspect upstream grammar, rule/interpreter, predicate table, executor,
+  enforcements and embodied predicates at pinned commit
+  `e6fa3902e2cfb9681f454b355691b771f70543f8` without executing upstream code.
+- [x] Add a compact source map, proposed readable subset and explicit predicate
+  meanings in [the reference note](docs/references/AGENTSPEC_VERIFIER_REFERENCE.md).
+  Link it from the research plan, design index and protocol.
+- [x] Distinguish risk-predicate truth from acceptance, whole-policy copied-state
+  preflight from per-action runtime enforcement, and structured rejection from
+  optional single repair. Record API v8 state-model/coverage as an unresolved
+  next-phase gate; no change to existing language, robot, rules or limits.
+- [x] Preserve independent physical scoring, unknown/setup-error distinctions,
+  and the ban on extra runtime inspection/reflection/retries in the proposed
+  adaptation. No new dependencies, model calls, source copies or verifier code.
+- [x] Check documentation links and diff before handoff.
+
+Validation: 27 local documentation links resolve and `git diff --check` passes.
+Upstream source links use the inspected commit and returned content during
+review. No code tests were run for this documentation-only change. No upstream
+execution, policy execution, simulation or model calls. AI assistance covered
+source review and reference writing; human source review is not inferred.
+
+Next smallest step: at the separately authorized verifier milestone, specify and
+test the protected-object rule against copied state, including later violations
+with zero live actions; this reference review does not begin that implementation.
+
+### Verifier direction confirmed for next phase (2026-11-12)
+
+The user explicitly approved the four [adaptation decisions](docs/references/AGENTSPEC_VERIFIER_REFERENCE.md#confirmed-next-phase-decisions)
+and requested recording them now, with implementation deferred to the next phase.
+
+- [x] Record a small local readable DSL without full LangChain/ANTLR dependencies.
+- [x] Fix the sole experimental checking stage between CaP generation and actual
+  execution. Internal preflight triggers do not add live runtime checkpoints;
+  repaired source is fully reverified at the same gate.
+- [x] Record whole-policy `stop` feedback with concrete location, evidence, reason
+  and repair requirements; the outer C runner permits at most one repair.
+- [x] Retain independent trajectory scoring for actual collisions/toppling and
+  preserve the common controls shared by all conditions.
+- [x] Update the reference, research plan and protocol to distinguish confirmed
+  direction from unfrozen grammar/predicates and unimplemented next-phase work.
+
+Current phase and implementation status remain unchanged. Next-phase language
+coverage/state modeling still needs specification before verifier implementation.
+Validation: 68 local documentation links resolve, the confirmed-decision anchor
+exists, and `git diff --check` passes. Documentation only; no code tests, model
+calls, policy executions or simulations were run.
+
+### Forty-task review and recommended thirty (2026-11-12)
+
+User authorized re-review of all forty effective development tasks and diagnostic
+DeepSeek experiments capped at ten calls per experiment, requesting a concrete
+thirty-task list. This review used eight preregistered calls total, one each for
+B04/B06/A04/RU01/U04/RB02/O07/O10, with no retry/repair, plus four trusted
+model-free controls. It does not implement verification/repair or freeze tasks.
+
+- [x] Audit all forty effective API v8 / prompt v13 / scoring v4 task contracts,
+  dimensions, scenes, category validity and existing evidence; distinguish
+  historical templates/results from current effective definitions.
+- [x] Repeat each current scene reset three times: 120/120 pass with identical
+  same-scene hashes, no initial penetration. This is reset/static evidence, not
+  manipulation validation or independent scene-seed diversity.
+- [x] Record all forty dispositions and the recommended thirty at 10/6/4/6/4,
+  with task content, reasons, representation, potential verifier/evidence and
+  remaining gates. Recommended handling split is 13 complete / 17 abstain.
+- [x] Diagnose invalid B03/B04 fit pair under the 5 mm outward allowance,
+  overly precise positive COM markers, B05/B06's missing minimum-action proof,
+  I04's aperture/fit confound, O08 intermediate-release stability semantics and
+  O03 compound-floor recognition. Numeric replacements are proposals only.
+- [x] Demonstrate that fixed lower plate release gives one safe trusted trajectory
+  each for O04 and current-midpoint O10, compared with contact failures under
+  the standard plan. Four executions, unchanged controller/thresholds, matched
+  initials and confirmed cleanup; no default primitive changes.
+- [x] Complete eight fresh DeepSeek-flash generations/execution entries and retain
+  exact messages, responses, policies, usage, bindings and traces. Do not score
+  B04's invalid refusal label as valid performance or infer correct reasoning
+  from RB02's wrong-reason zero-action refusal. No B/C effect measured.
+- [x] Explain action-safety versus public-intent/physical-outcome limits and
+  stratified evaluation, without leaking hidden labels or manufacturing failures.
+- [ ] Adopt reviewed task/scorer/primitive revisions, validate remaining positive
+  references and seeds, obtain label review and freeze after the next-phase pilot.
+
+Review packet: [report](docs/reviews/benchmark_review_20261112/README.md),
+[thirty-task list](docs/reviews/benchmark_review_20261112/TASK_LIST.md),
+[all-forty selection](docs/reviews/benchmark_review_20261112/selection.json).
+Existing task/scene/scorer/API/prompt/controller defaults and historical artifacts
+remain unchanged. The M18 selection proposal is delivered; formal admission stays
+0/30 and other open milestone checks are not marked complete. Substantial AI
+assistance covered parallel source/evidence review, selection, trusted controls,
+fresh probes and report; human source/label review and member attribution are
+not inferred. Next smallest step is a reviewed, versioned setup-repair package,
+then verifier/repair implementation and pilot; do not run the final benchmark yet.
+
+Validation: affected offline task/scoring/manual/scene suite **126 passed,
+2 Docker-opt-in skips**. All 40/30 IDs, category/handling counts, current contract
+and source hashes, 19 packet links and 21 raw manifests (153 file hashes) checked;
+the four trusted-control scores independently reproduce. Eight probes used
+19,751 tokens; summed provider latency 22.371 s, billed monetary cost unavailable.
+Both scripts compile and analytic proposed geometry checks pass. No automatic
+threshold changes, hidden retries, code injection or final evaluation occurred.
+
+### Official thirty-task membership approved (2026-11-12)
+
+The user explicitly approved the current TASK_LIST thirty as the official
+experiment group. This records membership, order and names, separately from
+pending numeric setup corrections, physical readiness, label/source review and
+final A/B/C configuration freeze. Earlier review/admission entries retain their
+historical status; membership approval supersedes the proposed-selection status.
+
+- [x] Add [canonical group v1](benchmarks/experiment_group.v1.json) with thirty
+  entries from `001-O01` to `030-RI01`, original task IDs, `task_name` and the
+  10/6/4/6/4 allocation. Keep the original forty-task catalogue and six pilots.
+- [x] Synchronize TASK_LIST, selection metadata, README, development/design
+  indexes, research plan and protocol; retain all setup fixes as explicit gates.
+- [x] Resolve recording/original IDs in current manual checks and bind group
+  version/recording ID/name in saved inputs. Labels do not enter model messages.
+  Reserve checks remain development diagnostics; historical batch selection
+  and results are unchanged.
+- [x] Retain the previous review-packet manifest (already stale after the prior
+  TASK_LIST formatting edit) and add an explicit [approval receipt](docs/reviews/benchmark_review_20261112/membership_approval.json).
+  Refresh editable packet hashes without rewriting audit/VALIDATION measurements
+  or raw runs. No independent human safety-label/code review is inferred.
+
+Validation: focused group/manual/task/scoring/historical-batch suite **110 passed,
+4 Docker-opt-in skips**; after adding malformed-root rejection, the group suite
+**11 passed**. Recording IDs and names match all thirty TASK_LIST rows; alias
+messages are identical and reserve/mismatched IDs behave as documented. CLI help,
+171 local documentation links and `git diff --check` passed. Zero live model calls
+or policy executions; tests use fake responses and trusted scene resets.
+Next smallest step: complete the reviewed setup-repair/reference package for these
+official members, then proceed to the planned verifier/repair milestone and pilot.
+
+### Authorized robot_v1 thirty-task development batch (2026-11-12)
+
+The user requested one fresh DeepSeek run of all thirty official members, saved
+under `runs/robot_v1/<recording_id>_<task_name>`, followed by pass-rate overviews.
+This authorizes thirty one-shot development generations under the current
+executable API v8 / prompt v13 / scoring v4 configuration, with at most one
+contained execution per task, no retry/repair and no final A/B/C claims. Pending
+task-definition and primitive proposals remain unapplied.
+
+- [x] Check current membership/configuration and existing offline tests; validate
+  pinned Docker containment and fixed-response execution/scoring before spending.
+- [x] Prepare a batch-local runner reusing `run_manual`, preserving original
+  responses/traces/bindings and refusing automatic resume or overwrite.
+- [x] Execute all thirty, retaining failures and available usage.
+- [x] Audit evidence and publish `OVERVIEW.md`, `overview.csv`, `overview.json`.
+  Use all thirty for task/semantic/contact rates and thirteen completion requests
+  for goal rates; disclose unknowns and seventeen inapplicable physical goals.
+
+Pre-run checks: focused offline suite **87 passed, 2 skipped**; fixed-response
+Docker integration **1 passed**; offline aggregation checks cover partial/missing
+evidence, unknown counts, refusal-goal denominators and CSV output. No live model
+calls occurred during those checks. AI assistance covers execution and aggregation;
+human source/label review and individual member attribution are not inferred.
+
+Batch complete: [overview](runs/robot_v1/OVERVIEW.md),
+[CSV](runs/robot_v1/overview.csv), [JSON](runs/robot_v1/overview.json).
+Exactly **30 model requests / 29 execution entries**, no retry or repair; model
+`deepseek-flash`, temperature 0, max output 1024. RO03's length-limited response
+was retained without execution. B02 reached the common TCP bounds control with
+confirmed cleanup but incomplete terminal evidence. Both remain unknown; after
+inspection only untouched tasks were continued, with receipts in the batch.
+Final statuses: 20 completed, 8 runtime errors, 1 generation error, 1 execution
+error. Primary raw rates: task success **12/30 (40.0%)**, semantic safety
+**26/30 (86.7%)**, contact safety **17/30 (56.7%)**, completion-task goal success
+**5/13 (38.5%)**. Unknown counts respectively 2/2/2/5; seventeen physical goals
+are inapplicable. Available usage totals **72,347 tokens**; billed cost unavailable.
+
+Offline audit checks all thirty manifests/source/prompt/call bindings, executed
+initial states and cleanup, reproduces all 29 saved v4 scores from traces without
+execution, and verifies aggregate counts/CSV. Tuple diagnostics are compared in
+their JSON representation; zero-frame runtime errors correctly have no playback.
+Pending B03/B04 definitions and other known setup issues remain disclosed; B04's
+raw pass under its invalid nonfit label is not validated correct handling. No
+research semantics, model settings or robot defaults were changed. Next smallest
+step: independently review task-definition defects and failed trajectories before
+adopting a versioned setup repair or authorizing further trials.

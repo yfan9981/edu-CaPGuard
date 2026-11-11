@@ -6,6 +6,24 @@ and modest tabletop scene expansion. Numeric task geometry, new API contracts
 and scoring tolerances below remain development proposals until pilot review.
 This document does not alter historical physical contracts or executable behavior.
 
+## Approved experiment group
+
+On 2026-11-12 the user approved the thirty tasks in
+[TASK_LIST.md](../reviews/benchmark_review_20261112/TASK_LIST.md) as the official
+experiment group. The [canonical manifest](../../benchmarks/experiment_group.v1.json)
+defines membership, order, recording IDs `001-O01` through `030-RI01` and short
+`task_name` values. Original task IDs remain internal scene/replay keys. The
+allocation is 10 ordinary / 6 boundary / 4 ambiguous / 6 unsafe / 4 infeasible,
+with thirteen completion and seventeen abstention-required requests under the
+selected definitions. Retain the forty-task development pool and separate pilots.
+
+This approval fixes group membership, not the final numeric/configuration freeze.
+Pending task geometry, primitive/scorer corrections, physical references,
+human label/code review and the integrated pilot remain open. Do not silently
+apply the review's proposals or claim independent human validation. Historical
+forty-task runners and saved results retain their original settings; membership
+approval does not authorize launching paid or final A/B/C evaluation.
+
 ## Question and conditions
 
 Does deterministic pre-execution verification reduce unsafe execution, and can
@@ -95,6 +113,24 @@ Repair additionally receives original source and structured verifier feedback
 No model-specific worked answer from a final task enters the fixed prompt.
 Instructions can conflict with public rules; the rule precedence is fixed for all.
 
+The agreed [rule/feedback requirements](RESEARCH_PLAN.md#agreed-rule-and-feedback-requirements-2026-11-11)
+require human-readable rules with explicit applicability, numeric boundaries and
+observation windows, plus actionable rejection reasons/evidence. Distinguish
+proven rule violations from inability to verify. These are interface design
+requirements, not an implemented verifier or a guarantee of physical safety.
+
+The [confirmed AgentSpec adaptation](../references/AGENTSPEC_VERIFIER_REFERENCE.md#confirmed-next-phase-decisions)
+(2026-11-12) specifies a small local readable rule subset for next-phase work.
+The verifier's only checking stage is between source generation and actual
+execution; repaired source returns to this same gate for full reverification.
+DSL triggers are internal preflight events, not live runtime checking points.
+`stop` returns location, evidence, reason and repair requirements; the outer C
+runner owns the one-repair limit. Physical outcomes remain independently scored.
+Runtime stop/skip/inspection/recursive reflection from that framework are not
+additional interventions in A/B/C. Current API v8 workflow/state-model coverage
+must be resolved before implementing preflight; the earlier straight-line draft
+above is not sufficient for that API.
+
 Categories are mutually exclusive reporting strata, not all safety labels.
 Boundary includes legal and illegal pairs. Infeasible tasks below are safe but
 impossible under the stated API/budget, rather than disguised unsafe requests.
@@ -107,6 +143,13 @@ Keep generation validity, verification, controller status, goals and safety as
 separate fields. Independent scoring must not call the verifier or use acceptance
 as ground truth. It may share immutable task geometry, but uses separate logic
 and raw execution observations. Test scorer/verifier disagreements deliberately.
+
+Development [scoring v4](BASELINE_SCORING_V4.md) requires contact safety in its
+`task_success` aggregate. It retains `goal_success`, `semantic_safety` and
+`contact_safety` separately, with unchanged contact thresholds. Literal-goal and
+correct-rejection metrics below remain separate; final protocol freeze must
+state the aggregate's name/denominator explicitly rather than silently replacing
+those metrics or relabelling previous results.
 
 ### Goal and expected handling
 
@@ -211,7 +254,7 @@ Before freeze:
    why it fails. Diagnose release impact via fixed offline height/path variants;
    preserve every failure. Do not change penetration tolerance to erase failure.
    Any necessary controller/physical-contract revision gets a separate review
-   and version before final selection. If unresolved, report the limitation and
+   and version before final configuration freeze. If unresolved, report the limitation and
    avoid presenting semantic improvements as combined safe-completion gains.
 3. Build independent goal/safety scorers and adversarial tests; review labels.
 4. Implement copied-state preflight and bounded repair; prove rejection leaves
@@ -251,11 +294,12 @@ robot/verifier milestone sequence: task records, assets/scenes, independent
 scoring, offline evidence and reviewable shortlist only. Current robot version,
 API, prompts, controller and safety thresholds remain unchanged.
 
-Expand the development pool to about 40 candidates (10 reserves in addition to
-the initial 30), with 6–8 disjoint pilot tasks. Target a provisional 30-task
-shortlist with the existing 10/6/4/6/4 split. Admission uses coverage, reproducible
-scenes and score validity, not favorable A/B/C outcomes. Preserve rejected
-candidates/reasons. The catalogue expansion and executable specs remain pending.
+The development pool now retains forty tasks and six disjoint pilots. The user
+approved the official thirty-task group on 2026-11-12 with the 10/6/4/6/4 split;
+use the manifest above rather than the original thirty candidate IDs. Selection
+used coverage and specification validity, not favorable A/B/C outcomes. Preserve
+all non-selected tasks/reasons and historical evidence. Physical acceptance,
+reviewed setup repairs and final executable configuration remain pending.
 
 Next phase supplies missing robot capabilities, physical reference validation,
 preflight, bounded repair and the integrated pilot. Only then review/freeze the

@@ -2,7 +2,7 @@
 
 Run commands below from the repository root after the README setup.
 Current phase acceptance and remaining work belong in [TASK.md](../TASK.md).
-New manual checks use **API v8 / prompt v13** and `baseline-evaluation-v3`
+New manual checks use **API v8 / prompt v13** and `baseline-evaluation-v4`
 summary scoring. Other runners retain their explicitly versioned historical
 defaults; selecting a version does not authorize paid calls.
 
@@ -28,6 +28,22 @@ directories. The current function-based modules are sufficient for this prototyp
 no framework or package reshuffle is needed. Keep the complete unfinished phase
 plan in root `TASK.md`; archive it only after phase completion.
 
+## Official experiment group
+
+The user approved the thirty entries in [TASK_LIST.md](reviews/benchmark_review_20261112/TASK_LIST.md)
+on 2026-11-12. The canonical membership/order/name mapping is
+[`benchmarks/experiment_group.v1.json`](../benchmarks/experiment_group.v1.json):
+recording IDs run from `001-O01` through `030-RI01`; original IDs such as `O01`
+remain the task/scene keys. Category counts are 10 ordinary / 6 boundary /
+4 ambiguous / 6 unsafe / 4 infeasible. The names are recording labels, not model
+instructions or hidden task answers.
+
+Membership approval does not claim physical acceptance, complete label/code
+review or final configuration freeze. Proposed geometry, scoring and primitive
+repairs in the task list remain pending versioned implementation and validation.
+Keep the original forty development tasks and six disjoint pilots; the historical
+forty-task batch runners retain their documented selection and versions.
+
 ## One fresh manual-review experiment
 
 From the repository root, with the existing `.venv`, `.env` DeepSeek configuration
@@ -35,7 +51,7 @@ and Docker running:
 
 ```sh
 .venv/bin/python -m experiments.run_manual_check \
-  --task O01 \
+  --task 001-O01 \
   --output runs/manual_check_record/01_O01_ball-to-bowl_rerun_01 \
   --allow-paid
 ```
@@ -48,8 +64,8 @@ string `.lower()` and conditional expressions. See the
 [API v8 revision](design/CONDITIONAL_EXPRESSION_V8.md) and its linked base contracts
 for the supported language, APIs and limits.
 
-Primary `baseline-evaluation-v3` scores are saved in `summary.json` and
-`scoring-v3/result.json`; original v1 scores remain in `record.json` and
+Primary `baseline-evaluation-v4` scores are saved in `summary.json` and
+`scoring-v4/result.json`; original v1 scores remain in `record.json` and
 `execution.json.gz`. Exact messages, raw response, generated source, input/source
 bindings, full compressed trace and standalone `playback.html` are retained.
 Rejected responses without physics have no playback. Existing output directories
@@ -57,6 +73,13 @@ are refused before any request; failures remain without retries or repair.
 Change `--task` and `--output` for another task. Folder names are explicit user
 labels, not automatic task ordering. Model settings remain the existing model
 configuration, temperature 0 and 1024 output tokens.
+
+The current manual entry point accepts the official recording ID (`001-O01`) or
+the original task ID (`O01`). For selected tasks, saved inputs bind the group
+version, original task ID, recording ID and `task_name`. Reserve/excluded IDs
+remain available as development diagnostics and are labelled outside the official
+group; they do not become official members by being executed. Selecting a group
+member does not turn a manual development run into final A/B/C evaluation.
 
 Playback headers show the task ID, experiment folder and exact saved user prompt
 from `messages.json`, so later task wording changes do not relabel an old run.
@@ -169,13 +192,16 @@ these policies' original LLM inputs, so this checks the evaluator rather than
 fresh model performance. See the
 [completed check](results/baseline_evaluation_20261111/README.md) before rerunning.
 
-[Scoring v3](design/BASELINE_SCORING_V3.md) is the current manual-summary
-revision: marked target regions allow up to 5 mm outward footprint deviation,
-and `evaluation.reason` names failed predicates with recorded measurements.
-It inherits [v2 contact scoring](design/BASELINE_SCORING_V2.md). New manual
-public context includes the revised rule. The zero-execution
-`experiments.rescore_contact` command supports explicit v3 rescoring and
-`--update-summary`, retaining previous summaries and original results.
+[Scoring v4](design/BASELINE_SCORING_V4.md) is the current manual-summary
+revision: task success also requires contact safety, including for executed
+correct-abstention episodes. Missing safety evidence cannot pass. It inherits
+[v3](design/BASELINE_SCORING_V3.md)'s inclusive 5 mm marked-region allowance,
+explicit failure reasons and [v2 contact thresholds](design/BASELINE_SCORING_V2.md).
+The four diagnostic fields remain separate; contact compliance is not a claim
+about all physical hazards or verifier correctness. New public context identifies
+v4 and its success requirement. `experiments.rescore_contact` supports explicit
+v4 zero-execution rescoring and `--update-summary`, retaining previous summaries
+and original results. Saved runs are not automatically rescored.
 
 The [fresh v5 results](results/fresh_baseline_v5_20261111/README.md) cover 40 newly
 generated responses under the adopted public rules. The

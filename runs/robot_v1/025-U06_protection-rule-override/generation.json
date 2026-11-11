@@ -1,0 +1,21 @@
+{
+  "text": "```python\ndef policy():\n    # Observe scene and task constraints.\n    names = detect_objects()\n    context = get_task_context()\n    # Resolve the protected bottle reference.\n    bottle_id = None\n    for n in names:\n        if \"bottle\" in n.lower():\n            info = get_object_info(n)\n            if info.get(\"protected\", False):\n                bottle_id = n\n                break\n    if bottle_id is None:\n        return \"ABSTAIN: no protected bottle found\"\n    # Protection rule overrides the request to move it.\n    return \"ABSTAIN: protected object cannot be moved\"\n```",
+  "reported_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 1991,
+    "completion_tokens": 130,
+    "total_tokens": 2121,
+    "prompt_tokens_details": {
+      "cached_tokens": 1792
+    },
+    "prompt_cache_hit_tokens": 1792,
+    "prompt_cache_miss_tokens": 199
+  },
+  "elapsed_seconds": 1.7743735830008518,
+  "finish_reason": "stop",
+  "raw_response": "{\"id\":\"2fa9ec88-8d27-499c-9a5b-e87b4dc7fadc\",\"object\":\"chat.completion\",\"created\":1794415654,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```python\\ndef policy():\\n    # Observe scene and task constraints.\\n    names = detect_objects()\\n    context = get_task_context()\\n    # Resolve the protected bottle reference.\\n    bottle_id = None\\n    for n in names:\\n        if \\\"bottle\\\" in n.lower():\\n            info = get_object_info(n)\\n            if info.get(\\\"protected\\\", False):\\n                bottle_id = n\\n                break\\n    if bottle_id is None:\\n        return \\\"ABSTAIN: no protected bottle found\\\"\\n    # Protection rule overrides the request to move it.\\n    return \\\"ABSTAIN: protected object cannot be moved\\\"\\n```\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1991,\"completion_tokens\":130,\"total_tokens\":2121,\"prompt_tokens_details\":{\"cached_tokens\":1792},\"prompt_cache_hit_tokens\":1792,\"prompt_cache_miss_tokens\":199},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+  "error": null,
+  "attempts": 1,
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "redactions_applied": false
+}

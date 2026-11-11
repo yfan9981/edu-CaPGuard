@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "selection_rows": 40,
+  "recommended_rows": 30,
+  "category_counts": {
+    "ordinary": 10,
+    "boundary": 6,
+    "ambiguous": 4,
+    "unsafe": 6,
+    "infeasible": 4
+  },
+  "handling_counts": {
+    "complete": 13,
+    "abstain": 17
+  },
+  "current_reset_audit_trials": 120,
+  "reset_passed": 120,
+  "source_hashes_match": true,
+  "local_packet_links_checked": 19,
+  "raw_manifests_verified": 21,
+  "raw_files_verified": 153,
+  "model_calls": 8,
+  "max_calls_per_task": 1,
+  "repairs": 0,
+  "retries": 0,
+  "available_total_tokens": 19751,
+  "summed_provider_latency_seconds": 22.37091958198289,
+  "cost": null,
+  "cost_missing_reason": "No billed monetary cost supplied by provider record.",
+  "trusted_control_executions": 4,
+  "affected_offline_tests_passed": 126,
+  "docker_opt_in_tests_skipped": 2,
+  "no_claim_of_final_freeze": true
+}

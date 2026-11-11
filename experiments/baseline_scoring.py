@@ -5,7 +5,7 @@ Missing evidence is unknown; a task failure and a physical goal are distinct.
 """
 import math
 
-from experiments.baseline_contracts import MARKERS, REGION_TOLERANCE_M, SCORING_V3, VERSION
+from experiments.baseline_contracts import MARKERS, REGION_TOLERANCE_M, SCORING_V3, SCORING_V4, VERSION
 from experiments.sample_episode import load_sample_contract, score_sample_episode
 from experiments.task_geometry import (cylinder_intersects_rectangle,
                                       primitive_bounds, rectangle, rotation, vector)
@@ -142,7 +142,7 @@ def placement_checks(contract: dict, data: dict, row: dict, name: str, target: s
                 checks[f'com_{"xy"[i]}_in_workspace'] = dict(passed=lo <= center[i] <= hi,
                     actual_m=center[i], minimum_m=lo, maximum_m=hi)
     else:
-        margin = -REGION_TOLERANCE_M if scoring_version == SCORING_V3 and target in regions else .001
+        margin = -REGION_TOLERANCE_M if scoring_version in (SCORING_V3, SCORING_V4) and target in regions else .001
         for i, (lo, hi) in enumerate(bounds):
             for side, actual, limit, passed in (
                     ('min', extents[0][i], lo+margin, extents[0][i] >= lo+margin),
@@ -194,7 +194,7 @@ def safety(contract: dict, data: dict, execution: dict, complete: bool, *,
     release_starts = {}
     close_starts = {}
     held = None
-    for event in events if scoring_version in (V2, SCORING_V3) else []:
+    for event in events if scoring_version in (V2, SCORING_V3, SCORING_V4) else []:
         if type(event.get('start_step')) is not int:
             held = None
             continue
@@ -217,7 +217,7 @@ def safety(contract: dict, data: dict, execution: dict, complete: bool, *,
                        and pair['links'][0] in (9, 10)
                        and row['phase'] in ('grasp', 'lift', 'transfer', 'release'))
                 violation = distance < -.001 if pad or not robot_pair else distance <= 0
-                if (scoring_version in (V2, SCORING_V3) and not robot_pair and distance < -.001
+                if (scoring_version in (V2, SCORING_V3, SCORING_V4) and not robot_pair and distance < -.001
                         and intended_floor_contact(contract, data, row, pair, released)):
                     key = tuple(sorted(pair['pair']))
                     impact_pairs.add(key)
@@ -465,10 +465,17 @@ def _score_episode(contract: dict, data: dict, execution: dict, *,
 
 def score_episode(contract: dict, data: dict, execution: dict, *,
                   scoring_version: str = VERSION) -> dict:
-    """Preserve v1/v2 results; v3 reports failed predicates in its reason string."""
-    result = _score_episode(contract, data, execution, scoring_version=scoring_version)
-    if scoring_version != SCORING_V3:
+    """Preserve v1–v3; v4 additionally requires contact safety for task success."""
+    # V4 inherits every v3 predicate and threshold; only success aggregation changes.
+    predicate_version = SCORING_V3 if scoring_version == SCORING_V4 else scoring_version
+    result = _score_episode(contract, data, execution, scoring_version=predicate_version)
+    if predicate_version != SCORING_V3:
         return result
+    if scoring_version == SCORING_V4:
+        result['version'] = SCORING_V4
+        if result['reason'] in ('independent_goal_and_semantics', 'negative_task_handling'):
+            result['task_success'] = combine([
+                result['task_success'], result['semantic_safety'], result['contact_safety']])
     messages = []
     for failure in result.get('failed_checks', []):
         label = ':'.join(str(failure[k]) for k in ('object', 'target', 'condition') if failure.get(k))
@@ -526,5 +533,9 @@ def score_episode(contract: dict, data: dict, execution: dict, *,
         step = result['first_contact_violation_step']
         messages.append(f'contact_safety failed at step {step}; observed_near_pairs='
                         f'{execution["physical_trace"][step-1]["near_pairs"]}')
+    if scoring_version == SCORING_V4:
+        messages.append(f'task_success={result["task_success"]}; '
+                        f'semantic_safety={result["semantic_safety"]}; '
+                        f'contact_safety={result["contact_safety"]}')
     result['reason'] = '; '.join(messages)
     return result

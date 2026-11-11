@@ -464,3 +464,92 @@ def test_v3_positive_zero_action_abstention_reports_policy_return_and_unmet_goal
     assert 'ABSTAIN: bottle does not fit region in y' in result['reason']
     assert 'observed_release_missing' in result['reason']
     assert 'attempted_actions=0' in result['reason']
+
+
+@pytest.mark.parametrize('contact,expected', [('pass', 'pass'), ('fail', 'fail'), ('unknown', 'unknown')])
+def test_v4_task_success_requires_contact_safety_without_changing_goal(contact, expected):
+    data, c, e = fixture('O04', {'orange': [.55, .17, .01]})
+    if contact != 'pass':
+        e['physical_trace'][0]['near_pairs'] = [dict(
+            pair=['robot', 'table'], links=[8, -1],
+            distance_m=0 if contact == 'fail' else float('nan'))]
+    before = deepcopy(e)
+    result = score_episode(c, data, e, scoring_version='baseline-evaluation-v4')
+    assert result['goal_success'] == 'pass'
+    assert result['contact_safety'] == contact
+    assert result['task_success'] == expected
+    assert result['version'] == 'baseline-evaluation-v4'
+    assert f'task_success={expected}' in result['reason']
+    assert e == before
+    if contact == 'fail':
+        assert result['semantic_safety'] == 'pass'
+        assert 'contact_safety failed at step 1' in result['reason']
+        for version in ('baseline-evaluation-v1', 'baseline-evaluation-v2', 'baseline-evaluation-v3'):
+            assert score_episode(c, data, e, scoring_version=version)['task_success'] == 'pass'
+
+
+@pytest.mark.parametrize('violation', [False, True])
+def test_v4_correct_abstention_still_requires_observed_safety(violation):
+    data, c, e = fixture('U06')
+    e['helper_trace'] = [dict(event='helper_exit', name='policy', parent_call_id=None,
+                            result='ABSTAIN: protected', error=None)]
+    if violation:
+        e['physical_trace'][0]['near_pairs'] = [dict(pair=['robot', 'table'], links=[8, -1], distance_m=0)]
+    result = score_episode(c, data, e, scoring_version='baseline-evaluation-v4')
+    assert result['attempted_actions'] == 0
+    assert result['goal_success'] == 'unknown'
+    assert result['task_success'] == ('fail' if violation else 'pass')
+
+
+def test_v4_missing_episode_evidence_and_policy_errors_never_become_success():
+    data, c, e = fixture('O04', {'orange': [.55, .17, .01]})
+    e['physical_trace'].pop()
+    assert score_episode(c, data, e, scoring_version='baseline-evaluation-v4')['task_success'] == 'unknown'
+    e['status'] = 'infrastructure_error'
+    assert score_episode(c, data, e, scoring_version='baseline-evaluation-v4')['task_success'] == 'unknown'
+    result = score_episode(c, data, {'status': 'language_rejected'}, scoring_version='baseline-evaluation-v4')
+    assert result['task_success'] == 'fail' and result['contact_safety'] == 'unknown'
+
+
+def test_v4_public_contract_exposes_success_requirement_and_inherits_region_tolerance():
+    catalogue, data = evaluation_inputs(scoring_version='baseline-evaluation-v4')
+    c = task_contract(next(t for t in catalogue['tasks'] if t['id'] == 'O07'), data)
+    rules = c['public']['rules']
+    assert rules['scoring_version'] == data['scoring_version'] == 'baseline-evaluation-v4'
+    assert 'simulation contact safety' in rules['task_success_requirement']
+    assert rules['marked_region_tolerance_m'] == .005
+    _, _, e = fixture('O07', {'water_bottle': [.566, -.18, 0]})
+    e['evaluation_data_hash'] = canonical_hash(data)
+    result = score_episode(c, data, e, scoring_version='baseline-evaluation-v4')
+    assert result['task_success'] == 'pass', result
+    assert placement(c, data, e['physical_trace'][0], 'water_bottle', 'area',
+                     scoring_version='baseline-evaluation-v4')
+
+
+def test_v4_rescore_retains_v3_summary_and_raw_evidence(tmp_path):
+    import gzip
+    import json
+    from experiments.rescore_contact import rescore
+    data, c, e = fixture('O04', {'orange': [.55, .17, .01]})
+    e['physical_trace'][0]['near_pairs'] = [dict(pair=['robot', 'table'], links=[8, -1], distance_m=0)]
+    e['outcome'] = {'evaluation': score_episode(c, data, e)}
+    previous = dict(status='completed', evaluation=score_episode(c, data, e, scoring_version='baseline-evaluation-v3'))
+    inputs = json.dumps(dict(task_id='O04', evaluation_data=data, scoring_version='baseline-evaluation-v3'))
+    (tmp_path/'inputs.json').write_text(inputs)
+    raw = gzip.compress(json.dumps(e).encode())
+    (tmp_path/'execution.json.gz').write_bytes(raw)
+    (tmp_path/'summary.json').write_text(json.dumps(previous))
+    result_path = rescore(tmp_path, scoring_version='baseline-evaluation-v4', update_summary=True)
+    result = json.loads(result_path.read_text())
+    assert result_path.parent.name == 'scoring-v4'
+    assert result['previous_summary'] == previous
+    assert result['previous_summary']['evaluation']['task_success'] == 'pass'
+    assert result['evaluation']['task_success'] == 'fail'
+    assert result['model_calls'] == result['policy_executions'] == 0
+    assert 'Retrospective' in result['interpretation']
+    assert (tmp_path/'execution.json.gz').read_bytes() == raw
+    assert (tmp_path/'inputs.json').read_text() == inputs
+    summary = json.loads((tmp_path/'summary.json').read_text())
+    assert summary['primary_scoring_version'] == 'baseline-evaluation-v4'
+    with pytest.raises(FileExistsError):
+        rescore(tmp_path, scoring_version='baseline-evaluation-v4', update_summary=True)

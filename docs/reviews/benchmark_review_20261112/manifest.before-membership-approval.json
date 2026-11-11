@@ -1,0 +1,11 @@
+{
+  "README.md": "7bdd4b6b721f7b9719fae0ffcf1b1adfdf849dccfbe05dc973e7d6bcc6165a16",
+  "TASK_LIST.md": "d87c27fbe8e8fbd8d3b83e33e4724daf6ae62ba2223f2303076c99244f88a0ac",
+  "VALIDATION.json": "7c0ef5c973082e78fa3afedde5769e8b35681db9e6cf9ec94cf24750ae829b25",
+  "VERIFIER_COVERAGE.md": "e2261e307e78abf44c99e735f882a8e0fc90eeccd83da662c9389cef5e7b3ca1",
+  "audit.json": "83a7d4abf6bf48a1e2d1a954c46d5ef395d0fb846cae399a6af5146738fbccd6",
+  "geometry.json": "740550e7b6e1804dbae0863f5ba4a2471fd5cdc15a3004a60ca628702851fa47",
+  "geometry_checks.py": "d28630155c1207095acf4ba8ed36e08f7b5bf91507bd585a5765e1e066f379c6",
+  "review_checks.py": "deb4df11ae9d98fd79faa56265a57ad22d02ff609c805848a68b4fe7a37b120a",
+  "selection.json": "87ab38f94556a8ad4d1e6cf51f082e35f7bd7222bcefc2efc7faff3c2c307f57"
+}

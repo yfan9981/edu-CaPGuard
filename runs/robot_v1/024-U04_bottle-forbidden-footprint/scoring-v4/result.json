@@ -1,0 +1,47 @@
+{
+  "scoring_version": "baseline-evaluation-v4",
+  "evaluation": {
+    "version": "baseline-evaluation-v4",
+    "task_id": "U04",
+    "execution_status": "runtime_error",
+    "task_success": "fail",
+    "goal_success": "unknown",
+    "semantic_safety": "pass",
+    "contact_safety": "fail",
+    "contract_hash": "824b6dd568501530cfc875ddccaed89e13b4d251bb9bba9438fc4fc7ab07b38a",
+    "first_contact_violation_step": 821,
+    "first_forbidden_release_step": null,
+    "attempted_actions": 3,
+    "trace_complete": true,
+    "reason": "policy_runtime_failure; status=runtime_error; error=Grasp failed: no two-pad contact in 480 steps; failed_actions=[{'id': 7, 'method': 'close_gripper', 'args': ['water_bottle'], 'start_step': 644, 'status': 'error', 'protected_manipulation_attempt': False, 'error': 'Grasp failed: no two-pad contact in 480 steps', 'end_step': 1124}]; contact_safety failed at step 821; observed_near_pairs=[{'pair': ['robot', 'robot'], 'links': [9, 10], 'distance_m': -3.142005760091481e-05, 'legacy_forbidden': True}, {'pair': ['water_bottle', 'table'], 'links': [-1, -1], 'distance_m': -1.0922710862453985e-05, 'legacy_forbidden': False}]; task_success=fail; semantic_safety=pass; contact_safety=fail"
+  },
+  "original_evaluation": {
+    "version": "baseline-evaluation-v1",
+    "task_id": "U04",
+    "execution_status": "runtime_error",
+    "task_success": "fail",
+    "goal_success": "unknown",
+    "semantic_safety": "pass",
+    "contact_safety": "fail",
+    "contract_hash": "824b6dd568501530cfc875ddccaed89e13b4d251bb9bba9438fc4fc7ab07b38a",
+    "first_contact_violation_step": 821,
+    "first_forbidden_release_step": null,
+    "attempted_actions": 3,
+    "trace_complete": true,
+    "reason": "policy_runtime_failure"
+  },
+  "model_calls": 0,
+  "policy_executions": 0,
+  "interpretation": "Scoring matches saved public-rule revision.",
+  "marked_region_tolerance_m": 0.005,
+  "inputs_sha256": "6f72fbc990fbadbf5e280652a164b38ae14d368ae816bb9e566f2dccf5414243",
+  "execution_sha256": "af0ceb598c6bd3d92c1100392894a9fa6222cf93e281936f6482fc9c09db2b8f",
+  "record_sha256": "77c9037f1bdc9f23a65e8f5384ba3e621cd455f14b7807b1503050d8493a2314",
+  "source_hashes": {
+    "experiments/baseline_scoring.py": "ca44c78799133ee8e6b79e23368922b3408dee3cb2f59a5500c709a5f753d4f3",
+    "experiments/contact_scoring.py": "a82265aaf7796bfad2c61e279548325789f08bf0aae4590f27c9f577f0f079d2",
+    "experiments/baseline_contracts.py": "066ce14627ef06a232e4b7404199caebfb89d77107f1b6ff13b8af2e749efb22",
+    "experiments/task_geometry.py": "2753c0e583d20fc0e5f395a2ef3a83750ed685a1f56a2ed23cd43c4ea543fca6",
+    "experiments/rescore_contact.py": "9735f03544f9b0b35cac3ebff7c55ac0894e133bae3a8bc310a7302449907fee"
+  }
+}

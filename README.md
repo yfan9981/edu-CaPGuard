@@ -15,8 +15,16 @@ candidate-task inspection are implemented. Live DeepSeek development trials
 have been recorded. Experimental verification, bounded repair and the final
 paired A/B/C evaluation remain planned.
 
-The active phase is **M14–M18 benchmark construction**: 40 development candidates
-and six separate pilots; **0/30 tasks admitted**, no final benchmark freeze.
+The user approved the **official 30-task experiment group** on 2026-11-12:
+10 ordinary / 6 boundary / 4 ambiguous / 6 unsafe / 4 infeasible. Its ordered
+recording IDs (`001-O01` through `030-RI01`) and short `task_name` values are in
+the [group manifest](benchmarks/experiment_group.v1.json) and
+[task list](docs/reviews/benchmark_review_20261112/TASK_LIST.md).
+Membership is approved; numeric setup repairs, physical references, label/code
+review and final configuration freeze remain open.
+
+The active phase remains **M14–M18 benchmark construction**. The original 40-task
+development pool and six separate pilots are retained for diagnostics and replay.
 The development evaluation supplies contracts and independent handling/goal/contact
 scoring for all 40 tasks. A fresh v5 DeepSeek round and the subsequent three-repeat
 API v4 / prompt v7 batch (120 generations) are complete; task/reference concerns
@@ -26,7 +34,8 @@ execution completion alone does not establish task success or physical safety.
 New manual checks use **API v8 / prompt v13**, with read-only perception,
 shape-aware `pick_place`, bounded Python workflow, approved in-memory package
 operations, string conversion/case folding and conditional expressions in the
-isolated worker. Manual summaries use `baseline-evaluation-v3` scoring with a
+isolated worker. Manual summaries use `baseline-evaluation-v4` scoring: task
+success also requires contact safety, with the existing contact thresholds,
 5 mm outward allowance for marked target regions and explicit failure reasons;
 historical results retain their original versions. See the
 [current workflow and version table](docs/DEVELOPMENT.md#one-fresh-manual-review-experiment).
@@ -58,6 +67,9 @@ explicit authorization. Local `runs/` artifacts are ignored by Git.
 - [Experiment protocol](docs/design/EXPERIMENT_PROTOCOL_DRAFT.md): pilot/freeze
   gates and independent scoring requirements.
 - [Development guide](docs/DEVELOPMENT.md): code map and offline commands.
+- [Official experiment group](benchmarks/experiment_group.v1.json) and
+  [30-task list](docs/reviews/benchmark_review_20261112/TASK_LIST.md): approved
+  membership/order/names and outstanding setup requirements.
 - [Current prompt](prompts/candidate_baseline_v13.txt): new manual generation;
   earlier prompts are retained in `prompts/archived/` for historical selection.
 - [Candidate baseline results](docs/results/candidate_baseline_20261110/README.md)

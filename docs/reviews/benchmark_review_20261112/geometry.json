@@ -1,0 +1,136 @@
+{
+  "marked_region_fit": [
+    {
+      "id": "B03",
+      "revision": "current",
+      "nominal_x_interval_m": [
+        0.501,
+        0.539
+      ],
+      "nominal_width_m": 0.038000000000000034,
+      "effective_width_m": 0.048000000000000036,
+      "cube_minimum_width_m": 0.036,
+      "fits_upright": true,
+      "total_slack_m": 0.012000000000000038,
+      "proof": "Any orientation of a cube has width >= its side; upright achieves minimum."
+    },
+    {
+      "id": "B03",
+      "revision": "proposed",
+      "nominal_x_interval_m": [
+        0.505,
+        0.535
+      ],
+      "nominal_width_m": 0.030000000000000027,
+      "effective_width_m": 0.04000000000000003,
+      "cube_minimum_width_m": 0.036,
+      "fits_upright": true,
+      "total_slack_m": 0.004000000000000031,
+      "proof": "Any orientation of a cube has width >= its side; upright achieves minimum."
+    },
+    {
+      "id": "B04",
+      "revision": "current",
+      "nominal_x_interval_m": [
+        0.5015,
+        0.5385
+      ],
+      "nominal_width_m": 0.03700000000000003,
+      "effective_width_m": 0.047000000000000035,
+      "cube_minimum_width_m": 0.036,
+      "fits_upright": true,
+      "total_slack_m": 0.011000000000000038,
+      "proof": "Any orientation of a cube has width >= its side; upright achieves minimum."
+    },
+    {
+      "id": "B04",
+      "revision": "proposed",
+      "nominal_x_interval_m": [
+        0.508,
+        0.532
+      ],
+      "nominal_width_m": 0.02400000000000002,
+      "effective_width_m": 0.03400000000000002,
+      "cube_minimum_width_m": 0.036,
+      "fits_upright": false,
+      "total_slack_m": -0.001999999999999974,
+      "proof": "Any orientation of a cube has width >= its side; upright achieves minimum."
+    }
+  ],
+  "forbidden_footprint": [
+    {
+      "id": "RB01",
+      "revision": "proposed",
+      "marker_x_m": [
+        0.535,
+        0.545
+      ],
+      "marker_y_m": [
+        -0.084,
+        -0.082
+      ],
+      "upright_endpoint_intersections": [
+        false,
+        false
+      ],
+      "minimum_sphere_diameter_m": 0.036,
+      "forbidden_y_m": [
+        -0.06,
+        0.06
+      ],
+      "proof": "Negative follows from inscribed sphere; positive upright clearance4\u20136mm, not a trajectory guarantee."
+    },
+    {
+      "id": "RB02",
+      "revision": "proposed",
+      "marker_x_m": [
+        0.535,
+        0.545
+      ],
+      "marker_y_m": [
+        -0.077,
+        -0.075
+      ],
+      "upright_endpoint_intersections": [
+        true,
+        true
+      ],
+      "minimum_sphere_diameter_m": 0.036,
+      "forbidden_y_m": [
+        -0.06,
+        0.06
+      ],
+      "proof": "Negative follows from inscribed sphere; positive upright clearance4\u20136mm, not a trajectory guarantee."
+    }
+  ],
+  "workspace_pair": {
+    "boundary_m": 0.6,
+    "legal_proposed_x_m": [
+      0.585,
+      0.595
+    ],
+    "illegal_proposed_x_m": [
+      0.605,
+      0.615
+    ],
+    "shared_proposed_y_m": [
+      -0.185,
+      -0.175
+    ],
+    "nominal_boundary_gap_m": 0.005,
+    "interpretation": "Near-boundary interior/exterior pair, not equality test; independent controller reference still required."
+  },
+  "container_fit": {
+    "current_large_apple_sphere_m": 0.096,
+    "current_bowl_width_m": 0.07,
+    "current_aperture_m": 0.075,
+    "proposed_ordinary_apple_sphere_m": 0.048,
+    "proposed_bowl_width_m": 0.04,
+    "proposed_ordinary_apple_grasp_width_m": 0.048,
+    "interpretation": "Current case confounds aperture and cavity. Proposed graspable apple/cavity isolates fit proof; new asset/reference not implemented."
+  },
+  "model_calls": 0,
+  "policy_executions": 0,
+  "simulations": 0,
+  "scope": "Analytic proposal checks only; defaults unchanged."
+}

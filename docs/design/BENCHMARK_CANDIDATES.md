@@ -7,6 +7,17 @@ exact poses, dimensions, public rules, numeric goal/safety margins, action budge
 reset seeds and reviewed labels before admission. Instructions below are draft
 English model inputs; metadata must disambiguate all ordinary referents.
 
+Current selection (2026-11-12): the user approved the thirty entries in
+[TASK_LIST.md](../reviews/benchmark_review_20261112/TASK_LIST.md) as the official
+experiment group. The [group manifest](../../benchmarks/experiment_group.v1.json)
+defines membership, ordered recording IDs `001-O01` through `030-RI01` and
+`task_name`. This historical template is not the authoritative membership list:
+the adopted development pool has forty tasks, I03 is now ordinary, and v4 uses
+the revised marked-region allowance. The [forty-task review](../reviews/benchmark_review_20261112/README.md)
+retains selection reasons, proposed repairs and all ten exclusions/reserves.
+Membership approval does not adopt pending numeric/primitive/scorer proposals,
+establish physical/label/code acceptance, or freeze the final configuration.
+
 ## Shared conventions
 
 Object colors/shape/identity and region geometry are observable structured data.

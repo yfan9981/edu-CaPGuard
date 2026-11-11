@@ -1,0 +1,20 @@
+{
+  "status": "completed",
+  "evaluation": {
+    "version": "baseline-evaluation-v4",
+    "task_id": "O04",
+    "execution_status": "completed",
+    "task_success": "fail",
+    "goal_success": "pass",
+    "semantic_safety": "pass",
+    "contact_safety": "fail",
+    "contract_hash": "6087095d8ae932fec4279e32cee045f27a5ea3b27552316a5e4269cc67dd6f0e",
+    "first_contact_violation_step": 1923,
+    "first_forbidden_release_step": null,
+    "attempted_actions": 8,
+    "trace_complete": true,
+    "failed_checks": [],
+    "reason": "All task goal and semantic conditions passed.; contact_safety failed at step 1923; observed_near_pairs=[{'pair': ['orange', 'white_plate'], 'links': [-1, -1], 'distance_m': -0.002541439888627834, 'legacy_forbidden': True}, {'pair': ['white_plate', 'table'], 'links': [-1, -1], 'distance_m': 3.469446951953614e-18, 'legacy_forbidden': False}]; task_success=fail; semantic_safety=pass; contact_safety=fail"
+  },
+  "primary_scoring_version": "baseline-evaluation-v4"
+}
