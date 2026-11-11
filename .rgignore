@@ -3,3 +3,5 @@
 /docs/results/
 /docs/reviews/
 /docs/tasks/
+# Previous prompt/API revisions remain available for explicit historical lookup.
+archived/

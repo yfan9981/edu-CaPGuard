@@ -5,7 +5,6 @@ from datetime import datetime, timezone
 import hashlib
 from html import escape
 from importlib.metadata import version
-import json
 import math
 from pathlib import Path
 import struct
@@ -18,12 +17,9 @@ import numpy as np
 import pybullet as p
 import pybullet_data
 
+from cap_agents.artifacts import write_json
 from simulate_lab.task_scene import (DEFAULT_SCENES, build_task_scene, canonical_hash,
                                      inspect_scene, load_scene_specs, public_scene_observation, settle_scene)
-
-
-def _write_json(path: Path, value: object) -> None:
-    path.write_text(json.dumps(value, indent=2, allow_nan=False) + '\n', encoding='utf-8')
 
 
 def _png(rgb: np.ndarray) -> bytes:
@@ -116,7 +112,7 @@ def inspect_task(data: dict, task_id: str, directory: Path, repeats: int = 3) ->
                          effective_dynamics={name: p.getDynamicsInfo(body, -1, physicsClientId=scene.client)
                                              for name, body in {**scene.objects, 'table': scene.table}.items()})
             if index == 0:
-                _write_json(directory / 'public-observation.json', public_scene_observation(scene))
+                write_json(directory / 'public-observation.json', public_scene_observation(scene))
                 try:
                     render_preview(scene, directory)
                 except (OSError, ValueError, p.error) as exc:
@@ -129,7 +125,7 @@ def inspect_task(data: dict, task_id: str, directory: Path, repeats: int = 3) ->
             if scene is not None:
                 scene.close()
         trials.append(trial)
-        _write_json(directory / f'reset-{index}.json', trial)
+        write_json(directory / f'reset-{index}.json', trial)
     comparable = all('final' in t['reset'] for t in trials)
     differences = [_repeat_difference(trials[0]['reset']['final'], t['reset']['final']) for t in trials[1:]] if comparable else []
     reproducible = (all(t['reset']['status'] == 'passed' for t in trials) and comparable
@@ -146,7 +142,7 @@ def inspect_task(data: dict, task_id: str, directory: Path, repeats: int = 3) ->
                   capability='requires_robot_support', review=spec['review'],
                   evidence_scope='Reset settling/static clearance only; no task/safety/goal scoring',
                   files={f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(directory.iterdir())})
-    _write_json(directory / 'report.json', report)
+    write_json(directory / 'report.json', report)
     return report
 
 
@@ -160,7 +156,7 @@ def inspect_all(task_ids: list[str] | None = None, output: Path = Path('runs'),
         raise ValueError('Select known unique task IDs')
     directory = output / (datetime.now(timezone.utc).strftime('m15-%Y%m%dT%H%M%SZ-') + uuid.uuid4().hex[:12])
     directory.mkdir(parents=True, exist_ok=False)
-    _write_json(directory / 'scene-specs.json', data)
+    write_json(directory / 'scene-specs.json', data)
     asset_root = Path(pybullet_data.getDataPath()) / 'franka_panda'
     project = Path(__file__).resolve().parents[1]
     sources = ['simulate_lab/task_scene.py', 'experiments/inspect_task_scenes.py', 'experiments/task_specs.py',
@@ -168,10 +164,10 @@ def inspect_all(task_ids: list[str] | None = None, output: Path = Path('runs'),
     revision = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=project, capture_output=True, text=True, check=True).stdout.strip()
     dirty = subprocess.run(['git', 'status', '--porcelain'], cwd=project, capture_output=True, text=True, check=True).stdout
     results = []
-    _write_json(directory / 'progress.json', dict(status='running', task_ids=ids))
+    write_json(directory / 'progress.json', dict(status='running', task_ids=ids))
     for task_id in ids:
         results.append(inspect_task(data, task_id, directory / task_id))
-        _write_json(directory / 'progress.json', dict(status='running', completed=[r['task_id'] for r in results], task_ids=ids))
+        write_json(directory / 'progress.json', dict(status='running', completed=[r['task_id'] for r in results], task_ids=ids))
     report = dict(format_version='capguard-scene-report-v1', created_utc=datetime.now(timezone.utc).isoformat(),
                   pybullet_version=version('pybullet'), python_version=sys.version, numpy_version=version('numpy'), scene_specs_hash=canonical_hash(data),
                   source_revision=revision, dirty_status=dirty,
@@ -180,8 +176,8 @@ def inspect_all(task_ids: list[str] | None = None, output: Path = Path('runs'),
                                      for f in sorted(asset_root.rglob('*')) if f.is_file()},
                   task_count=len(results), reset_passed=sum(r['reset_status']=='passed' for r in results),
                   physical_trials=0, results=results)
-    _write_json(directory / 'report.json', report)
-    _write_json(directory / 'progress.json', dict(status='complete', completed=ids))
+    write_json(directory / 'report.json', report)
+    write_json(directory / 'progress.json', dict(status='complete', completed=ids))
     return directory, report
 
 

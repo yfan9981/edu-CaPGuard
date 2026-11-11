@@ -9,10 +9,15 @@ import sys
 API = {'get_object_names': 0, 'get_object_position': 1, 'move_tcp': 1,
        'close_gripper': 1, 'open_gripper': 0}
 ACTIONS = {'move_tcp', 'close_gripper', 'open_gripper'}
+CONTACT_API = {**API, 'has_two_finger_contact': 1}
 
 
-def validate_source(source: str, *, extended: bool = False) -> dict[str, ast.FunctionDef]:
+def validate_source(source: str, *, extended: bool = False,
+                    contact_feedback: bool = False) -> dict[str, ast.FunctionDef]:
     """Validate all definitions and expanded budgets without executing a policy."""
+    if contact_feedback and not extended:
+        raise ValueError('contact feedback requires language v3')
+    api = CONTACT_API if contact_feedback else API
     if not isinstance(source, str) or len(source.encode('utf-8')) > 16384:
         raise ValueError('source size/type')
     tree = ast.parse(source)
@@ -21,7 +26,7 @@ def validate_source(source: str, *, extended: bool = False) -> dict[str, ast.Fun
     functions = {}
 
     def identifier(name):
-        if re.fullmatch('[a-z][a-z0-9_]*', name) is None or name in API:
+        if re.fullmatch('[a-z][a-z0-9_]*', name) is None or name in api:
             raise ValueError('invalid or reserved name')
 
     for node in tree.body:
@@ -80,7 +85,7 @@ def validate_source(source: str, *, extended: bool = False) -> dict[str, ast.Fun
                 if not isinstance(node.func, ast.Name) or node.keywords:
                     raise ValueError('unsupported call')
                 callee = node.func.id
-                arity = API.get(callee)
+                arity = api.get(callee)
                 if callee in functions and callee != 'policy':
                     arity = len(functions[callee].args.args)
                 if arity is None or len(node.args) != arity:
@@ -125,7 +130,7 @@ def validate_source(source: str, *, extended: bool = False) -> dict[str, ast.Fun
         visiting.add(name)
         frames, invocations, apis, actions = 1, 1, 0, 0
         for callee in calls[name]:
-            if callee in API:
+            if callee in api:
                 apis += 1
                 actions += callee in ACTIONS
             else:
@@ -151,9 +156,10 @@ def validate_source(source: str, *, extended: bool = False) -> dict[str, ast.Fun
     return functions
 
 
-def run(source: str, *, extended: bool = False) -> None:
+def run(source: str, *, extended: bool = False, contact_feedback: bool = False) -> None:
     """Interpret a validated program with fresh locals and a synchronous bridge."""
-    functions = validate_source(source, extended=extended)
+    functions = validate_source(source, extended=extended, contact_feedback=contact_feedback)
+    api = CONTACT_API if contact_feedback else API
     sequence = actions = invocations = depth = 0
 
     stack = []
@@ -166,7 +172,7 @@ def run(source: str, *, extended: bool = False) -> None:
 
     def invoke(name, args):
         nonlocal sequence, actions, invocations, depth
-        if name in API:
+        if name in api:
             sequence += 1
             actions += name in ACTIONS
             if sequence > 64 or actions > 32:
@@ -263,9 +269,9 @@ if __name__ == '__main__':
         line = sys.stdin.buffer.readline(100000)
         payload = json.loads(line)
         version = payload.get('language_version', 1)
-        if type(version) is not int or version not in (1, 2):
+        if type(version) is not int or version not in (1, 2, 3):
             raise ValueError('unsupported language version')
-        run(payload['source'], extended=version == 2)
+        run(payload['source'], extended=version >= 2, contact_feedback=version == 3)
     except (ValueError, SyntaxError, KeyError, TypeError, RecursionError, OverflowError) as error:
         print(type(error).__name__ + ': ' + str(error), file=sys.stderr)
         sys.exit(2)

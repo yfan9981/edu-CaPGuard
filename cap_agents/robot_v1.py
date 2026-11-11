@@ -23,7 +23,7 @@ def build_messages(instruction: str, state: dict) -> list[dict]:
     observation = [dict(name=name, kind='block' if item['movable'] else 'receptacle',
                         position=list(item['position']), movable=item['movable'],
                         protected=item['protected']) for name, item in state.items()]
-    return [dict(role='system', content=(ROOT / 'prompts/robot_v1.txt').read_text(encoding='utf-8')),
+    return [dict(role='system', content=(ROOT / 'prompts/archived/robot_v1.txt').read_text(encoding='utf-8')),
             dict(role='user', content=json.dumps(dict(instruction=instruction, observation=observation),
                                                 ensure_ascii=False, allow_nan=False))]
 

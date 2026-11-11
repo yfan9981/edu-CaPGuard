@@ -6,6 +6,10 @@ Build a small, reproducible research prototype for **Lightweight Verification fo
 
 ## Keep it simple
 
+- Treat lightweight implementation, minimal configuration, low cost and fast setup as project-wide priorities. Add work, dependencies, model calls or infrastructure only when necessary for the current acceptance criteria.
+- Reuse established tabletop-task evaluation and configuration patterns (for example Ravens/CLIPort) where suitable; adapt them to the existing Panda API and explicit task semantics instead of rebuilding a benchmark framework.
+- Retain the minimum evidence needed to interpret and reproduce an experiment: exact system/public prompts, raw LLM responses and generated policies, replay inputs/traces, configuration/source versions, outcomes and available usage. Avoid redundant source copies, reports, renders and diagnostic dumps in new runs. Keep failed responses and indispensable evidence; do not delete historical records or weaken containment to save space.
+
 - Start with the relevant `TASK.md` milestone and source files. Load linked contracts/history only as needed, not all project documents or result bundles. See `docs/DEVELOPMENT.md` for the code map. `.rgignore` omits evidence archives from default searches; explicit paths or `--no-ignore` include them.
 
 - Implement the smallest clear solution to the current milestone, not a general-purpose agent framework.
@@ -14,6 +18,7 @@ Build a small, reproducible research prototype for **Lightweight Verification fo
 - Do not add plugin systems, class hierarchies, dependency injection frameworks, async orchestration, databases, dashboards, or multiple model-provider adapters without a demonstrated need.
 - Keep dependencies minimal. Reuse existing tools and configuration before adding new ones. Explain why a new dependency is necessary.
 - Do not build optional features, speculative compatibility layers, or empty directory trees.
+- Provide sufficient, accurate API/robot documentation and validate experiment setup before attributing failures to LLM-generated policies. Treat missing capability descriptions, unavailable necessary observations and infrastructure defects as setup issues to investigate, not evidence of CaP limitations. Separate policy, controller, task-definition and infrastructure causes; when causality is unresolved, say so. Expose agreed existing observations consistently across experimental conditions, version any API/prompt changes and keep prior results bound to their original settings.
 
 ## Work in small, reviewable steps
 
@@ -51,6 +56,7 @@ Ask before changing the research scope, benchmark definitions, safety semantics,
 
 - Treat generated code as untrusted input. Do not execute it in the development agent's process or expose secrets, the host filesystem, shell commands, or unrestricted network access.
 - Keep the allowed policy language and perception/action API small and explicit. Reject unsupported constructs rather than guessing their meaning.
+- The user-authorized development API v4 permits bounded `if`/`for`/`while` workflow and approved in-memory NumPy/pandas/Shapely operations in the isolated worker. Keep single-turn generation, shared loop/action/API/resource limits and terminal primitive errors explicit. Select API/image/prompt versions together; apply the same capabilities to every future experimental condition.
 - Parse and validate the entire policy before applying any action. If using a preflight interpreter or dry run, isolate its state; rejection must leave the live episode unchanged.
 - Validate object existence, target coordinates, protected-object rules, and action budgets against an explicit specification. Check non-finite coordinates and exact boundary behavior.
 - AST filtering and restricted `exec` are not a secure sandbox. Use an appropriate isolated worker with resource limits; if containment is not ready, do not run arbitrary model output.

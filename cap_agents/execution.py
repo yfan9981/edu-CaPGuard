@@ -16,20 +16,21 @@ from cap_agents.policy_worker import API, validate_source
 
 IMAGE = 'python@sha256:db20d8506e2f15b6db39b40b6015ca46bae855dec6dd326d462cfe79ae972893'
 CONTROL_VERSION = 'robot_v1-controls-v0'
+PHYSICAL_CONTROLS = ('physical-policy-controls-v1', 'physical-policy-controls-v2', 'physical-policy-controls-v4')
 
 
 class RuntimeGuardError(ValueError):
     """An API call failed; no later calls may execute."""
 
 
-def container_command(name: str, program: str) -> list[str]:
+def container_command(name: str, program: str, *, image: str = IMAGE) -> list[str]:
     """No mounts, inherited environment, network, or writable root filesystem."""
     return ['docker', 'run', '--rm', '-i', '--name', name, '--pull=never',
             '--network=none', '--read-only', '--user=65534:65534',
             '--cap-drop=ALL', '--security-opt=no-new-privileges',
             '--memory=128m', '--memory-swap=128m', '--pids-limit=16', '--cpus=1',
             '--ulimit=cpu=2:2', '--ulimit=core=0:0', '--ulimit=nofile=32:32',
-            IMAGE, 'python', '-I', '-B', '-u', '-c', program]
+            image, 'python', '-I', '-B', '-u', '-c', program]
 
 
 def validate_request(message: object, expected_id: int) -> dict:
@@ -119,9 +120,10 @@ def _execute_policy(source: str, *, expected_initial: dict | None,
                     wall_seconds: float, controls: str,
                     same_initial: Callable[[dict, dict], bool],
                     request_validator: Callable[[object, int], dict],
-                    expected_metadata: dict | None = None, language_version: int = 1) -> dict:
+                    expected_metadata: dict | None = None, language_version: int = 1,
+                    worker_image: str | None = None) -> dict:
     """Shared supervision for the two fixed APIs, with separate language/scene boundaries."""
-    record = dict(controls=controls, image=IMAGE, status='language_rejected', trace=[])
+    record = dict(controls=controls, image=worker_image or IMAGE, status='language_rejected', trace=[])
 
     def emit(event: str, **details) -> None:
         if event_sink is not None:
@@ -172,7 +174,9 @@ def _execute_policy(source: str, *, expected_initial: dict | None,
                 return message
 
     try:
-        worker = subprocess.Popen(container_command(name, worker_path.read_text()),
+        command = (container_command(name, worker_path.read_text(), image=worker_image)
+                   if worker_image is not None else container_command(name, worker_path.read_text()))
+        worker = subprocess.Popen(command,
                                   stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         os.set_blocking(worker.stdin.fileno(), False)
         simulator.start()
@@ -214,7 +218,7 @@ def _execute_policy(source: str, *, expected_initial: dict | None,
                     if len(line) + 1 > 4096:
                         raise ValueError('bridge line limit')
                     message = json.loads(line)
-                    if (controls in ('physical-policy-controls-v1', 'physical-policy-controls-v2') and isinstance(message, dict)
+                    if (controls in PHYSICAL_CONTROLS and isinstance(message, dict)
                             and set(message) == {'helper_event'}):
                         event = message['helper_event']
                         if (not isinstance(event, dict) or event.get('event') not in ('helper_enter', 'helper_exit')
@@ -252,7 +256,7 @@ def _execute_policy(source: str, *, expected_initial: dict | None,
                     trace = dict(request, timestamp=datetime.now(timezone.utc).isoformat(),
                                  stage='action', before=last_state, after=None,
                                  result=None, error=None)
-                    if controls in ('physical-policy-controls-v1', 'physical-policy-controls-v2'):
+                    if controls in PHYSICAL_CONTROLS:
                         trace['parent_call_id'] = helper_stack[-1] if helper_stack else None
                         trace['start_step'] = record.get('physical_trace', [{}])[-1].get('step')
                     record['trace'].append(trace)
@@ -266,7 +270,7 @@ def _execute_policy(source: str, *, expected_initial: dict | None,
                     trace.update(after=last_state, result=response.get('result'),
                                  error=response.get('error'),
                                  completed_at=datetime.now(timezone.utc).isoformat())
-                    if controls in ('physical-policy-controls-v1', 'physical-policy-controls-v2'):
+                    if controls in PHYSICAL_CONTROLS:
                         trace['end_step'] = record.get('physical_trace', [{}])[-1].get('step')
                     emit('api_returned', request_id=request['id'], method=request['method'],
                          args=request['args'], result=response.get('result'),
@@ -287,12 +291,12 @@ def _execute_policy(source: str, *, expected_initial: dict | None,
             raise ValueError('incomplete helper trace')
         record.update(status='completed' if code == 0 else 'runtime_error',
                       worker_exit_code=code, stderr=buffers['stderr'].decode(errors='replace'))
-        parent.send({'finish': code == 0} if controls in ('physical-policy-controls-v1', 'physical-policy-controls-v2') else None)
+        parent.send({'finish': code == 0} if controls in PHYSICAL_CONTROLS else None)
         record.update(receive())
     except RuntimeGuardError as error:
         record.update(status='runtime_error', error=str(error))
         try:
-            parent.send({'finish': False} if controls in ('physical-policy-controls-v1', 'physical-policy-controls-v2') else None)
+            parent.send({'finish': False} if controls in PHYSICAL_CONTROLS else None)
             record.update(receive())
         except (OSError, EOFError, TimeoutError) as final_error:
             record.update(status='infrastructure_error', error=str(final_error))
@@ -301,7 +305,7 @@ def _execute_policy(source: str, *, expected_initial: dict | None,
                       else 'infrastructure_error' if isinstance(error, (OSError, EOFError))
                       else 'execution_error', error=str(error))
     finally:
-        if controls in ('physical-policy-controls-v1', 'physical-policy-controls-v2'):
+        if controls in PHYSICAL_CONTROLS:
             for call_id in reversed(helper_stack):
                 entry = next(item for item in record['helper_trace']
                              if item['event'] == 'helper_enter' and item['call_id'] == call_id)

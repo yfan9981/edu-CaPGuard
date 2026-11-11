@@ -19,7 +19,7 @@ def new_record(directory: Path, mode: str, settings: ModelSettings | None, provi
     source = source_metadata()
     paths = ['cap_agents/physical_policy_worker.py', 'cap_agents/physical_execution.py',
              'cap_agents/physical_artifacts.py', 'cap_agents/physical_episode.py',
-             'prompts/physical_policy_v1.txt', 'prompts/physical_policy_v2.txt', 'experiments/run_physical_policy.py',
+             'prompts/archived/physical_policy_v1.txt', 'prompts/archived/physical_policy_v2.txt', 'experiments/run_physical_policy.py',
              'experiments/replay_physical_policy.py']
     source['file_sha256'].update({name: digest((ROOT / name).read_bytes()) for name in paths})
     return dict(run_id=directory.name, task=TASK_ID, task_snapshot=task_snapshot(), seed=0,

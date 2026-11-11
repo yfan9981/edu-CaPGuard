@@ -53,7 +53,7 @@ No paid call or full evaluation is authorized by this planning update.
 - [x] Document effective M8 settings without altering the historical contract.
 
 M10 evidence (2026-11-09): [physical policy contract](../../docs/design/M10_PHYSICAL_POLICY_CONTRACT.md)
-and [fixed prompt](../../prompts/physical_policy_v1.txt). Both fixed examples parse
+and [fixed prompt](../../prompts/archived/physical_policy_v1.txt). Both fixed examples parse
 and have one entry point. Existing offline suite: **101 passed, 16 skipped**;
 opt-in Docker/physical checks were not enabled. No generated physical execution
 or model call was attempted. These are specification checks, not M11 acceptance.

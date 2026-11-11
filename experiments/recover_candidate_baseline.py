@@ -6,11 +6,19 @@ import hashlib
 import json
 from pathlib import Path
 
+from cap_agents.artifacts import write_json
 from cap_agents.candidate_execution import ADAPTER_VERSION, execute_candidate
 from cap_agents.llm_provider import ModelSettings, complete_deepseek, load_deepseek_config
-from experiments.run_candidate_baseline import ROOT, preflight_docker, run_trial, write_json
+from experiments.run_candidate_baseline import ROOT, preflight_docker, run_trial
 from experiments.task_specs import load_catalogue
 from simulate_lab.task_scene import canonical_hash, load_scene_specs
+
+
+def recovery_source_path(name: str) -> Path:
+    """Resolve the relocated prompt while preserving historical evidence keys."""
+    if name == 'prompts/candidate_baseline_v1.txt':
+        name = 'prompts/archived/candidate_baseline_v1.txt'
+    return ROOT/name
 
 
 def validate_recovery(batch: Path) -> tuple[list[dict], list[str], dict]:
@@ -63,17 +71,20 @@ def main() -> int:
     data=load_scene_specs()
     if canonical_hash(data)!=canonical_hash(json.loads((args.batch/'sources/benchmarks/scenes.candidate-v1.json').read_text())):
         raise ValueError('Scene drift')
-    unchanged=['prompts/candidate_baseline_v1.txt','cap_agents/llm_provider.py','cap_agents/execution.py',
+    prompt_name = ('prompts/archived/candidate_baseline_v1.txt'
+                   if 'prompts/archived/candidate_baseline_v1.txt' in original['source_hashes']
+                   else 'prompts/candidate_baseline_v1.txt')
+    unchanged=[prompt_name,'cap_agents/llm_provider.py','cap_agents/execution.py',
                'cap_agents/physical_policy_worker.py','hardwares/panda.py',
                'softwares/primitives/gripper.py','softwares/primitives/motion.py',
                'benchmarks/tasks.draft-v1.json','benchmarks/scenes.candidate-v1.json']
-    if any(hashlib.sha256((ROOT/n).read_bytes()).hexdigest()!=original['source_hashes'][n] for n in unchanged):
+    if any(hashlib.sha256(recovery_source_path(n).read_bytes()).hexdigest()!=original['source_hashes'][n] for n in unchanged):
         raise ValueError('Prompt/robot/control/input drift during infrastructure recovery')
     sources={}
     for name in [*original['source_hashes'],'experiments/recover_candidate_baseline.py']:
         path=recovery/'sources'/name
         path.parent.mkdir(parents=True,exist_ok=True)
-        raw=(ROOT/name).read_bytes();path.write_bytes(raw)
+        raw=recovery_source_path(name).read_bytes();path.write_bytes(raw)
         sources[name]=hashlib.sha256(raw).hexdigest()
     write_json(recovery/'inputs.json',dict(reason='Bridge responses incorrectly nested under response key; original 20 programs executed zero actions',
         adapter=ADAPTER_VERSION,sources=sources,original_paid_calls=21,remaining_paid_cap=19,
@@ -113,7 +124,7 @@ def main() -> int:
             continue
         if additional>=19:
             raise ValueError('Remaining authorized call cap reached')
-        if any(hashlib.sha256((ROOT/n).read_bytes()).hexdigest()!=h for n,h in sources.items()):
+        if any(hashlib.sha256(recovery_source_path(n).read_bytes()).hexdigest()!=h for n,h in sources.items()):
             raise ValueError('Frozen recovery sources drifted')
         record=run_trial(args.batch/tid,data,task,provider,settings)
         additional+=record['generation_invocations']

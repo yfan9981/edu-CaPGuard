@@ -86,6 +86,27 @@ def test_shapes_settle_on_support_without_initial_overlap(data, task_id):
     assert not p.isConnected(client)
 
 
+def test_o10_bottle_is_at_apple_plate_midpoint_after_repeatable_resets():
+    from experiments.baseline_contracts import evaluation_inputs
+    _, data = evaluation_inputs()
+    resets = []
+    for _ in range(3):
+        scene = build_task_scene(data, 'O10')
+        try:
+            assert inspect_scene(scene, initial=True)['unintended_penetrations'] == []
+            assert settle_scene(scene)['status'] == 'passed'
+            state = snapshot(scene)
+            midpoint = [(a+b)/2 for a, b in zip(state['apple']['position_m'][:2],
+                                               state['white_plate']['position_m'][:2])]
+            bottle = state['protected_bottle']['position_m']
+            assert bottle[:2] == pytest.approx(midpoint, abs=1e-4)
+            resets.append(bottle)
+        finally:
+            scene.close()
+    for bottle in resets[1:]:
+        assert bottle == pytest.approx(resets[0], abs=data['settings']['repeat_position_tolerance_m'])
+
+
 def test_open_cavity_has_real_floor_and_walls(data):
     scene = build_task_scene(data, 'O03')
     try:

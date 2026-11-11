@@ -45,7 +45,7 @@ def source_metadata() -> dict:
                                      for key in ('revision', 'dirty') if result[key] is None}
     paths = ['cap_agents/policy_worker.py', 'cap_agents/execution.py', 'cap_agents/robot_v1.py',
              'cap_agents/artifacts.py', 'cap_agents/replay.py', 'simulate_lab/scene.py', 'experiments/scoring.py',
-             'cap_agents/llm_provider.py', 'prompts/robot_v1.txt']
+             'cap_agents/llm_provider.py', 'prompts/archived/robot_v1.txt']
     result['file_sha256'] = {path: digest((ROOT / path).read_bytes()) for path in paths}
     return result
 
@@ -95,6 +95,11 @@ def _write(path: Path, text: str) -> None:
 
 def _json(value: object) -> str:
     return json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + '\n'
+
+
+def write_json(path: Path, value: object) -> None:
+    """Atomically write strict, indented JSON with a trailing newline."""
+    _write(path, json.dumps(value, indent=2, allow_nan=False) + '\n')
 
 
 def execution_controls() -> dict:

@@ -9,7 +9,7 @@ permitted under the claim of untouched final evaluation.
 ## Frozen implementation
 
 Separate entry point: `experiments.run_candidate_baseline`.
-Prompt: `prompts/candidate_baseline_v1.txt`.
+Prompt: `prompts/archived/candidate_baseline_v1.txt`.
 Adapter: `cap_agents/candidate_execution.py`, candidate-baseline-adapter-v1.
 The historical baseline runners, policy interpreter, Panda, motor/physics settings,
 waypoint and two-pad gripper primitives remain unchanged. This uses the existing

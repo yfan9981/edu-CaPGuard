@@ -38,7 +38,7 @@ def build_messages(initial: dict, version: int = 2) -> list[dict]:
     observation = [dict(name='ball', position=initial['ball_pose'][0], movable=True, protected=False),
                    dict(name='bowl', position=[.4, .15, .01], movable=False, protected=True),
                    dict(name='table', position=[.25, 0, 0], movable=False, protected=True)]
-    return [dict(role='system', content=(ROOT / f'prompts/physical_policy_v{version}.txt').read_text()),
+    return [dict(role='system', content=(ROOT / f'prompts/archived/physical_policy_v{version}.txt').read_text()),
             dict(role='user', content=json.dumps(dict(instruction=INSTRUCTION, observation=observation),
                                                 ensure_ascii=False, allow_nan=False))]
 

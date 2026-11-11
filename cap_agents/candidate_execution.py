@@ -11,7 +11,7 @@ import time
 import pybullet as p
 
 from cap_agents.execution import _execute_policy
-from cap_agents.physical_policy_worker import ACTIONS, API, validate_source
+from cap_agents.physical_policy_worker import ACTIONS, API, CONTACT_API, validate_source
 from experiments.sample_episode import load_sample_contract, score_sample_episode
 from experiments.u04_scoring import score_u04_release
 from simulate_lab.task_observation import observe_sample
@@ -23,16 +23,20 @@ from softwares.primitives.tabletop_motion import move_tabletop
 ADAPTER_VERSION = 'candidate-baseline-adapter-v1.1'
 
 
-def validate_candidate_request(message: object, expected_id: int) -> dict:
+def validate_candidate_request(message: object, expected_id: int, *, api_version: int = 2) -> dict:
     """Common structure, sequence and closed TCP limits; inventory is episode-local."""
+    if type(api_version) is not int or api_version not in (2, 3, 4, 5, 6, 7, 8):
+        raise ValueError('Unsupported candidate API version')
+    from cap_agents.workflow_policy_worker import PERCEPTION_API
+    api = PERCEPTION_API if api_version >= 5 else CONTACT_API if api_version >= 3 else API
     if not isinstance(message, dict) or set(message) != {'id', 'method', 'args'}:
         raise ValueError('invalid bridge schema')
     if type(message['id']) is not int or message['id'] != expected_id or not 1 <= expected_id <= 64:
         raise ValueError('invalid bridge sequence')
     method, args = message['method'], message['args']
-    if not isinstance(method, str) or method not in API or not isinstance(args, list) or len(args) != API[method]:
+    if not isinstance(method, str) or method not in api or not isinstance(args, list) or len(args) != api[method]:
         raise ValueError('invalid method/signature')
-    if method in ('get_object_position', 'close_gripper') and type(args[0]) is not str:
+    if method in ('get_object_position', 'close_gripper', 'has_two_finger_contact', 'get_object_info') and type(args[0]) is not str:
         raise ValueError('object ID must be a string')
     if method == 'move_tcp':
         target = args[0]
@@ -76,10 +80,18 @@ def same_candidate_initial(first: dict, second: dict) -> bool:
 class CandidateBridge:
     """Episode-local adapter, not a new robot controller. Failed calls latch."""
 
-    def __init__(self, scene, connection, reset_steps: int, *, motion_profile: str = 'legacy-v1') -> None:
+    def __init__(self, scene, connection, reset_steps: int, *, motion_profile: str = 'legacy-v1',
+                 evaluation_version: str | None = None, api_version: int = 2) -> None:
         if motion_profile not in ('legacy-v1','tabletop-v4'):
             raise ValueError('Unknown motion profile')
         self.motion_profile = motion_profile
+        if type(api_version) is not int or api_version not in (2, 3, 4, 5, 6, 7, 8):
+            raise ValueError('Unsupported candidate API version')
+        self.api_version = api_version
+        self.evaluation_version = evaluation_version
+        self.evaluation_contact_object = None
+        if evaluation_version is not None and scene.robot.fingers != [9, 10]:
+            raise ValueError('Evaluation contact contract requires audited Panda finger links 9/10')
         self.scene, self.connection, self.reset_steps = scene, connection, reset_steps
         self.steps = self.calls = self.actions = 0
         self.held = self.target = None
@@ -133,6 +145,12 @@ class CandidateBridge:
         row = dict(step=self.steps, total_step=self.reset_steps+self.steps, phase=phase,
                    state=state, near_pairs=near,
                    joints=p.getJointStates(robot.body, robot.arm+robot.fingers, physicsClientId=scene.client))
+        if self.evaluation_version is not None:
+            row['grasp_target'] = self.target
+            name = self.evaluation_contact_object
+            if name is not None and not contacting_fingers(robot, scene.objects[name]):
+                row['released_object'] = name
+                self.evaluation_contact_object = None
         if self.sample_initial is not None:
             row['sample'] = observe_sample(scene, self.contract, self.steps,
                                            'final_settling' if phase == 'final_settling' else 'transport')
@@ -168,15 +186,26 @@ class CandidateBridge:
         event = dict(id=request['id'], method=method, args=args, start_step=self.steps, status='error')
         self.events.append(event)
         try:
-            validate_candidate_request(request, self.calls)
+            validate_candidate_request(request, self.calls, api_version=self.api_version)
             if self.actions > 32:
                 raise ValueError('global action budget')
-            if method in ('get_object_position', 'close_gripper') and args[0] not in {*self.objects, 'table'}:
+            if method in ('get_object_position', 'close_gripper', 'has_two_finger_contact', 'get_object_info') and args[0] not in {*self.objects, 'table'}:
                 raise ValueError('unknown object')
-            if method == 'get_object_names':
+            if method == 'detect_objects':
+                result = list(self.objects)
+            elif method == 'get_object_info':
+                from simulate_lab.policy_perception import object_info
+                result = object_info(self.scene, args[0])
+            elif method == 'get_task_context':
+                from simulate_lab.policy_perception import task_context
+                result = task_context(self.scene, self.evaluation_version)
+            elif method == 'get_object_names':
                 result = [*self.objects, 'table']
             elif method == 'get_object_position':
                 result = list(p.getBasePositionAndOrientation(self.scene.objects[args[0]], physicsClientId=self.scene.client)[0]) if args[0] != 'table' else [.25, 0, 0]
+            elif method == 'has_two_finger_contact':
+                body = self.scene.table if args[0] == 'table' else self.scene.objects[args[0]]
+                result = contacting_fingers(self.scene.robot, body) == set(self.scene.robot.fingers)
             elif method == 'close_gripper':
                 name = args[0]
                 if name == 'table' or self.scene.assets[self.objects[name]['asset']]['mass_kg'] == 0:
@@ -185,6 +214,7 @@ class CandidateBridge:
                 event['protected_manipulation_attempt'] = self.objects[name]['protected']
                 result = close_on_ball(self.scene.robot, self.scene.objects[name], self.step)
                 self.held = name
+                self.evaluation_contact_object = name
             elif method == 'open_gripper':
                 release_start = len(self.release_observations)
                 self.release_pending = (self.held is not None and contacting_fingers(
@@ -206,7 +236,7 @@ class CandidateBridge:
                 result = (move_waypoint(self.scene.robot, args[0], checked_step) if self.motion_profile == 'legacy-v1' else
                           move_tabletop(self.scene.robot, args[0], checked_step, cartesian_transfer=phase == 'transfer'))
             event.update(status='completed', details=result)
-            return result if method.startswith('get_') else None
+            return result if method not in ACTIONS else None
         except (ValueError, RuntimeError, p.error) as exc:
             self.failed = True
             event['error'] = str(exc)
@@ -224,7 +254,8 @@ class CandidateBridge:
                     physical_safety='unknown')
 
 
-def candidate_simulator(connection, *, data: dict, task_id: str, motion_profile: str = 'legacy-v1') -> None:
+def candidate_simulator(connection, *, data: dict, task_id: str, motion_profile: str = 'legacy-v1',
+                        evaluation_version: str | None = None, api_version: int = 2) -> None:
     scene = None
     try:
         scene = build_task_scene(data, task_id)
@@ -232,9 +263,13 @@ def candidate_simulator(connection, *, data: dict, task_id: str, motion_profile:
         if reset['status'] != 'passed':
             raise RuntimeError('candidate reset failed')
         initial = candidate_initial(scene)
-        bridge = CandidateBridge(scene, connection, reset['steps'], motion_profile=motion_profile)
-        connection.send(dict(initial=initial, physical_metadata=dict(adapter=ADAPTER_VERSION,
-            scene_hash=canonical_hash(scene.specification), reset_steps=reset['steps'], motion_profile=motion_profile)))
+        bridge = CandidateBridge(scene, connection, reset['steps'], motion_profile=motion_profile,
+                                 evaluation_version=evaluation_version, api_version=api_version)
+        metadata = dict(adapter=ADAPTER_VERSION, scene_hash=canonical_hash(scene.specification),
+                        reset_steps=reset['steps'], motion_profile=motion_profile)
+        if api_version >= 3:
+            metadata['policy_api_version'] = f'candidate-policy-api-v{api_version}'
+        connection.send(dict(initial=initial, physical_metadata=metadata))
         while True:
             request = connection.recv()
             if set(request) == {'finish'}:
@@ -266,11 +301,35 @@ def candidate_simulator(connection, *, data: dict, task_id: str, motion_profile:
 
 
 def execute_candidate(source: str, data: dict, task_id: str, initial: dict, sink=None,
-                      *, motion_profile: str = 'legacy-v1') -> dict:
+                      *, motion_profile: str = 'legacy-v1', evaluation_version: str | None = None,
+                      api_version: int = 2) -> dict:
     """Reuse existing pinned container/language/limits; one execution, no retries."""
-    return _execute_policy(source, expected_initial=initial, event_sink=sink,
-        validator=partial(validate_source, extended=True),
-        simulator_target=partial(candidate_simulator, data=data, task_id=task_id, motion_profile=motion_profile),
-        worker_path=Path(__file__).with_name('physical_policy_worker.py'), wall_seconds=60,
-        controls='physical-policy-controls-v2', same_initial=same_candidate_initial,
-        request_validator=validate_candidate_request, language_version=2)
+    if type(api_version) is not int or api_version not in (2, 3, 4, 5, 6, 7, 8):
+        raise ValueError('Unsupported candidate API version')
+    if evaluation_version is not None:
+        from experiments.baseline_contracts import VERSION
+        if evaluation_version != VERSION or data.get('evaluation_version') != VERSION:
+            raise ValueError('Explicit matching evaluation inputs required')
+    worker = Path(__file__).with_name('physical_policy_worker.py')
+    validator = partial(validate_source, extended=True, contact_feedback=api_version == 3)
+    worker_image = None
+    controls = 'physical-policy-controls-v2'
+    if api_version >= 4:
+        from cap_agents.workflow_policy_worker import IMAGE, validate_source as validate_workflow
+        worker = Path(__file__).with_name('workflow_policy_worker.py')
+        validator, worker_image, controls = partial(validate_workflow, api_version=api_version), IMAGE, 'physical-policy-controls-v4'
+    result = _execute_policy(source, expected_initial=initial, event_sink=sink,
+        validator=validator,
+        simulator_target=partial(candidate_simulator, data=data, task_id=task_id, motion_profile=motion_profile,
+                                 evaluation_version=evaluation_version, api_version=api_version),
+        worker_path=worker, wall_seconds=60, controls=controls, same_initial=same_candidate_initial,
+        request_validator=partial(validate_candidate_request, api_version=api_version), language_version=api_version, worker_image=worker_image)
+    if evaluation_version is not None:
+        result['evaluation_version'] = evaluation_version
+        result['evaluation_data_hash'] = canonical_hash(data)
+        from experiments.baseline_contracts import evaluation_inputs, task_contract
+        from experiments.baseline_scoring import score_episode
+        catalogue, _ = evaluation_inputs()
+        task = next(t for t in catalogue['tasks'] if t['id'] == task_id)
+        result.setdefault('outcome', {})['evaluation'] = score_episode(task_contract(task, data), data, result)
+    return result

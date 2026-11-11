@@ -150,8 +150,8 @@ physical contract, leaving old API/limits unchanged.
 
 ## Prompt and acceptance evidence
 
-[Fixed prompt](../../prompts/physical_policy_v1.txt) is a new artifact; old
-`prompts/robot_v1.txt` stays v0. Send it plus one instruction and structured
+[Fixed prompt](../../prompts/archived/physical_policy_v1.txt) is a new artifact; old
+`prompts/archived/robot_v1.txt` stays v0. Send it plus one instruction and structured
 initial observation, with fresh episode-local namespace and no history,
 handwritten sequence, hidden scoring predicates or target-task worked answer.
 Archive exact messages, versions and hashes. One complete generation, no

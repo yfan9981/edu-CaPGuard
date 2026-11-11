@@ -8,7 +8,7 @@ benchmark evaluation or a verifier comparison.
 
 Use the existing DeepSeek provider/settings, fixed tabletop-v4 motion, unchanged
 scene/task/scoring/containment and common budgets. Versioned public prompt
-`prompts/candidate_configuration_v2.txt` documents held-transfer interpolation,
+`prompts/archived/candidate_configuration_v2.txt` documents held-transfer interpolation,
 fixed IK/torques and measured Panda geometry, including validated 65 mm bottle
 grasp/placement height. This explicitly incorporates prior development evidence;
 it is not an untouched evaluation prompt. No private task labels enter prompts.

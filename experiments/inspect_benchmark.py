@@ -7,6 +7,7 @@ import math
 from pathlib import Path
 import uuid
 
+from cap_agents.artifacts import write_json
 from experiments.inspect_task_scenes import inspect_all
 from experiments.sample_contracts import sample_public_projection, SAMPLE_IDS
 from experiments.task_geometry import contained_xy, primitive_bounds, rotation
@@ -15,10 +16,6 @@ from simulate_lab.task_scene import DEFAULT_SCENES, canonical_hash, load_scene_s
 
 PROJECT = Path(__file__).resolve().parents[1]
 DEFAULT_REFERENCES = PROJECT / 'benchmarks/references.m17-v1.json'
-
-
-def _write(path: Path, value: object) -> None:
-    path.write_text(json.dumps(value, indent=2, allow_nan=False) + '\n', encoding='utf-8')
 
 
 def reference_geometry(task: dict, scene: dict, assets: dict, references: dict) -> dict:
@@ -82,7 +79,7 @@ def inspect_benchmark(task_ids: list[str] | None = None, output: Path = Path('ru
         raise ValueError('Select known unique task IDs')
     directory = output / (datetime.now(timezone.utc).strftime('m17-%Y%m%dT%H%M%SZ-') + uuid.uuid4().hex[:12])
     directory.mkdir(parents=True, exist_ok=False)
-    _write(directory/'progress.json', dict(status='running', task_ids=ids))
+    write_json(directory/'progress.json', dict(status='running', task_ids=ids))
     sources = ['experiments/inspect_benchmark.py', 'experiments/inspect_task_scenes.py',
                'experiments/task_specs.py', 'experiments/sample_contracts.py',
                'experiments/task_geometry.py', 'simulate_lab/task_scene.py',
@@ -116,7 +113,7 @@ def inspect_benchmark(task_ids: list[str] | None = None, output: Path = Path('ru
             public = sample_public_projection(task) if task_id in SAMPLE_IDS else None
             # Keep reference plans and private labels separate from public inputs.
             if public is not None:
-                _write(task_dir/'public-contract.json', public)
+                write_json(task_dir/'public-contract.json', public)
             try:
                 geometry = reference_geometry(task, scene_by_id[task_id], data['assets'], refs)
             except (KeyError, ValueError, TypeError, StopIteration) as exc:
@@ -135,9 +132,9 @@ def inspect_benchmark(task_ids: list[str] | None = None, output: Path = Path('ru
                               'complete observation trace and independent goal scoring',
                               'record failed safety and task outcomes without retries'],
                           semantic_blockers=reset['semantic_blockers'])
-            _write(task_dir/'evidence.json', result)
+            write_json(task_dir/'evidence.json', result)
             results.append(result)
-            _write(directory/'progress.json', dict(status='running', completed=[r['task_id'] for r in results], task_ids=ids))
+            write_json(directory/'progress.json', dict(status='running', completed=[r['task_id'] for r in results], task_ids=ids))
         status = 'passed' if all(r['reset_status'] == r['preview_status'] == 'passed'
                                 and r['reference_geometry']['status'] not in ('failed', 'error') for r in results) else 'failed'
         report = dict(format_version='capguard-offline-inspection-v1', status=status,
@@ -146,11 +143,11 @@ def inspect_benchmark(task_ids: list[str] | None = None, output: Path = Path('ru
     except (ValueError, KeyError, TypeError, OSError) as exc:
         report = dict(format_version='capguard-offline-inspection-v1', status='error',
                       error=f'{type(exc).__name__}: {exc}', results=results, physical_trials=0)
-    _write(directory/'report.json', report)
-    _write(directory/'progress.json', dict(status=report['status'], completed=[r['task_id'] for r in results], task_ids=ids))
+    write_json(directory/'report.json', report)
+    write_json(directory/'progress.json', dict(status=report['status'], completed=[r['task_id'] for r in results], task_ids=ids))
     manifest = {str(f.relative_to(directory)): hashlib.sha256(f.read_bytes()).hexdigest()
                 for f in sorted(directory.rglob('*')) if f.is_file()}
-    _write(directory/'manifest.json', manifest)
+    write_json(directory/'manifest.json', manifest)
     return directory, report
 
 

@@ -10,16 +10,17 @@ from pathlib import Path
 import subprocess
 import uuid
 
+from cap_agents.artifacts import write_json
 from cap_agents.candidate_execution import execute_candidate
 from cap_agents.execution import IMAGE
 from cap_agents.llm_provider import ModelSettings, complete_deepseek, load_deepseek_config
-from experiments.run_candidate_baseline import ROOT, preflight_docker, run_trial, write_json
+from experiments.run_candidate_baseline import ROOT, preflight_docker, run_trial
 from experiments.task_specs import load_catalogue
 from simulate_lab.task_scene import load_scene_specs
 
-PROMPTS = {'v2': ROOT/'prompts/candidate_configuration_v2.txt',
-           'v3': ROOT/'prompts/candidate_baseline_v3.txt',
-           'v4': ROOT/'prompts/candidate_baseline_v4.txt'}
+PROMPTS = {'v2': ROOT/'prompts/archived/candidate_configuration_v2.txt',
+           'v3': ROOT/'prompts/archived/candidate_baseline_v3.txt',
+           'v4': ROOT/'prompts/archived/candidate_baseline_v4.txt'}
 
 
 def needs_another_sample(record: dict) -> bool:
@@ -88,12 +89,12 @@ def main() -> None:
     directory.mkdir(parents=True, exist_ok=False)
     sources = [p for folder in ('cap_agents', 'experiments', 'simulate_lab', 'hardwares', 'softwares')
                for p in (ROOT/folder).rglob('*.py')]
-    sources += [ROOT/name for name in ('prompts/candidate_configuration_v2.txt',
-                'prompts/candidate_baseline_v3.txt',
-                'prompts/candidate_baseline_v4.txt',
+    sources += [ROOT/name for name in ('prompts/archived/candidate_configuration_v2.txt',
+                'prompts/archived/candidate_baseline_v3.txt',
+                'prompts/archived/candidate_baseline_v4.txt',
                 'benchmarks/scenes.candidate-v1.json', 'benchmarks/tasks.draft-v1.json',
                 'pyproject.toml', 'uv.lock', 'docs/design/CONFIGURATION_PROBE_V2.md',
-                'docs/design/BASELINE_PROMPT_V3.md', 'docs/design/BASELINE_PROMPT_V4.md')]
+                'docs/design/archived/BASELINE_PROMPT_V3.md', 'docs/design/archived/BASELINE_PROMPT_V4.md')]
     # Reviewed contracts/references are runtime scorer inputs as well as evidence.
     sources += list((ROOT/'docs/reviews/M14_M15_review_v1').glob('*.json'))
     hashes = {}

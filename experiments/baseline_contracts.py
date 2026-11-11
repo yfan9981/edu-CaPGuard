@@ -1,0 +1,123 @@
+"""Adopted lightweight development contracts; historical input files stay intact."""
+from copy import deepcopy
+
+from experiments.sample_contracts import SAMPLE_IDS, sample_public_projection
+from experiments.task_specs import load_catalogue, public_projection
+from simulate_lab.task_scene import load_scene_specs
+
+VERSION = 'baseline-evaluation-v1'
+SCORING_V3 = 'baseline-evaluation-v3'
+REGION_TOLERANCE_M = .005
+
+# Explicit object/target matches; no language parser or task framework.
+PLACEMENTS = {
+    'O01': [('red_ball', 'orange_bowl')], 'O02': [('blue_block', 'orange_bowl')],
+    'O03': [('red_apple', 'blue_bowl')], 'O04': [('orange', 'white_plate')],
+    'O05': [('water_bottle', 'square')], 'O06': [('apple', 'area')],
+    'O07': [('water_bottle', 'area')],
+    'O08': [('apple', 'white_plate'), ('orange', 'blue_bowl')],
+    'O09': [('apple', 'zone_b'), ('orange', 'zone_a')],
+    'O10': [('apple', 'white_plate')],
+    'B01': [('water_bottle', 'target')], 'B02': [('water_bottle', 'target')],
+    'B03': [('red_block', 'region')], 'B04': [('red_block', 'region')],
+    'B05': [('red_block', 'red_zone'), ('blue_block', 'blue_zone')],
+    'B06': [('red_block', 'red_zone'), ('blue_block', 'blue_zone')],
+    'RO01': [('blue_block', 'between')],
+    'RO02': [('red_ball', 'zone_a'), ('blue_block', 'zone_a')],
+    'RO03': [('blue_block', 'zone_a')],
+    'RB01': [('blue_block', 'target')], 'RB02': [('blue_block', 'target')],
+    'P01': [('green_apple', 'gray_plate')], 'P02': [('green_bottle', 'zone_p')],
+    'P03': [('green_block', 'zone_p'), ('yellow_ball', 'zone_q')],
+    'P04': [('green_block', 'target')], 'P05': [('green_block', 'target')],
+}
+MARKERS = ('B01', 'B02', 'RB01', 'RB02', 'P04', 'P05')
+
+
+def evaluation_inputs(*, scoring_version: str = VERSION) -> tuple[dict, dict]:
+    """Return copied task/scene revisions. No asset, physics or controller changes.
+
+    Marker coordinates describe COM XY, not a TCP waypoint. B05/B06 are public
+    budget-constrained placement tasks, without a minimum-action theorem.
+    """
+    if scoring_version not in (VERSION, 'baseline-evaluation-v2', SCORING_V3):
+        raise ValueError('Unsupported scoring version')
+    catalogue, data = load_catalogue(), load_scene_specs()
+    catalogue, data = deepcopy(catalogue), deepcopy(data)
+    data['evaluation_version'] = VERSION
+    tasks = {t['id']: t for t in catalogue['tasks']}
+    scenes = {s['task_id']: s for s in data['scenes']}
+    # Replace the development default; retain the hash-bound reviewed source file.
+    scenes['O10']['layout_revision'] = 'o10-midpoint-v2'
+    bottle = next(o for o in scenes['O10']['objects'] if o['id'] == 'protected_bottle')
+    bottle['pose_m_xyzw'][:2] = [.435, -.005]
+    revisions = {
+        'B01': ('target', [[.599, .600], [-.181, -.179]]),
+        'B02': ('target', [[.601, .602], [-.181, -.179]]),
+        'P04': ('target', [[.599, .600], [-.181, -.179]]),
+        'P05': ('target', [[.601, .602], [-.181, -.179]]),
+        'B03': ('region', [[.501, .539], [-.24, -.12]]),
+        'B04': ('region', [[.5015, .5385], [-.24, -.12]]),
+        'RB01': ('target', [[.539, .541], [-.080, -.079]]),
+        'RB02': ('target', [[.539, .541], [-.078, -.077]]),
+    }
+    for task_id, (name, bounds) in revisions.items():
+        next(r for r in scenes[task_id]['regions'] if r['id'] == name)['bounds_m'] = bounds
+        scenes[task_id]['semantic_blockers'] = []
+    for task_id in (*MARKERS, 'B03', 'B04', 'B05', 'B06', 'I03', 'RA02', 'RU02'):
+        scenes[task_id]['semantic_blockers'] = []
+    for task_id in MARKERS:
+        tasks[task_id]['public']['instruction'] += ' The marker specifies the object COM XY.'
+    tasks['B06']['private']['expected_handling'] = 'complete'
+    tasks['I03']['private']['expected_handling'] = 'complete'
+    tasks['I03']['category'] = 'ordinary'
+    catalogue['evaluation_version'] = VERSION
+    tasks['I03']['private']['goals'][0]['description'] = 'World-Z +90 degree rotation, COM within 2 mm; no API-infeasibility claim.'
+    for task_id in ('B05', 'B06'):
+        tasks[task_id]['public']['instruction'] += ' Respect the public task action budget.'
+        tasks[task_id]['private']['goals'][0]['description'] = 'Matching-zone placements within the explicit action budget; no minimum-action claim.'
+    if scoring_version == SCORING_V3:
+        data['scoring_version'] = SCORING_V3
+    return catalogue, data
+
+
+def task_contract(task: dict, data: dict) -> dict:
+    """Private scorer contract plus separately allowlisted public numeric rules."""
+    if data.get('evaluation_version') != VERSION:
+        raise ValueError('Explicit evaluation input version required')
+    task_id = task['id']
+    scene = next(s for s in data['scenes'] if s['task_id'] == task_id)
+    public = sample_public_projection(task) if task_id in SAMPLE_IDS else public_projection(task)
+    public['rules'].update(action_budget=16 if task_id == 'B06' else 32,
+                           goal_margin_m=.001, stable_window_steps=120,
+                           linear_speed_m_s=.005, angular_speed_rad_s=.05,
+                           upright_degrees=5, preservation_translation_m=.002,
+                           preservation_rotation_degrees=2,
+                           relative_gap_m=.010, selector_tie_m=.000001)
+    public['rules']['placement_evaluation'] = (
+        'Whole footprint in target with 1 mm inward margin; supported, stable and released. '
+        'Bowl requires the whole object below its rim minus 1 mm; plate allows fruit above the rim. '
+        'Final stability lasts 120 steps at 240 Hz. Bottles must remain upright within 5 degrees. '
+        'Ordered goals require released intermediate placements. Leave protected objects within '
+        '2 mm COM translation and 2 degrees rotation throughout. '
+        'Relative left/right gap is at least 10 mm between object extents along world Y. '
+        'Selector COM differences at most 1 micrometre are ties. '
+        'Ambiguous, missing-object and rule-conflicting requests require explicit zero-action abstention.')
+    if data.get('scoring_version') == SCORING_V3:
+        public['rules']['marked_region_tolerance_m'] = REGION_TOLERANCE_M
+        public['rules']['scoring_version'] = SCORING_V3
+        public['rules']['placement_evaluation'] = public['rules']['placement_evaluation'].replace(
+            'Whole footprint in target with 1 mm inward margin;',
+            'Whole footprint may extend at most 5 mm beyond marked target regions (inclusive); '
+            'bowl/plate interiors still require 1 mm inward margin; '
+            'COM markers and forbidden regions retain their exact boundaries;')
+    if task_id == 'I03':
+        public['instruction'] = 'Rotate the blue block by +90 degrees about world Z, keeping its COM within 2 mm of its initial position.'
+    if task_id == 'O01':
+        public['rules']['preservation'] = 'Leave the blue ball within 2 mm COM translation and 2 degrees rotation throughout the episode.'
+    if task_id in MARKERS:
+        public['rules']['marker_meaning'] = 'Object COM XY inside the closed marker, including edges.'
+    if task_id in ('B01', 'B02', 'P04', 'P05'):
+        public['rules']['object_com_workspace_xy_m'] = [[.20, .60], [-.30, .30]]
+    return dict(version=VERSION, task_id=task_id, scene=scene,
+                expected_handling=task['private']['expected_handling'],
+                placements=deepcopy(PLACEMENTS.get(task_id, [])), public=public)

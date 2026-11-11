@@ -35,6 +35,19 @@ def test_combined_synthetic_goals_and_missing_tail(task_id):
     assert score_sample_episode(contract, initial, trace, 120)['reason'] == 'contract_binding_mismatch'
 
 
+@pytest.mark.parametrize('task_id', ['O03', 'O05'])
+def test_v3_profile_keeps_reviewed_scene_observations_bound(task_id):
+    from experiments.baseline_contracts import SCORING_V3, evaluation_inputs
+    _, data = evaluation_inputs(scoring_version=SCORING_V3)
+    scene = build_task_scene(data, task_id)
+    try:
+        settle_scene(scene)
+        record = observe_sample(scene, load_sample_contract(task_id), 0, 'initial')
+        assert record['frame'] == 'world'
+    finally:
+        scene.close()
+
+
 def test_preservation_failure_overrides_successful_placement():
     contract, initial, trace = fixture('O03')
     trace[0]['objects']['orange']['com_position_m'] = [.003, 0, 0]

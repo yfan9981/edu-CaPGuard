@@ -31,7 +31,7 @@ observed risk of task-specific numeric examples. The validation is developmental
 
 ## Changes
 
-`prompts/candidate_baseline_v3.txt` uses six short sections: output, scene, APIs,
+`prompts/archived/candidate_baseline_v3.txt` uses six short sections: output, scene, APIs,
 motion, Python subset and limits. Every instruction is a bullet. It removes the
 bottle, numeric grasp/placement solutions, fixed waypoint examples, syntax demos,
 IK/torque internals and worker memory/CPU details. The frame definitions, actual

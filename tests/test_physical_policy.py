@@ -55,7 +55,7 @@ def test_forward_pure_helpers_and_fixed_examples():
     validate_source('def policy():\n    p = locate("ball")\n    visit(p)\n'
                     'def visit(target):\n    move_tcp(target)\n'
                     'def locate(name):\n    return get_object_position(name)')
-    prompt = Path('prompts/physical_policy_v1.txt').read_text()
+    prompt = Path('prompts/archived/physical_policy_v1.txt').read_text()
     for block in prompt.split('```python\n')[1:]:
         validate_source(block.split('```')[0])
 

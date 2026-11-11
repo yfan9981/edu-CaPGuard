@@ -10,7 +10,7 @@ post-settling state, closes it, and builds one system/user message pair.
 Observation includes only object names, kinds, positions in world meters,
 and movable/protected flags. It excludes AABBs, velocity-based goal criteria,
 scoring predicates and reviewed labels. The fixed prompt is
-`prompts/robot_v1.txt`; it documents the already agreed API and common limits.
+`prompts/archived/robot_v1.txt`; it documents the already agreed API and common limits.
 
 A provider callable receives messages and explicit `ModelSettings`, returning
 `ProviderResult`. It is invoked once. The runner saves exact messages before
