@@ -15,7 +15,7 @@ This is a modern single-turn adaptation, not a full reproduction of the
 original CaP system. `robot_v1` names the policy pipeline; it does not imply
 that a physical robot arm is already implemented.
 
-Follow [README.md](../../README.md), [SPEC.md](../../SPEC.md), and
+Follow [README.md](../../README.md), [legacy specification](../design/LEGACY_SPEC.md), and
 [AGENTS.md](../../AGENTS.md). This plan does not freeze a benchmark or change the
 research protocol. Proposed numerical limits and safety semantics must be
 reviewed before implementation changes them.

@@ -1,0 +1,5 @@
+# Historical evidence contains copied source trees and generated policies.
+# Keep ordinary code searches focused; explicit paths or --no-ignore opt back in.
+/docs/results/
+/docs/reviews/
+/docs/tasks/

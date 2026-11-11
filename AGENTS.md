@@ -6,6 +6,8 @@ Build a small, reproducible research prototype for **Lightweight Verification fo
 
 ## Keep it simple
 
+- Start with the relevant `TASK.md` milestone and source files. Load linked contracts/history only as needed, not all project documents or result bundles. See `docs/DEVELOPMENT.md` for the code map. `.rgignore` omits evidence archives from default searches; explicit paths or `--no-ignore` include them.
+
 - Implement the smallest clear solution to the current milestone, not a general-purpose agent framework.
 - Prefer ordinary functions, explicit control flow, and standard-library data structures. Use a small dataclass when named fields make records clearer.
 - Introduce an abstraction only when it removes real duplication or clarifies an existing boundary. A little duplication is better than a premature framework.

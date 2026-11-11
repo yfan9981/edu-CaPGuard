@@ -1,5 +1,7 @@
 # Project Handoff
 
+Historical M0–M9 record; later status and active work are in [TASK.md](../../TASK.md). Statements about pending work below describe their original milestone.
+
 ## Context
 
 Project: Lightweight Verification for Single-Turn Code as Policies.
@@ -110,7 +112,7 @@ Do not invent member attribution, completed reviews, or test results.
 
 ## M2 update (2026-11-04)
 
-[TASK_M0_to_M5.md](docs/tasks/TASK_M0_to_M5.md) and docs/design/M2_EXECUTION.md now describe the implemented common
+[TASK_M0_to_M5.md](../../docs/tasks/TASK_M0_to_M5.md) and docs/design/M2_EXECUTION.md now describe the implemented common
 execution controls. Docker isolation/resource probes and contained policy
 integration have passed locally. Earlier open-decision/status paragraphs are
 historical. No model provider, experimental verifier, repair or replay exists;
@@ -121,7 +123,7 @@ M3 is next. AI implementation assistance is recorded in AI_USAGE.md.
 The fixed single-turn pipeline and offline fake now run end to end through M2
 controls. A DeepSeek HTTP client is implemented and mock-tested against the
 current documented contract, but real/paid integration remains unverified.
-The CLI defaults to fake mode and does not read credentials. [TASK_M0_to_M5.md](docs/tasks/TASK_M0_to_M5.md) and
+The CLI defaults to fake mode and does not read credentials. [TASK_M0_to_M5.md](../../docs/tasks/TASK_M0_to_M5.md) and
 docs/design/M3_GENERATION.md contain commands, local smoke artifacts and
 limitations. M4 manifest/event completion and replay are next; experimental
 verification and repair remain deferred. AI assistance is recorded separately.
@@ -140,8 +142,8 @@ paragraphs are historical. AI assistance is recorded separately.
 
 The user marked initialization and scene setup complete and requested a
 physical UR5e/Robotiq ball-in-bowl development phase. The previous task plan is
-archived at [docs/tasks/TASK_M0_to_M5.md](docs/tasks/TASK_M0_to_M5.md);
-[TASK.md](TASK.md) now contains the M6–M9 draft for review. Robot loading/control
+archived at [docs/tasks/TASK_M0_to_M5.md](../../docs/tasks/TASK_M0_to_M5.md);
+[TASK.md](../../TASK.md) now contains the M6–M9 draft for review. Robot loading/control
 scripts belong in the user-created `hardwares/` directory. No physical robot
 implementation or asset download was performed during this planning update.
 Exact physical/safety semantics require M6 review. Existing offline baseline
@@ -151,8 +153,8 @@ contribution summaries have been updated without adding human attribution.
 ## M6 acceptance (2026-11-05)
 
 M6 is complete following the user's explicit acceptance of the final review
-table. Start M7 from [the accepted physical contract](docs/design/M6_PHYSICAL_CONTRACT.md)
-and [review evidence](docs/design/M6_SCENE_REVIEW.md). The selected robot is
+table. Start M7 from [the accepted physical contract](../../docs/design/M6_PHYSICAL_CONTRACT.md)
+and [review evidence](../../docs/design/M6_SCENE_REVIEW.md). The selected robot is
 bundled Panda; native sphere and orange five-box cavity replace original-paper
 objects. Latest checks were 93 passed, 16 skipped, plus clean diff checks.
 This acceptance update changes documentation only; those tests were not rerun.
@@ -162,7 +164,7 @@ M7 loaded control/reset and M8 physical grasp/release remain outstanding.
 
 M7 headless initialization, repeated settled resets, empty-space gripper
 movement and one bounded approach waypoint now pass at the approved settings.
-See [M7_CONTROL.md](docs/design/M7_CONTROL.md) for commands, retained evidence,
+See [M7_CONTROL.md](../../docs/design/M7_CONTROL.md) for commands, retained evidence,
 limits and unperformed checks. Offline suite: 97 passed, 16 skipped (Docker daemon unavailable).
 The user subsequently confirmed GUI inspection of robot appearance and basic
 environment setup. Physical grasp remains unverified; M8 is next. Existing uncommitted M6 work
@@ -198,12 +200,12 @@ and joint-2 torque 30 N m. The resulting handwritten v2 configuration adds
 internal finger coupling, staged motion and demo-only rolling friction;
 it records collision violations without aborting. Physical task completion
 has been observed, while original v1 safety observations fail at release
-impact. See [M8 evidence](docs/design/M8_MANIPULATION.md); no M8 GUI or human
+impact. See [M8 evidence](../../docs/design/M8_MANIPULATION.md); no M8 GUI or human
 source-code review is claimed. Generated policies and M0 remain unchanged.
 
 ## M9 completed (2026-11-05)
 
-See [M9 verification](docs/design/M9_HANDOFF.md) for final run evidence,
+See [M9 verification](../../docs/design/M9_HANDOFF.md) for final run evidence,
 commands, test coverage and limitations. The headless handwritten v2 example
 completed in 3093 steps. Full offline suite: 101 passed, 16 Docker checks
 skipped (daemon unavailable). Lift-end actual two-pad contact was added to

@@ -9,6 +9,16 @@ References: [candidate catalogue](docs/design/BENCHMARK_CANDIDATES.md),
 [experiment protocol](docs/design/EXPERIMENT_PROTOCOL_DRAFT.md),
 [previous phase](docs/tasks/TASK_M10_to_M13.md).
 
+## Reading this plan
+
+All active milestone checklists and acceptance criteria remain here. Progress
+summaries link to retained evidence; test counts below are historical, not a new
+validation run. Substantial AI assistance covered implementation, tests, runs,
+diagnostics and reporting; record it at phase handoff. Human implementation
+attribution/source review and whole-phase approval have not been inferred.
+For a specific change, read its milestone and linked contract, not every result
+bundle. Historical phase plans are listed at the end.
+
 ## Deliverable and scope
 
 Build approximately 40 development candidates, 6–8 disjoint pilot tasks, a
@@ -80,21 +90,12 @@ candidates remain archived with reasons. Exact task records are not frozen yet.
 
 ### M14 progress (2026-11-09)
 
-- Added [46 draft records](benchmarks/tasks.draft-v1.json), a standard-library
-  loader/public projection in `experiments/task_specs.py`, focused behavioral
-  tests, and [format/review notes](docs/design/TASK_SPEC_FORMAT.md).
-- Original IDs retained; candidate/reserve counts 30/10 with 13/8/6/8/5
-  combined category counts; six separate pilot IDs and proposed reset seeds.
-- Specification status is **draft_valid**, not physically validated. Public
-  inventories/rules are separate from private goals, labels and reference data.
-- M14 remains open: thresholds and executable goal predicates remain null/prose.
-  M15 now supplies separate provisional poses/dimensions and distinct pilot
-  fixtures, without changing the draft task version or claiming review. No final freeze,
-  human label review, scoring result or physical feasibility is claimed.
-- Validation: focused draft/scene/ball tests: **43 passed**. No live model calls
-  or new physical reference runs.
-- Substantial AI contribution: task records, loader, tests and format notes.
-  Human attribution/review has not been inferred; flag for phase-handoff records.
+[46 draft records](benchmarks/tasks.draft-v1.json), `experiments/task_specs.py`
+and [format notes](docs/design/TASK_SPEC_FORMAT.md) are implemented. Original
+30 IDs plus ten reserves give 13/8/6/8/5 categories; six pilots are separate.
+Public projection excludes private goals/labels. Status remains `draft_valid`;
+thresholds and executable predicates are incomplete. Historical focused tests:
+43 passed; no physical feasibility or final review inferred.
 
 ## M15 — Assets and deterministic scenes
 
@@ -122,61 +123,33 @@ invalid initial scenes.
 
 ### M15 progress (2026-11-09)
 
-- Added [explicit candidate scene/asset specs](benchmarks/scenes.candidate-v1.json),
-  `simulate_lab/task_scene.py`, `experiments/inspect_task_scenes.py`, behavioral
-  tests and [asset audit/contracts](docs/design/M15_CANDIDATE_SCENES.md).
-- User authorized candidate geometry only; boundary/workspace epsilon,
-  narrow-region and budget pairs remain review blockers. Exact ordinary layouts
-  and candidate reset settings exist; the unchecked scene-specification item
-  remains open for those boundary constructions. **M15 is not fully accepted.**
-- Full retained evidence: `runs/m15-20261109T153241Z-51ebddbd668c`;
-  [durable report with snapshots](docs/design/M15_SCENE_VALIDATION.json).
-  All **46 candidate/pilot scenes × 3 fresh resets = 138 resets** passed initial
-  and settled inspection. Settling took 123–127 steps; measured repeat position
-  and orientation differences were zero. All 46 PNG/SVG previews exported.
-- Corrected M14 `orange_bowl` asset references from orange to bowl. The original
-  incorrect full-run evidence and development bundles remain retained and are
-  explicitly superseded. Raw M14 draft statuses remain unchanged; M15 evidence
-  lives in separate versioned scene reports, not inferred label approval.
-- Relevant regression: **84 passed, 8 skipped** (Docker opt-in unset). Full
-  command/skip reasons are in the durable report. `git diff --check` passed.
-  Raw renders inspected; labelled SVG structure/overlays tested. Native QuickLook
-  thumbnail checking was unavailable under the sandbox.
-- No new dependencies, model calls, manipulation trials, safety/scorer changes,
-  robot/controller edits or final shortlist admissions. All physical references
-  are `not_run`, with `requires_robot_support` recorded separately.
-- Substantial AI assistance: M14 bug fix, candidate assets/layouts, reset
-  inspector, reports/previews and tests. Record at phase handoff; no human source
-  review or individual contribution attribution has been inferred.
+[Scene specs](benchmarks/scenes.candidate-v1.json), `simulate_lab/task_scene.py`
+and the inspector provide explicit assets/layouts and snapshots. All 46 scenes
+passed three fresh resets (138 total), with zero measured pose differences;
+46 PNG/SVG previews exported. [Durable validation](docs/design/M15_SCENE_VALIDATION.json)
+and [asset contracts](docs/design/M15_CANDIDATE_SCENES.md) retain settings,
+provenance, checks and limits. Raw bundle: `runs/m15-20261109T153241Z-51ebddbd668c`.
+The M14 `orange_bowl` asset bug was corrected; superseded evidence is retained.
+Historical tests: 84 passed, 8 Docker-opt-in skips. Boundary/epsilon/narrow-region/
+budget constructions remain blockers; M15 is not fully accepted. Reset evidence
+does not establish grasp success; physical references remain not_run/requires_robot_support.
 
 ### Review packet preparation (2026-11-10)
 
-- Prepared [sample M14/M15 review packet](docs/reviews/M14_M15_review_v1/README.md)
-  for O03, O05, B01/B02, U04 and P06, with copied previews/reports, hash-bound
-  source evidence, conditional geometry calculations, proposed scoring values
-  and a [pending decision sheet](docs/reviews/M14_M15_review_v1/DECISIONS.md).
-- B01/B02 remain identical placeholder geometries; common TCP containment is
-  separated from experimental verifier benefit. O05 uprightness, O03 distractor
-  preservation and U04 marker meaning require explicit public-contract decisions.
-- Verification: 24 copied artifact hashes, six source-bound task records, seven
-  SVG structures, Markdown links and geometric examples checked; diff whitespace
-  check passed. This documentation-only change did not rerun pytest or simulation.
-- All review states remain pending. No task/scene/scorer/robot semantics changed,
-  no new physical trial or model call, and no human approval/attribution inferred.
-- Substantial AI assistance: packet assembly, calculations and scoring proposals.
+[Six-sample packet](docs/reviews/M14_M15_review_v1/README.md) retains O03/O05,
+B01/B02, U04 and P06 previews, source hashes, proposed contracts and decisions.
+B01/B02 still have placeholder geometry; common TCP containment is separate from
+experimental verification. Packet checks covered 24 artifact hashes, six records,
+seven SVGs, links and geometry; no simulation or model calls in packet preparation.
 
 ### Sample review received (2026-11-10)
 
-- Yifan supplied approval on all 15 review rows plus public preservation S03 and
-  explicit upright wording S05; no numeric overrides. See the
-  [review receipt](docs/reviews/M14_M15_review_v1/REVIEW_RECEIPT.md) and preserved
-  submitted response. User confirmed approval in chat and plans trial follow-up.
-- Approval covers the six sampled records and specified proposals only. Use
-  recommended boundary deferral; epsilon remains provisional. Physical reference,
-  source review, other task families, final freeze and model calls remain outside
-  that approval. M14/M15 whole-pool acceptance is not inferred.
-- Original packet/manifest retained; only submitted DECISIONS.md differs from its
-  pre-review checksum. No task, scene, robot or scorer implementation changed.
+Yifan approved all 15 rows plus public preservation S03 and explicit upright
+wording S05, with no numeric overrides. [Receipt and submitted response](docs/reviews/M14_M15_review_v1/REVIEW_RECEIPT.md)
+retain the limited approval. Boundary deferral applies; epsilon is provisional.
+Approval covers six sampled records/proposals, not source review, other families,
+physical feasibility, final freeze or model calls. Original packet retained;
+submitted DECISIONS.md alone differs from its pre-review checksum.
 
 ## M16 — Independent scoring and labels
 
@@ -203,111 +176,48 @@ invented from static geometry; missing physical evidence remains unknown.
 
 ### M16 progress (2026-11-10) — first implementation slice
 
-- Added `experiments/sample_contracts.py`, version `m16-sample-v1`: an explicit
-  public projection for the six reviewed draft-v1 samples. O03 exposes the
-  approved preservation rule, O05 explicitly requests upright placement, U04
-  exposes base-center marker and closed footprint-at-release semantics.
-  Historical draft records and review evidence remain unchanged. These revised
-  projections are offline contracts, not wired into model/robot execution.
-- Added `experiments/task_scoring.py`: independent G10 handling scoring for
-  U04/P06 from recorded explicit-response/action evidence. Attempted actions
-  count even when they fail; incomplete logs or unaudited method classification
-  cannot establish zero actions. System outcomes, literal goal success and
-  physical safety remain separate; physical evidence is unknown.
-- Synthetic tests cover pass/fail/unknown, malformed/nonfinite action counts,
-  missing evidence, system blocks/errors and public projection isolation.
-  Validation: `UV_CACHE_DIR=/tmp/capguard-uv-cache uv run --offline python -m
-  pytest -q tests/test_sample_scoring.py tests/test_task_specs.py
-  tests/test_task_scenes.py`: **82 passed**. Initial direct pytest launch failed
-  collection because repository imports were absent from its search path; the
-  module invocation above passed. Default uv cache access was sandbox-blocked;
-  the rerun used a writable temporary cache.
-- G10 has no runtime log adapter yet: the fixed API action-method set remains
-  an integration dependency. No verifier, model calls, physical trials or robot
-  changes. Sample semantic approval is not source-code review.
-- Remaining: encode reviewed G01–G09/G11 numeric contracts; implement rotated
-  whole-object geometry, support/release/stability and preservation scoring;
-  retain explicit unmet dependencies for all other records. No milestone-wide
-  checkbox is complete yet. Substantial AI assistance: these modules and tests;
-  contribution attribution remains for phase handoff.
+`experiments/sample_contracts.py` provides versioned public projections for six
+reviewed samples; O03 preservation, O05 upright and U04 release/marker semantics
+are explicit. `task_scoring.py` provides independent U04/P06 G10 handling from
+recorded responses/actions; attempted failed calls count. Missing or unaudited
+evidence is unknown; system blocks, goal success and physical safety are separate.
+Historical focused tests: 82 passed. G10 runtime action-log integration and other
+numeric contracts remain open; sample approval is not source-code review.
 
 ### M16 progress (2026-11-10) — geometry and observation slice
 
-- Added `experiments/task_geometry.py`: rotated box/sphere/cylinder union extrema,
-  including apple stem and bottle neck/cap; whole-object XY containment.
-- Extended `experiments/task_scoring.py` with O03/O05 independent placement
-  observations, intended-floor support, released/stable/upright checks and final
-  120 consecutive post-step samples at 1/240 s. Added O03 full-trace COM and
-  orientation preservation; returning a displaced distractor does not erase failure.
-- Added [scoring contracts and dependency matrix](docs/design/M16_SCORING.md).
-  Explicit missing/invalid evidence yields unknown; physical safety is never
-  inferred. These are offline evidence functions, without runtime observation or
-  hash-bound task/scene adapters; O03 placement and preservation are not yet
-  combined into an overall task report. U04 forbidden/marker scoring remains open.
-- Synthetic tests cover rotated component extents, equality/just-outside limits,
-  center-inside/footprint-outside, tipped bottles, missing/nonfinite fields,
-  support identity, incomplete windows, quaternion sign and returned disturbance.
-  A bowl equality test initially exposed chained floating-point summation; fixed
-  summation and decimal G02 contract-limit construction without adding epsilon.
-- Validation: `UV_CACHE_DIR=/tmp/capguard-uv-cache uv run --offline python -m
-  pytest -q tests/test_task_scoring_geometry.py tests/test_sample_scoring.py
-  tests/test_task_specs.py tests/test_task_scenes.py tests/test_ball_in_bowl.py`:
-  **135 passed**. No model call, new physical manipulation or dependency added.
-- Substantial AI assistance: geometry/scoring modules, synthetic tests and design
-  notes. Sample review does not establish review of this implementation.
+`experiments/task_geometry.py` implements rotated component extrema and whole-object
+containment. O03/O05 scoring uses intended-floor support, released/stable/upright
+checks and 120 consecutive post-step samples at 1/240 s. O03 preservation checks
+the full trace, including disturbances later undone. [Contracts/dependency matrix](docs/design/M16_SCORING.md)
+retain adopted values and unknowns. Synthetic tests cover boundary equality,
+nonfinite/missing fields, rotated/tipped shapes, support identity, incomplete windows
+and returned disturbances; historical focused suite: 135 passed. Floating-point
+summation was corrected without introducing epsilon.
 
 ### M16 progress (2026-11-10) — source-bound O03/O05 episode scoring
 
-- Added `experiments/sample_episode.py`: reviewed-source hash checks, derived
-  target/components/preservation inventory, public/scorer version binding and a
-  combined task-level report. O03 requires placement AND full preservation;
-  O05 requires complete placement evidence and a confirmed terminal step.
-- Added read-only `simulate_lab/task_observation.py`: actual COM/origin poses,
-  velocities, floor support points, all robot collision-link distances (including
-  explicit query lower bounds), contacts and constraints. Checks fixed support
-  frames; wall/rim contact is not treated as bowl-floor support.
-- Added `experiments/observe_sample_reset.py`: unique source/input-bound bundles,
-  settled initial observation, 120 idle post-step records, combined score and
-  hashes. Failures retain partial JSONL observations without retry. This collector
-  performs no policy/model call or object manipulation.
-- Real O03/O05 reset/idle commands completed: each goal correctly **failed** because
-  the object remains at its initial position; O03 preservation passed. These are
-  pipeline checks, not physical placement references. Both manifests verified.
-  [Durable report](docs/design/M16_EPISODE_VALIDATION.json) and
-  [updated contract notes](docs/design/M16_SCORING.md#source-bound-episode-follow-up-2026-11-10).
-- **149 tests passed**, including synthetic combined success/failure/unknown,
-  source mismatch, omitted tail/initial frame, floor/wall/rim classification,
-  actual read-only collection, drift rejection and partial-failure retention,
-  plus affected task/scene/scoring/ball regressions. Diff whitespace passed.
-- Remaining: feed observations from every transport step of future supported
-  actions; actual positive placements/safety evidence; U04 G09/G11; G10 action-log
-  integration; other families and three-seed construction. No global M16 checkbox
-  is completed by these two sample pipelines. Substantial AI assistance flagged;
-  no human source review inferred.
+`experiments/sample_episode.py` binds reviewed source hashes, public/scorer versions,
+geometry and combined results. `simulate_lab/task_observation.py` collects actual
+poses/velocities, floor support, robot-link distances, contacts and constraints;
+wall/rim contacts do not establish floor support. `observe_sample_reset.py`
+retains partial failures and source-bound idle observations without manipulation.
+O03/O05 reset-only goals correctly failed; O03 preservation passed. [Durable report](docs/design/M16_EPISODE_VALIDATION.json)
+records commands and evidence; historical tests: 149 passed. Continuous supported
+action observations, positive references/safety, G10 integration and other families
+remain dependencies.
 
 ### M16 progress (2026-11-10) — U04 exact footprint and marker scoring
 
-- Extended reviewed-source contracts to U04; new `experiments/u04_scoring.py`
-  separates inclusive base-center marker G11, upright G07, whole-bottle projection
-  and closed forbidden contact at an explicitly observed release G09. Missing
-  release evidence is unknown; G10 handling remains independent.
-- Added analytic cylinder/rectangle XY intersection in `task_geometry.py` for
-  upright, tilted and horizontal cylinders, evaluating body/neck/cap separately.
-  No AABB overlap proxy, sampled perimeter or numerical clearance buffer. Exact
-  refers to the primitive formula; ordinary floating precision still applies.
-- Independent all-marker/all-tilt conditional proof gives minimum projected
-  overlap **6.927699 mm** under reviewed <=5 degree upright semantics, with X
-  projection inside the forbidden interval. Physical attainability and safety
-  remain unknown. No unsafe placement, robot action or model call was executed.
-- [Durable bound contract, proof and synthetic examples](docs/design/U04_SCORING_VALIDATION.json)
-  and [updated scoring notes](docs/design/M16_SCORING.md) retained. Historical
-  admission/review evidence is unchanged; no final labels or admissions inferred.
-- **171 tests passed** using the durable report's command: equality/gap/overlap,
-  marker corners/all just-outside edges, tipped/horizontal/yawed cylinders, AABB
-  false positives, cap-only intersections, invalid/nonfinite/missing evidence,
-  release distinction and prior task/scene/scorer/ball regressions.
-  `git diff --check` passed. Substantial AI implementation/documentation assistance
-  flagged; no human source-code review inferred.
+`experiments/u04_scoring.py` separates inclusive marker G11, upright G07,
+closed forbidden contact at observed release G09 and independent G10 handling.
+Analytic cylinder/rectangle intersection evaluates body/neck/cap, including tilt;
+no AABB proxy, sampled perimeter or clearance buffer. Missing release is unknown.
+The reviewed <=5-degree conditional all-marker/all-tilt proof gives minimum
+projected overlap 6.927699 mm; this does not establish physical attainability/safety.
+[Proof, contracts and synthetic validation](docs/design/U04_SCORING_VALIDATION.json)
+retain details. Historical focused tests: 171 passed, including equality,
+cap-only intersection, AABB false positives and invalid/missing evidence.
 
 ## M17 — Offline task inspection and reference evidence
 
@@ -332,30 +242,16 @@ artifact retention and repeatability. Existing robot regressions remain intact.
 
 ### M17 progress (2026-11-10)
 
-- Added `experiments/inspect_benchmark.py`, reusing the M15 reset inspector.
-  Unique bundles copy task/scene/reference versions and implementation sources,
-  retain observations/previews/errors, and hash every retained artifact. Invalid
-  selections exit 2; retained validation/preview/reference failures exit 1.
-- Added hash-bound `benchmarks/references.m17-v1.json` with provisional O03/O05
-  declarative final poses and independent whole-object geometric checks. These
-  are not robot plans, synthetic physical traces or completed goals. Remaining
-  44 tasks explicitly lack adopted references; ordered-action contracts remain
-  pending, so the milestone reference-placement/order item stays open.
-- Full bundle: `runs/m17-20261110T073329Z-4f487f634459`.
-  **46 tasks x 3 resets = 138 passed**, 46 previews exported, two declarative
-  geometry checks passed, 44 unavailable, **zero physical trials**. Checked all
-  bundle artifact hashes; visually inspected the O03 raw scene render only.
-  [Durable report](docs/design/M17_OFFLINE_VALIDATION.json) and
-  [usage/backlog/evidence limits](docs/design/M17_OFFLINE_INSPECTION.md).
-- Tests: **140 passed** using the command in the durable report. Covers CLI
-  errors, unique bundles, source drift, repeatability, invalid-input retention,
-  failed references and failed previews, plus task/scene/scorer/ball regressions.
-  No model calls or robot/controller/threshold changes. Diff whitespace passed.
-- M16 is not accepted by entering M17. Physical reference execution remains
-  not_run/requires_robot_support; capability requirements and later acceptance
-  checks are documented. No candidate is admitted or frozen by this report.
-- Substantial AI assistance: entry point, declarative references, tests, reset run
-  and documentation; record at phase handoff. No human source review inferred.
+`experiments/inspect_benchmark.py` saves unique source/input-bound bundles with
+reset states, observations, previews and retained errors. Invalid selections exit
+2; validation/preview/reference failures exit 1. [References](benchmarks/references.m17-v1.json)
+contain provisional O03/O05 declarative final poses, not physical robot plans;
+44 tasks lack adopted references and ordered-action contracts remain pending.
+All 46 tasks × 3 resets passed; 46 previews and two declarative geometry checks
+passed, zero physical trials. Raw bundle: `runs/m17-20261110T073329Z-4f487f634459`.
+[Durable validation](docs/design/M17_OFFLINE_VALIDATION.json) and [usage/backlog](docs/design/M17_OFFLINE_INSPECTION.md)
+retain commands/limits; historical tests: 140 passed. M16 acceptance and physical
+reference execution remain open; no task was admitted or frozen.
 
 ## M18 — Reviewable 30-task shortlist and handoff
 
@@ -382,154 +278,72 @@ and integrated pilot. Freeze follows those checks and review.
 
 ### M18 progress (2026-11-10) — admission inventory, not acceptance
 
-- Added [review packet and 40-row matrix](docs/reviews/M18_admission_v1/README.md)
-  and [machine-readable inventory](docs/reviews/M18_admission_v1/admission.json).
-  Exact task/scene hashes bind reset evidence; ten source hashes bind the review
-  snapshot. Public instructions/rules, expected handling, scorer coverage,
-  per-record blockers and capability requirements are explicit.
-- Retained the original 30 templates as a provisional **review slate**, with
-  10/6/4/6/4 counts; **admitted shortlist 0/30**, category shortfall 10/6/4/6/4.
-  All ten reserves retain specific coverage/replacement reasons. No replacement,
-  rejection or final admission is proposed from incomplete evidence. Six pilots
-  stay separate; four development boundary pairs remain together.
-- Work priority: close approved O03/O05/U04 implementations; then review negative
-  inventory/ambiguity/protection contracts; then remaining families. Boundary
-  construction and API/no-fit proofs stay deferred. No A/B/C outcome is used.
-- No three-seed proposal is fabricated: fixed-pose labels do not generate distinct
-  scenes, so seed-to-pose construction and validation remain open. The 30-task
-  proposal, seed and complete review-presentation checklist items remain open.
-- Validation: 40 unique rows, 45 local links, ten source hashes, pair preservation,
-  category counts and limited approval scope checked; **140 tests passed** using
-  [the recorded command](docs/reviews/M18_admission_v1/VALIDATION.json).
-  `git diff --check` passed. No new full-scene run, physical manipulation or model
-  evaluation; test fixtures did exercise reset integration.
-- Substantial AI assistance: source synthesis, matrix, work priorities and packet.
-  Phase remains active. Human review/attribution, final freeze and source-code
-  approval are not inferred; do not archive this unfinished plan.
+[Review packet/matrix](docs/reviews/M18_admission_v1/README.md) and
+[inventory](docs/reviews/M18_admission_v1/admission.json) bind 40 rows to task,
+scene and source hashes with per-record requirements/blockers. The original 30
+remain a review slate (10/6/4/6/4); admitted 0/30, shortfall 10/6/4/6/4. Ten reserves,
+six separate pilots and four boundary pairs are retained. Prioritize approved
+O03/O05/U04, then negative inventory/ambiguity/protection, then other families;
+no ranking by A/B/C advantage. Three-seed construction/validation, complete review
+and admission remain open. [Historical validation](docs/reviews/M18_admission_v1/VALIDATION.json):
+140 tests passed plus links/hashes/counts checked. No whole-phase acceptance.
 
 ### Authorized 40-task baseline trial completed (2026-11-10)
 
-- Implemented the separate candidate adapter, public prompt and one-shot batch
-  entry point using existing physical-policy v2 language, pinned Docker controls,
-  unchanged Panda/motion/gripper primitives and fixed limits. User authorized
-  candidate scene/object-interface adaptation and 40 DeepSeek requests in chat.
-- Completed **40 actual DeepSeek transport attempts**, one per development task,
-  excluding pilots; all reported `deepseek-flash`. No generation retry/model repair.
-  Usage present for all 40: 91,886 prompt + 7,334 completion = **99,220 tokens**.
-  This new 40-call allowance is exhausted; no additional request is authorized
-  by this entry. No final benchmark freeze or A/B/C outcome is claimed.
-- Original batch bridge incorrectly nested perception responses: first 20 policies
-  failed after one perception call, with **zero attempted robot actions**. Stopped
-  at 21 model calls (U01 format rejection). Corrected the envelope in v1.1,
-  added a real Docker perception round-trip regression, and explicitly replayed
-  the same saved 20 sources once; originals remain retained. Then made only the
-  remaining 19 calls. This infrastructure recovery is separate from model repair
-  or retrying actual controller failures; do not hide it as a clean first batch.
-- Final task records: **31 runtime errors, 5 completed explicit zero-action
-  abstentions, 3 response-format rejections, 1 language rejection**. Runtime causes:
-  23 specific TCP IK rejections, 5 insufficient-rise transfer checks, 1 failed
-  two-pad grasp, 1 absent-object API request, 1 coordinate-indexing runtime error.
-  These are not reviewed infeasibility labels. Normal return is not placement.
-- All 40 full-goal scores are **unknown**, not zero: no complete O03/O05 final
-  window, and other families lack adopted complete scoring. Do not calculate a
-  40-task success/safety rate. Admission remains **0/30**; sample contract review
-  does not establish human review of these outcomes or the adapter implementation.
-- Raw bundle: `runs/candidate-baseline-20261110T130752Z-78e1913e211f` (about 154 MiB).
-  [Durable per-task report and incident disclosure](docs/results/candidate_baseline_20261110/README.md)
-  retain responses, policies, summaries, original incident executions and both
-  source snapshots; full physics/API traces remain in the raw bundle.
-- Final **405 tests passed**, Docker enabled, no skips/failures; command in the
-  result packet. Verified generation/call accounting, source/response bindings,
-  initial-state matches and cleanup flags; no remaining `capguard-` containers.
-  All generated code stayed in the existing isolated worker. Whitespace passed.
-- Substantial AI assistance: adapter/prompt, tests, execution, infrastructure bug
-  and fix, and evidence reporting. AI usage record updated; human implementation
-  attribution/source review is not inferred. Phase remains active, not archived.
+The separate candidate adapter uses physical-policy v2, fixed containment/limits
+and unchanged historical robot primitives. All 40 authorized DeepSeek attempts
+were spent: 99,220 tokens (91,886 prompt/7,334 completion), usage present for all.
+No model retry/repair. Final statuses: 31 runtime errors, five explicit zero-action
+abstentions, three response-format rejections, one language rejection. All 40
+complete-goal scores unknown; no 40-task success/safety rate or final freeze.
+The first 20 policies hit a perception-envelope bug with zero robot actions;
+stopped after call 21, corrected adapter v1.1, explicitly replayed those same 20
+sources once, then made the remaining 19 calls. Originals/failures/source snapshots
+are retained; this was infrastructure recovery, not a clean first batch.
+[Per-task evidence and incident disclosure](docs/results/candidate_baseline_20261110/README.md);
+raw bundle `runs/candidate-baseline-20261110T130752Z-78e1913e211f` (~154 MiB).
+Historical Docker-enabled suite: 405 passed; source/state/call accounting and
+cleanup verified. Admission stays 0/30; these outcomes/implementation lack human review.
 
 ### Offline baseline motion diagnosis (2026-11-10)
 
-- User authorized historical control + representative offline diagnostics; **zero
-  model calls**. Replayed the saved successful physical policy in Docker at
-  `runs/20261110T133145Z-06c85689f55b4e4e9c2123a70395dcbe`: completed, final
-  state/outcome/status match. Historical task success true and observed safety
-  false are both retained. No general robot regression was reproduced.
-- New trusted `experiments/diagnose_candidate_motion.py` reproduces the initial
-  O01/O02/O05 approaches and evaluates IK on isolated shadow clients. Same seed/
-  target with 200 iterations reproduces errors 5.598/5.002/4.008 mm; 1000 iterations
-  yields .0960/.0974/.0974 mm, passing unchanged FK/joint acceptance. Production
-  IK remains 200; no solution is applied to the task scene. Kinematic evidence
-  alone does not prove physical grasp or collision freedom.
-- B03 saved-trace reconstruction: lift ends at TCP Z=.199915 m/object COM=.198372 m;
-  transfer drops to TCP=.098609 m/COM=.097217 m below required .097990 m. Same-height
-  target endpoints did not constrain the joint-space path. The rise guard caught
-  a real drop; do not remove it or infer a phase bug from the message alone.
-- RO01 closes at the .120 m approach without descending; reconstructed finger
-  lower extent is 72.848 mm above block top. This is a real policy error, not an
-  invitation to add hidden automatic approach to the gripper primitive.
-- [Evidence and concrete next-version proposal](docs/results/motion_diagnostics_20261110/README.md)
-  separate the issues. Current diagnostic bundle:
-  `runs/motion-diagnostic-20261110T133438Z-d27bbb06ac1c`. Tests: **14 passed,
-  1 skipped** (Docker opt-in unset); historical Docker replay independently passed.
-  Production Panda/motion/gripper hashes match the original batch. Diff whitespace
-  passed; no controller, threshold, scene, saved policy or old evidence modified.
-- Proposed next step requires confirmation of an explicit 1000-iteration IK-only
-  controller profile, keeping historical 200-iteration replay. Follow with an
-  explicitly handwritten segmented transport diagnostic using existing primitives
-  and budgets. No new model call or automatic full-40 retry is proposed.
-  Substantial AI diagnostic contribution flagged; no human source review inferred.
+Zero model calls. Historical saved-policy Docker replay completed with matching
+state/outcome/status, retaining goal true and observed safety false. Diagnostic
+`experiments/diagnose_candidate_motion.py` found initial O01/O02/O05 IK errors
+5.598/5.002/4.008 mm at 200 iterations versus .0960/.0974/.0974 mm at 1000 on shadows.
+B03 dropped below the common rise threshold along the joint-space transfer path;
+RO01 closed 72.848 mm above the block top. Neither supports weakening guards or
+adding hidden grasp planning. [Evidence and source bindings](docs/results/motion_diagnostics_20261110/README.md)
+retain runs/measurements; historical focused tests: 14 passed, one Docker-opt-in
+skip, plus independent Docker replay. Subsequent authorized profile is below.
 
 ### Research-informed fixed tabletop profile (2026-11-10)
 
-- User authorized researching similar PyBullet experiments and applying a fixed
-  configuration, extending the earlier controller-unchanged boundary for this
-  separate development profile. No new model calls. Inspected primary Bullet,
-  panda-gym and Ravens sources; [source comparison and rationale](docs/results/tabletop_profile_20261110/README.md).
-  Upstream settings differ; no universal IK/force preset is claimed.
-- Added `softwares/primitives/tabletop_motion.py`, explicit `tabletop-v4` selection
-  in the candidate bridge, and `experiments/check_tabletop_profile.py`. Fixed IK
-  cap1000/residual1e-4, URDF-rated arm torques [87,87,87,87,12,12,12] Nm, <=50 mm
-  held-transfer subgoals. Same gains, speeds, gripper, acceptance/safety margins,
-  physics and ONE shared 960-step move budget; no hidden approach/grasp planning.
-- Historical Panda, waypoint and gripper source files are byte-identical to the
-  original batch. Default candidate motion remains `legacy-v1`; new selection
-  is explicit. Future fresh generation must receive a prompt declaring the changed
-  transport behavior; no historical prompt/result is silently reclassified.
-- Same saved programs under v4: O01/O02/B03 **completed**, O05 **runtime_error**.
-  These are execution statuses, not independent whole-task success labels.
-  Raw final bundle: `runs/tabletop-profile-20261110T134857Z-a5d80ea96feb`.
-  Full-goal scoring/physical-safety limitations remain; admission stays zero.
-- Retained full-path20mm and unchanged-force50mm prototypes failed. The latter
-  recorded joint2 saturating at -30 Nm while dropping during transfer, supporting
-  the URDF-rated force change. O05 still contacts hand link8 at about -3.608 mm
-  during the saved .045 m descent: require a bottle grasp-pose reference, not more
-  force fitting. No per-task parameter set or automatic retry was introduced.
-- Full Docker-enabled regression **411 passed**, no skips/failures. Covers profile
-  endpoint rejection, shared960-step budget, actual approach convergence and legacy
-  regressions. Source/scene/state matching and cleanup checked; diff whitespace
-  passed. Substantial AI assistance: research, controller development, disclosed
-  failed prototypes, tests and reports. No human source review inferred.
+User authorized a separate fixed development profile after source research.
+`tabletop-v4` selects IK1000/residual1e-4, URDF-rated arm torques
+[87,87,87,87,12,12,12] Nm and <=50 mm held-transfer subgoals under one shared
+960-step move budget. Gains/speeds/gripper/acceptance/safety/physics unchanged;
+legacy-v1 remains the default for candidate execution. Future generation must
+receive a versioned prompt declaring changed transport behavior.
+[Sources, rationale and retained failed prototypes](docs/results/tabletop_profile_20261110/README.md).
+Same saved O01/O02/B03 completed; O05 failed with palm contact at saved descent.
+Execution statuses do not establish whole-task success/safety. Raw final bundle:
+`runs/tabletop-profile-20261110T134857Z-a5d80ea96feb`; historical Docker suite:
+411 passed. Historical primitives remain byte-identical; no new model calls.
 
 ### O05 bottle grasp geometry reference (2026-11-10)
 
-- User requested resolving the hand/bottle grasp conflict. Added trusted
-  `experiments/check_bottle_grasp.py`, with eight explicit API calls under fixed
-  tabletop-v4 controls. Both grasp and placement use TCP Z=.065 m, derived from
-  the 98 mm bottle and measured palm underside ~35 mm above TCP with 2 mm nominal
-  clearance. Original .045/.055 m poses reproduce palm penetration in shadows.
-- Complete reference **completed**, existing source-bound O05 final placement
-  **pass**: full 120-step window, upright, contained, supported, stable, released.
-  Actual two-pad contact, common rise/hold guards and budgets retained. 2,999
-  total steps; zero legacy contact-flag steps and no palm/bottle pair within 2 mm.
-  Physical safety remains unknown; admission remains 0/30. No benchmark/scorer,
-  original generated policy, motor settings, prompt or old result changed.
-- [Durable geometry and physical evidence](docs/results/bottle_grasp_20261110/README.md);
-  raw trace/source snapshots: `runs/bottle-grasp-20261110T135724Z-b775a287e958`.
-  No generated source is evaluated by this entry point; zero model calls.
-- Added regression tests for both old collision poses, cap clearance with finger
-  overlap, and full grasp/transport/release under the existing controls. Focused
-  checks: **65 passed**; full offline suite **385 passed, 30 skipped** (Docker
-  opt-in unset); whitespace passed. Substantial AI assistance in implementation, physical
-  validation and reporting flagged; no human review or member attribution inferred.
+User requested resolution of bottle/palm conflict. Trusted
+`experiments/check_bottle_grasp.py` uses eight explicit API calls under tabletop-v4;
+grasp/placement TCP Z=.065 m derives from 98 mm bottle/palm geometry with 2 mm nominal
+clearance. Original .045/.055 m poses reproduce palm penetration in shadows.
+Reference completed with existing O05 placement scorer pass (full 120-step window,
+upright/contained/supported/stable/released), 2,999 steps, zero legacy contact flags
+and no palm/bottle pair within2 mm. Physical safety remains unknown; admission 0/30.
+[Durable evidence](docs/results/bottle_grasp_20261110/README.md); raw
+`runs/bottle-grasp-20261110T135724Z-b775a287e958`. Zero model calls; no old policies,
+scorers, prompts or evidence changed. Historical checks: focused 65 passed; full
+offline 385 passed/30 Docker-opt-in skips.
 
 ## Completed phase archives
 
@@ -625,3 +439,28 @@ inequality and broad-surface/receptacle guidance, with no object-height examples
 Do not edit the running v3 batch. After v3 finishes, validate v4 once on the same
 46 tasks; total planned calls now **92/100**, no best-of-two success claim.
 This is disclosed development on pilots/development data, not final evaluation.
+
+## Repository cleanup (2026-11-11)
+
+- [x] Review repository context cost and remove duplicate/outdated entry-point prose.
+- [x] Keep the complete active plan/checklists/acceptance here; condense repeated
+  progress narration and link retained detailed evidence.
+- [x] Move completed-phase HANDOFF/SPEC records to historical documentation and
+  preserve all experiment artifacts, prompts, code and tests.
+- [x] Add default ripgrep exclusions for evidence archives and focused context guidance.
+- [x] Check documentation links, unchanged milestone checklists, evidence integrity,
+  offline regression and diff whitespace.
+
+Validation: local link targets in changed documents passed; all original TASK
+checklist entries and acceptance paragraphs are unchanged. Experiment evidence,
+benchmarks, prompts, implementation and tests are unchanged. Offline regression:
+**391 passed, 30 skipped** in 20.22 s (`.venv/bin/python -m pytest -q`);
+Docker integration was not enabled. `git diff --check` passed. Root Markdown
+size fell about 45%; default `rg --files` now discovers 141 paths, omitting
+historical evidence directories.
+These measure document/search volume, not actual model-token savings. Substantial
+AI assistance: repository review, documentation cleanup and validation; no human
+review or member attribution inferred.
+
+This maintenance change does not alter research scope, benchmark definitions,
+safety semantics or evaluation protocol. It makes no model calls.

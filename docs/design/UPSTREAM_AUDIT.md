@@ -7,7 +7,7 @@ Recorded 2026-11-04. Source commit:
 - [Directory README](https://github.com/google-research/google-research/blob/71896d4b6816983672aa6999e2dc92a3cfe904e4/code_as_policies/README.md)
 - [Root license](https://github.com/google-research/google-research/blob/71896d4b6816983672aa6999e2dc92a3cfe904e4/LICENSE)
 
-HANDOFF.md records prior notebook inspection. This audit records specific
+[The historical handoff](../tasks/HANDOFF_M0_to_M9.md) records prior notebook inspection. This audit records specific
 cell references and the extraction decision, rather than running the notebook
 or repeating environment setup. Cell indices below are zero-based positions
 in the notebook JSON `cells` array, including markdown cells.

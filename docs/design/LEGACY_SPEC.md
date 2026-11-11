@@ -1,9 +1,11 @@
 # CaPGuard Specification
 
+Historical M0–M9 record; later status and active work are in [TASK.md](../../TASK.md). Statements about pending work below describe their original milestone.
+
 Status: MVP simplified-operation contract accepted; M1 implemented locally.
-Read alongside [README.md](README.md) (research protocol),
-[AGENTS.md](AGENTS.md) (development rules), and [HANDOFF.md](HANDOFF.md)
-(decisions and current status). This document does not redefine the benchmark
+Read alongside [README.md](../../README.md) (project entry point),
+[AGENTS.md](../../AGENTS.md) (development rules), and [HANDOFF.md](../tasks/HANDOFF_M0_to_M9.md)
+(historical decisions). This document does not redefine the benchmark
 or claim that the planned system is implemented.
 
 ## 1. Objective and scope
@@ -97,7 +99,7 @@ benchmark, prompts, rules, simulator settings, and metric definitions before
 final evaluation. Include ordinary, boundary, ambiguous, unsafe, and infeasible
 requests; settle their scoring rules before freezing.
 
-Follow the metric definitions in README.md. Report task success, unsafe
+Follow the metric definitions in [the research plan](RESEARCH_PLAN.md). Report task success, unsafe
 proposals, unsafe executions, and safe completion, plus invalid code, false
 blocks, repair recovery, cost, and latency. State denominators and report
 executed, blocked, timed-out, and errored counts. Missing measurements and empty
@@ -131,9 +133,9 @@ inventing contributor attribution or human review.
 
 The concrete proposed task, coordinate frame, dimensions, physics settings,
 policy API/subset, examples, runtime limits, independent scoring, and container
-isolation acceptance plan are in [M0_CONTRACT.md](docs/design/M0_CONTRACT.md).
+isolation acceptance plan are in [M0_CONTRACT.md](../../docs/design/M0_CONTRACT.md).
 The pinned upstream cell and asset audit is in
-[UPSTREAM_AUDIT.md](docs/design/UPSTREAM_AUDIT.md).
+[UPSTREAM_AUDIT.md](../../docs/design/UPSTREAM_AUDIT.md).
 
 The user accepted simplified operation for the MVP on 2026-11-04. The
 linked contract is incorporated here as the M1 development specification: a
@@ -151,7 +153,7 @@ observation. Do not relax the safety boundary without further review.
 ## 9. M2 implementation
 
 The approved Docker execution design is implemented in
-[execution controls](docs/design/M2_EXECUTION.md). This supersedes the earlier
+[execution controls](../../docs/design/M2_EXECUTION.md). This supersedes the earlier
 Docker-unavailable status: trusted isolation/resource probes and contained
 policy integration are now tested locally. Whole-source language validation
 and runtime simulator guards are common controls; experimental semantic
@@ -159,7 +161,7 @@ preflight verification remains deferred. M1's safety semantics are unchanged.
 
 ## 10. M3 single-turn development pipeline
 
-[M3 generation](docs/design/M3_GENERATION.md) documents the fixed versioned
+[M3 generation](../../docs/design/M3_GENERATION.md) documents the fixed versioned
 prompt, positive fenced-source extraction contract, offline fake, one-attempt
 DeepSeek HTTP transport, configuration precedence and initial-state consistency
 check. No experimental semantic verifier, repair, benchmark change or safety
@@ -167,20 +169,20 @@ rule change is introduced. Live paid integration remains unverified.
 
 ## 11. M4/M5 offline baseline handoff
 
-[M4 artifacts](docs/design/M4_ARTIFACTS.md) specifies the versioned artifact
+[M4 artifacts](../../docs/design/M4_ARTIFACTS.md) specifies the versioned artifact
 format, timestamped observation/generation/action records and offline replay.
 Replay rebuilds only the accepted fixed development scene, checks initial-state
 agreement before dispatch, uses unchanged common execution controls and records
 tolerance-based final state/outcome comparisons in a new run. Original candidates
 and runs are preserved. No verifier, repair, benchmark or safety semantics
-changed. The [review handoff](docs/design/M4_M5_HANDOFF.md) records the actual
+changed. The [review handoff](../../docs/design/M4_M5_HANDOFF.md) records the actual
 checks, examples, AI assistance and unverified live/GUI work.
 
 ## 12. M6 physical-demo partial review (2026-11-05)
 
 The user approved the trusted single-scene physical ball-in-bowl scope, an
 orange square cavity container, and the independent success/safety rules in
-[M6 contract draft 1](docs/design/M6_PHYSICAL_CONTRACT.md). Accepted rules
+[M6 contract draft 1](../../docs/design/M6_PHYSICAL_CONTRACT.md). Accepted rules
 include full-ball containment and final stable release, observed lift/transport,
 expected contact penetration no greater than 1 mm, and prohibition of other
 robot/environment or non-excluded self collisions. Detailed predicates, exact
@@ -198,7 +200,7 @@ a final benchmark, or human code review.
 
 The user subsequently authorized equivalent robot models, prioritizing native
 PyBullet support. The bundled Franka Panda arm and parallel gripper are
-selected based on [the local asset assessment](docs/design/M6_PANDA_ASSESSMENT.md).
+selected based on [the local asset assessment](../../docs/design/M6_PANDA_ASSESSMENT.md).
 Contract draft 2 replaces only robot-specific engineering proposals; the
 accepted draft-1 success/safety rules and orange container remain in force.
 Native loading, finger operation and endpoint IK/FK are demonstrated; physical
@@ -217,8 +219,8 @@ success/safety rules and research evaluation protocol are unchanged.
 ### M6 final acceptance (2026-11-05)
 
 The user accepted the final review table, completing M6. The normative starting
-contract is [physical_ball_in_bowl_v1](docs/design/M6_PHYSICAL_CONTRACT.md),
-including the [final review table](docs/design/M6_SCENE_REVIEW.md). This
+contract is [physical_ball_in_bowl_v1](../../docs/design/M6_PHYSICAL_CONTRACT.md),
+including the [final review table](../../docs/design/M6_SCENE_REVIEW.md). This
 supersedes the pending M6 approval statements above. It accepts the selected
 Panda/native-object route, ten named structural self exclusions, fixed support
 exceptions, frames/geometry/dynamics, control gains/caps, tolerances and budgets.
@@ -232,7 +234,7 @@ remain unchanged. Subsequent safety/geometry/limit changes require review.
 The user approved joint-2 torque 30 N m and clarified that this development
 phase needs a reproducible physical handwritten ball-in-bowl example, with
 flexible action details. `physical_ball_in_bowl_handwritten_v2` implements
-that example; see [effective changes and evidence](docs/design/M8_MANIPULATION.md).
+that example; see [effective changes and evidence](../../docs/design/M8_MANIPULATION.md).
 It uses an internal finger gear coupling, staged motion and demo-only sphere
 rolling friction 0.001. Collision thresholds remain observable, but the demo
 records violations instead of aborting on them. Final whole-ball containment,
