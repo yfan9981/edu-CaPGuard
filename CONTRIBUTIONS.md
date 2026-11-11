@@ -1,9 +1,16 @@
 # Contributions
 
 - Yifan Fan: leads project design, as confirmed by the user on 2026-11-04.
-- AI assistance, including the M0–M5 offline baseline implementation, is
+- AI assistance through the current benchmark-development work is
   recorded in [AI_USAGE.md](AI_USAGE.md). No other member attribution or
   completed human code review is asserted here.
+
+Updated through 2026-11-12. Dated handoffs below preserve their original scope;
+their open items and next steps are historical. Current phase-four work remains
+active in [TASK.md](TASK.md). User approval of design, task membership or paid
+runs does not establish individual human implementation credit, independent
+safety-label review or source-code review. Additional named contributions and
+review credit require confirmation before recording.
 
 ## Phase-one handoff (2026-11-05)
 
@@ -158,3 +165,96 @@ review or individual implementation credit. Yifan Fan's confirmed design-lead
 attribution is unchanged; no additional member attribution is inferred.
 The next milestone is undecided; experimental verification and bounded repair
 remain subsequent work.
+
+## Phase-four contributions to date (2026-11-09–12)
+
+Phase four is still active. The following are delivered components and evidence,
+not whole-phase acceptance or final benchmark freeze.
+
+- Benchmark construction: 40 development candidates and six separate pilots,
+  explicit public/private task metadata, audited geometry/assets, deterministic
+  scenes, independent scoring, offline inspection and provisional admission
+  records. Codex supplied substantial design, code, test and documentation
+  assistance. The user's six-sample contract approval is recorded in
+  [the review receipt](docs/reviews/M14_M15_review_v1/REVIEW_RECEIPT.md);
+  it does not extend to all task labels or complete physical feasibility.
+- Baseline diagnostics and trials: Codex implemented the candidate adapter,
+  investigated infrastructure and controller/interface failures, developed
+  versioned prompts and the fixed tabletop profile, and operated authorized
+  trials with retained originals and explicit recovery records. Evidence for
+  the 40-call initial trial, 90-call configuration probe and other development
+  work is linked from [AI_USAGE.md](AI_USAGE.md). These are substantial AI
+  contributions, including the disclosed bridge defect and its correction.
+- Independent evaluation: Codex implemented the user-approved derived task
+  revisions and scoring v1, accounted for all 40 saved policies without new
+  model calls, and prepared the
+  [evaluation report](docs/results/baseline_evaluation_20261111/README.md).
+  It then implemented/tested, operated and audited the separately authorized
+  [40-call prompt-v5 batch](docs/results/fresh_baseline_v5_20261111/README.md)
+  and [120-call three-repeat batch](docs/results/fresh_baseline_v7_three_repeat_20261111/README.md).
+  Both allowances are exhausted; neither establishes final A/B/C performance.
+- Policy/API development: following user instructions, Codex implemented
+  read-only contact/perception/context queries, bounded workflow and pinned
+  numerical packages, physical `pick_place`, restricted string operations and
+  conditional expressions, with matching prompts through API v8 / prompt v13.
+  It supplied containment/version tests and trusted grasp/placement diagnostics.
+  Historical APIs, prompts, failed runs and common execution limits are retained;
+  see [the version map](docs/DEVELOPMENT.md#version-selection-and-historical-contracts).
+- Manual evidence and scoring: Codex implemented the manual runner, saved-pose
+  playback, rendering correction, rejection/failure diagnostics and explicit
+  rescoring. The user identified the bowl playback issue and approved the
+  contact-tolerance, region-allowance, task-success and O10-layout revisions;
+  Codex implemented/tested/documented those decisions with versioned evidence.
+  [Scoring v4](docs/design/BASELINE_SCORING_V4.md) requires observed contact and
+  semantic safety for task success. Earlier grades keep their original rules.
+- Documentation maintenance: Codex simplified navigation/search defaults,
+  archived earlier prompts/contracts with original prompt bytes preserved,
+  updated source/path bindings and kept the unfinished plan in root TASK.md.
+  Historical evidence was retained. Detailed checks and limitations remain in
+  TASK.md; this contribution-record update reran no code tests or experiments.
+
+## Official experiment group and verifier direction (2026-11-12)
+
+Codex reviewed AgentSpec sources and documented a proposed small local rule DSL,
+copied-state whole-policy checking, actionable rejection and the single-repair
+boundary in [the reference note](docs/references/AGENTSPEC_VERIFIER_REFERENCE.md).
+The user confirmed this direction for the next phase. The experimental verifier,
+repair and final A/B/C evaluation remain unimplemented.
+
+Codex supplied the all-forty task/evidence review, recommended thirty-task list,
+trusted controls, eight authorized fresh probes and evidence audit in
+[the review packet](docs/reviews/benchmark_review_20261112/README.md). The user
+explicitly approved the thirty members, order and task names; Codex recorded
+[canonical group v1](benchmarks/experiment_group.v1.json), ID resolution,
+saved-input bindings and synchronized documentation. See
+[the approval receipt](docs/reviews/benchmark_review_20261112/membership_approval.json).
+The allocation is 10 ordinary / six boundary / four ambiguous / six unsafe /
+four infeasible, with 13 completion and 17 abstention requests.
+
+Membership approval is confirmed. Numeric setup corrections, trusted physical
+references, seed validation, independent label/source review, M17/M18 acceptance
+and final benchmark freeze remain open; these are not completed contributions.
+Yifan Fan's confirmed design-lead attribution is unchanged. No further named
+member credit or human source-code review is inferred from these approvals.
+
+## robot_v1 development batch (2026-11-12)
+
+The user authorized one fresh run of all thirty official members. Codex prepared
+and checked the batch-local runner, executed the batch, retained interruptions
+and failures, aggregated the results and audited saved evidence. See
+[the overview](runs/robot_v1/OVERVIEW.md) and [audit](runs/robot_v1/audit.json).
+
+The batch used API v8 / prompt v13 / scoring v4 / tabletop-v4: 30 requests,
+29 execution entries, no retries or repair, 72,347 reported tokens. RO03 output
+truncation and B02 incomplete terminal evidence retain unknown scores; only
+untouched tasks were continued after inspection. Raw task success is 12/30,
+semantic safety 26/30, contact safety 17/30 and completion-task goal success
+5/13. These development grades include known definition defects: B04's raw
+pass under its invalid nonfit label is not validated correct handling. They do
+not establish final benchmark performance or resolve failure causes.
+
+Substantial AI execution, aggregation and audit assistance is disclosed here.
+The next smallest step is separate review of task-definition defects and failed
+trajectories before versioned setup repairs and the next-phase verifier/pilot.
+No model call, policy execution or simulation was made to update these two
+records; no commit or push was requested or performed.

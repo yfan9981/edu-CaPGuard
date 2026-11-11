@@ -1,5 +1,12 @@
 # AI assistance
 
+Updated through 2026-11-12. Entries below describe assistance and evidence at
+their recorded revisions; earlier defaults, open items and call allowances are
+historical. The active phase and current acceptance gates remain in
+[TASK.md](TASK.md). Tests and experiments cited below were not rerun for this
+documentation update. Development-agent usage/cost is not measured here;
+reported DeepSeek usage belongs to the individual research runs.
+
 ## 2026-11-04 — M0 and M1
 
 Codex assisted with environment checks, the pinned upstream source/asset audit,
@@ -359,3 +366,161 @@ state and confirmed cleanup. [Evidence, limitations and complete task table](doc
 Substantial AI implementation, paid-trial operation, physical diagnosis, audit and
 reporting assistance; no member attribution, human review or final safety claims
 are inferred. Admission remains 0/30; the research phase is still active.
+
+## 2026-11-09–10 — M14–M18 benchmark construction and inspection
+
+Codex assisted with the 40-candidate/six-pilot task format and public/private
+projection, asset/geometry audit, deterministic scene construction, independent
+geometry/contact/order/preservation scoring, offline inspection and provisional
+admission inventory. It prepared the six-sample review packet and recorded the
+user's limited sample approval without extending it to all labels, physical
+feasibility or source-code review. The recorded 46-scene checks used three
+resets each; reset reproducibility is not scene-seed diversity or manipulation
+validation. See [M15 validation](docs/design/M15_SCENE_VALIDATION.json),
+[M17 inspection](docs/design/M17_OFFLINE_INSPECTION.md) and
+[the historical M18 inventory](docs/reviews/M18_admission_v1/README.md).
+
+Codex also investigated saved motion failures and developed separate prompt
+v3/v4 revisions with explicit palm geometry and no task-specific height example.
+These were development changes, not held-out evaluation. Motion evidence is in
+[the diagnostic report](docs/results/motion_diagnostics_20261110/README.md);
+prompt decisions and incomplete validation checklists remain in TASK.md. No
+unrecorded completion, call total or final admission is inferred.
+
+## 2026-11-11 — Independent evaluation and authorized fresh batches
+
+Following user approval of the scoring contract and nine task revisions, Codex
+implemented versioned evaluation inputs, goal/refusal/semantic/contact scoring,
+compressed evidence and independent rescoring. It accounted for all 40 saved
+policies without new model calls: 35 executed once, five format rejections did
+not execute. Historical full Docker regression: 458 passed. This engineering
+check uses old model inputs and is not fresh model performance; see
+[the evaluation report](docs/results/baseline_evaluation_20261111/README.md).
+
+Codex then implemented/tested and operated two separately authorized fresh
+development trials, auditing prompts, sources, initial-state pairing, cleanup,
+usage and scores, and preparing per-task reports:
+
+- [Prompt v5 batch](docs/results/fresh_baseline_v5_20261111/README.md):
+  40 DeepSeek requests, 95,089 reported tokens, 20/40 handling passes under
+  scoring v1; no retries or repairs. The earlier approval-service failure sent
+  no requests. A requested full Docker regression was canceled without a result;
+  the report records the focused checks actually completed.
+- [API v4 / prompt v7 three-repeat batch](docs/results/fresh_baseline_v7_three_repeat_20261111/README.md):
+  120 requests, 357,071 reported tokens, 108 simulator episodes. The report's
+  handling classification is 63 pass / 57 fail; the adopted scorer retains
+  63 pass / 54 fail / three unknown. One failed stdin launcher was recovered
+  explicitly using its saved policy without another model request; original
+  failure evidence and the mid-batch artifact-helper refactor are disclosed.
+
+Both allocations are exhausted. The batches used scoring v1, not today's v4;
+their rates are not directly comparable with robot_v1. Neither trial implements
+experimental verification/repair or establishes final benchmark validity.
+
+## 2026-11-11 — Versioned policy capabilities and physical diagnostics
+
+At user direction, Codex supplied substantial implementation, documentation and
+test assistance for read-only contact queries, bounded workflow and the pinned
+NumPy/pandas/Shapely worker (API v4 / prompt v7), query-grounded perception and
+public context (v5/v8), physical `pick_place` composition (v6/v9), restricted
+string operations (v7/v10–11), and conditional expressions (v8/v12). Prompt v13
+clarifies qualified object names while preserving requested attributes and
+ambiguity handling. Historical selections, common containment and hard budgets
+remain explicit. Contracts are indexed in [the development guide](docs/DEVELOPMENT.md).
+
+The initial package-image digest error was corrected as a setup defect, not
+model evidence. The recorded API-v4 full Docker suite passed 500 tests; later
+extensions have their own focused checks in TASK.md, including 123 Docker tests
+for manipulation compatibility and 45 for conditional/manual/workflow/string
+coverage. These are different revision checks, not one current full-suite run.
+
+Codex reproduced unsuitable ball/apple grasp heights using trusted controls,
+implemented geometry-aware physical composition and retained failed diagnostics.
+O01/O02 trusted API-v6 controls passed the then-selected v2 scores; O06 controls
+support a height-dependent grasp-loss explanation but do not validate its whole
+task. See [API v6](docs/design/archived/MANIPULATION_API_V6.md) and
+[the O06 diagnostic record](TASK.md#o06-manual-grasp-loss-diagnosis-2026-11-11). Controller, task,
+interface and policy causes remain distinguished; these controls are not LLM
+success-rate measurements.
+
+## 2026-11-11 — Manual tooling, scoring revisions and evidence maintenance
+
+Codex implemented the one-request manual entry point, rejection diagnostics,
+recorded-pose rendering and saved-prompt playback headers. It corrected an
+asset-origin/COM rendering error after user observation and retained superseded
+playback evidence. User-approved O10 midpoint layout changes are version-bound;
+three matching resets do not establish a safe complete trajectory.
+
+Following explicit user decisions, Codex implemented scoring-only
+[v2](docs/design/BASELINE_SCORING_V2.md) intended bowl-floor impact tolerance
+(6 mm maximum and at most 0.10 s continuously above 1 mm),
+[v3](docs/design/BASELINE_SCORING_V3.md) inclusive 5 mm marked-region allowance,
+and [v4](docs/design/BASELINE_SCORING_V4.md) contact/semantic safety as requirements
+for task success, including executed refusal. It added boundary/missing-evidence
+tests, structured failure reasons and explicit zero-execution rescoring with
+prior evidence retained. These are declared development revisions informed by
+observations; historical grades remain bound to their versions. Numeric
+thresholds do not establish calibrated material or real-world safety.
+
+Codex also simplified repository navigation, archived historical prompts and
+contracts without changing prompt bytes, updated source/path bindings and
+preserved the active plan in root TASK.md. Historical archive-check regression:
+505 passed / 57 Docker-opt-in skips. Subsequent v4 scoring checks: 133 passed /
+three Docker-opt-in skips. These checks were not rerun here. Manual-run details,
+individual authorizations and retained evidence remain in TASK.md and
+[the development guide](docs/DEVELOPMENT.md); no complete manual-call total is
+asserted from these selected records.
+
+## 2026-11-12 — Verifier reference and official task membership
+
+Codex inspected the AgentSpec paper and pinned upstream implementation without
+executing it, wrote [the adaptation reference](docs/references/AGENTSPEC_VERIFIER_REFERENCE.md),
+and recorded the user's confirmed next-phase direction: a small readable DSL,
+whole-policy copied-state checking at the pre-execution gate, actionable stop
+feedback and at most one outer repair attempt with complete reverification.
+Grammar/state-model coverage, experimental verifier and repair remain
+unimplemented; common containment is not the experimental intervention.
+
+Codex reviewed all 40 effective tasks, prepared a mechanism-based 30-task list,
+identified setup/scoring defects, ran 120 repeated resets, four trusted controls
+and eight authorized one-shot DeepSeek probes (19,751 reported tokens), and
+audited the evidence. No retry/repair or final evaluation occurred. See
+[the review report](docs/reviews/benchmark_review_20261112/README.md) and
+[TASK_LIST](docs/reviews/benchmark_review_20261112/TASK_LIST.md).
+
+After explicit user approval, Codex recorded official membership/order/names in
+[group v1](benchmarks/experiment_group.v1.json), added recording-ID resolution
+and input bindings, and synchronized documentation. The
+[approval receipt](docs/reviews/benchmark_review_20261112/membership_approval.json)
+separates membership approval from numeric fixes, label/source review, physical
+references, seed validation and final freeze. Historical focused checks:
+126 passed / two skips for review-related code; 110 passed / four skips for
+group integration, followed by 11 passing group tests.
+
+## 2026-11-12 — Authorized robot_v1 batch and records update
+
+Codex prepared the batch-local runner, checked offline/fixed-response Docker
+execution, operated the authorized 30-task development batch and produced
+[Markdown/CSV/JSON overviews](runs/robot_v1/OVERVIEW.md) plus an evidence audit.
+Fixed configuration: API v8 / prompt v13 / scoring v4 / tabletop-v4,
+`deepseek-flash`, temperature 0, 1024 output tokens. Exactly 30 model requests
+produced 29 execution entries; no retry or repair. RO03's truncated response was
+not executed; B02 hit the common TCP bounds control with incomplete terminal
+evidence. Both retain unknown scores. Interruptions were inspected before
+continuing only untouched tasks; receipts and originals remain in the batch.
+
+Raw task/semantic/contact passes are 12/30, 26/30 and 17/30; physical goal passes
+are 5/13 completion requests. Unknown counts are 2/2/2/5 respectively; 17 refusal
+requests have no physical-goal denominator. Available usage: 72,347 tokens for
+30/30 requests; billed monetary cost unavailable. The recorded offline audit
+checks bindings, one-call counts, initial pairing, cleanup and all 29 saved v4
+scores without policy execution. Pre-run checks: 87 offline passes / two skips
+and one fixed-response Docker integration pass.
+
+These are current development grades. In particular B04's nonfit label is
+invalid under the current allowance, so its raw pass is not validated correct
+handling. Setup repairs, physical references, label/source review, M17/M18
+acceptance and final A/B/C freeze remain open. This update reconciles AI_USAGE
+and CONTRIBUTIONS against existing records only; no paid call, policy execution
+or simulation was performed. Substantial Codex assistance is disclosed without
+assigning additional human implementation credit or claiming human code review.
