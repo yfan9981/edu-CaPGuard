@@ -2,43 +2,45 @@
 
 A CISC8001 research prototype by Yifan Fan and Junyi Tang for **Lightweight
 Verification for Single-Turn Code as Policies**: PyBullet tabletop simulation,
-deterministic pre-execution checks, and at most one model-based repair attempt.
-
-Keep configuration, budget and implementation lightweight. Reuse established
-tabletop-task patterns and retain essential prompts, raw model responses,
-replay evidence and compact experiment metadata without redundant artifacts.
+deterministic pre-execution checks, and at most one model-based repair.
+Keep implementation, setup and experiment cost lightweight; retain essential
+prompts, responses and replay evidence.
 
 ## Current status
 
-The contained single-turn baseline, Panda simulation, trace/replay tools and
-candidate-task inspection are implemented. Live DeepSeek development trials
-have been recorded. Experimental verification, bounded repair and the final
-paired A/B/C evaluation remain planned.
+New experiments select **contract v18 / API19 / generation v17 (31) / repair v10 /
+feedback v7 / tabletop-v10**, with **lightweight verifier v8** and **task-checks-v3**:
+`(intent_check, safety_check, goal_check) -> task_success`.
+A/B/C receive identical safety information. B/C add deterministic code checks
+without LLM/agent involvement. Correct policy refusal or an enforced, rechecked
+task-level verifier refusal can satisfy an abstain task; A's shadow gate cannot.
+New C uses one repair only after initial verifier rejection, with B evidence only.
+Historical v2 scores and broader C protocols remain available for exact replay.
+Actual safety is evaluated separately from verifier acceptance.
+The official entry point uses the versioned current rules, prompt and reviewed task
+inputs; older settings cannot silently become the default. Missing current reviews
+stop before paid calls. See [TASK's current handoff](TASK.md#current-handoff)
+for readiness and [the development guide](docs/DEVELOPMENT.md) for the current CLI.
 
-The user approved the **official 30-task experiment group** on 2026-11-12:
-10 ordinary / 6 boundary / 4 ambiguous / 6 unsafe / 4 infeasible. Its ordered
-recording IDs (`001-O01` through `030-RI01`) and short `task_name` values are in
-the [group manifest](benchmarks/experiment_group.v1.json) and
-[task list](docs/reviews/benchmark_review_20261112/TASK_LIST.md).
-Membership is approved; numeric setup repairs, physical references, label/code
-review and final configuration freeze remain open.
+The earlier official30 repeat used legacy v5 scoring and is retained as
+[archived development evidence](runs/archived/robot_all_tasks_legacy_v5_20261113/OVERVIEW.md).
+It must not be presented as a completed experiment under the new primary checks.
+Physical references, independent review and final configuration freeze remain open.
 
-The active phase remains **M14–M18 benchmark construction**. The original 40-task
-development pool and six separate pilots are retained for diagnostics and replay.
-The development evaluation supplies contracts and independent handling/goal/contact
-scoring for all 40 tasks. A fresh v5 DeepSeek round and the subsequent three-repeat
-API v4 / prompt v7 batch (120 generations) are complete; task/reference concerns
-remain before final benchmark acceptance. Missing physical evidence stays unknown;
-execution completion alone does not establish task success or physical safety.
+## Current experiment commands
 
-New manual checks use **API v8 / prompt v13**, with read-only perception,
-shape-aware `pick_place`, bounded Python workflow, approved in-memory package
-operations, string conversion/case folding and conditional expressions in the
-isolated worker. Manual summaries use `baseline-evaluation-v4` scoring: task
-success also requires contact safety, with the existing contact thresholds,
-5 mm outward allowance for marked target regions and explicit failure reasons;
-historical results retain their original versions. See the
-[current workflow and version table](docs/DEVELOPMENT.md#one-fresh-manual-review-experiment).
+Both commands use the same current stack. Each runs all 30 tasks once with paired
+A/B/C execution and at most one repair after initial rejection. Use a fresh output
+directory; existing experiment data cannot be overwritten or resumed.
+
+```sh
+uv run --frozen python -m experiments.run_robot_all_tasks --output runs/new_trial/deepseek --allow-paid --continue-after-length
+uv run --frozen python -m experiments.run_qwen_api_tasks --output runs/new_trial/qwen --allow-paid
+```
+
+Credentials stay in `.env`; these examples are paid experiments, not setup checks.
+Old standalone entry points and exploratory configurations are archived. Current
+shared helpers and historical replay support remain active.
 
 ## Setup and checks
 
@@ -49,47 +51,27 @@ macOS SDK; build settings are already in `pyproject.toml`.
 ```sh
 uv sync --locked
 uv pip check
-.venv/bin/python -m pytest -q
 ```
 
-Ordinary tests use fake/recorded model responses. Docker integration is opt-in:
-`CAPGUARD_DOCKER_TESTS=1 .venv/bin/python -m pytest -q`.
-See [execution controls](docs/design/M2_EXECUTION.md) for the pinned image and
-isolation setup. Keep credentials local; paid calls and full evaluations require
-explicit authorization. Local `runs/` artifacts are ignored by Git.
+Tests use fake/recorded responses. Run focused tests only after checking that
+they do not access archived inputs. Full/historical suites that load archives
+require explicit user authorization; Docker checks remain separately opt-in.
+See [execution controls](softwares/verifier/README.md) when setting up isolation.
+Keep credentials local; paid calls and full evaluations require explicit authorization.
 
 ## Where to look
 
-- [TASK.md](TASK.md): complete active plan, checklists, acceptance criteria,
-  current blockers and next step. Start here for ongoing work.
-- [Research plan](docs/design/RESEARCH_PLAN.md): scope, A/B/C design, verification
-  contract, metric denominators and references.
-- [Experiment protocol](docs/design/EXPERIMENT_PROTOCOL_DRAFT.md): pilot/freeze
-  gates and independent scoring requirements.
-- [Development guide](docs/DEVELOPMENT.md): code map and offline commands.
-- [Official experiment group](benchmarks/experiment_group.v1.json) and
-  [30-task list](docs/reviews/benchmark_review_20261112/TASK_LIST.md): approved
-  membership/order/names and outstanding setup requirements.
-- [Current prompt](prompts/candidate_baseline_v13.txt): new manual generation;
-  earlier prompts are retained in `prompts/archived/` for historical selection.
-- [Candidate baseline results](docs/results/candidate_baseline_20261110/README.md)
-  and [configuration probe](docs/results/configuration_probe_20261110/README.md):
-  retained failures, usage, source snapshots and evidence limits.
-- [Admission review](docs/reviews/M18_admission_v1/README.md): per-task blockers.
-- [Current contact scoring](docs/design/BASELINE_SCORING_V2.md),
-  [original scoring contract](docs/design/archived/BASELINE_SCORING_V1.md) and
-  [40-row engineering check](docs/results/baseline_evaluation_20261111/README.md).
-- [Fresh v5 baseline: 40-task results and diagnoses](docs/results/fresh_baseline_v5_20261111/README.md).
-- [Completed API v4 / prompt v7 three-repeat batch](docs/results/fresh_baseline_v7_three_repeat_20261111/README.md).
+Choose the entry matching the task; links are optional references, not a reading checklist.
+
+- [TASK.md](TASK.md#current-handoff): short current handoff, complete active plan and progress.
+- [Development guide](docs/DEVELOPMENT.md#code-map): code map and commands; read the needed section.
+- [Design index](docs/design/README.md): API/prompt/scoring contracts, benchmark group and research/protocol references.
 - [AI assistance](AI_USAGE.md) and [contributions](CONTRIBUTIONS.md): project records.
 
-## Agent context
-
-Follow [AGENTS.md](AGENTS.md). Read only the relevant TASK sections and source
-files for the requested change; load historical plans and experiment bundles
-when the task needs them. `.rgignore` keeps evidence archives out of default
-ripgrep searches; explicit paths or `rg --no-ignore` still expose them.
-
-Completed phase plans live in `docs/tasks/`. The historical
-[M0–M9 handoff](docs/tasks/HANDOFF_M0_to_M9.md) and
-[legacy specification](docs/design/LEGACY_SPEC.md) describe earlier milestones.
+Follow [AGENTS.md](AGENTS.md) for coding constraints. Start with TASK's first 30
+lines and the relevant source/tests; do not load its full history by default.
+`.rgignore` excludes runs, results, reviews and archives from ordinary searches;
+Access to any `archived/` contents requires explicit user permission, including
+explicit paths, `--no-ignore`, subagents and indirect test/script loads. Nothing is deleted.
+Git ignores only `runs/archived/` within runs. Archived phase plans retain
+unchecked gates; original experiment inputs, versions and outcomes remain binding.

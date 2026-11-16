@@ -41,4 +41,4 @@ dist/
 .DS_Store
 
 # Local development episode artifacts
-runs/archived/
+**/archived

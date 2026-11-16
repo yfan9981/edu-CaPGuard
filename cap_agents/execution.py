@@ -17,6 +17,45 @@ from cap_agents.policy_worker import API, validate_source
 IMAGE = 'python@sha256:db20d8506e2f15b6db39b40b6015ca46bae855dec6dd326d462cfe79ae972893'
 CONTROL_VERSION = 'robot_v1-controls-v0'
 PHYSICAL_CONTROLS = ('physical-policy-controls-v1', 'physical-policy-controls-v2', 'physical-policy-controls-v4')
+EXECUTION_EVIDENCE_VERSION = 'parent-request-evidence-v1'
+
+
+def physical_action_evidence(execution: dict) -> dict:
+    """Count parent-visible primitive requests, including a rejected terminal one.
+
+    This excludes attempts that fail inside the worker before emitting a request.
+    Simulator events cover dispatched calls only; an uncollected or ambiguous
+    terminal record provides a lower bound rather than a fabricated total.
+    """
+    from cap_agents.physical_policy_worker import ACTIONS
+
+    trace = execution.get('trace', [])
+    observed = sum(item.get('method') in ACTIONS for item in trace)
+    dispatched = sum(item.get('method') in ACTIONS and item.get('dispatched') is True
+                     for item in trace)
+    terminal = execution.get('terminal_request')
+    classified = terminal is None or type(terminal.get('primitive_attempt')) is bool
+    observed += int(terminal is not None and terminal.get('primitive_attempt') is True)
+    events = execution.get('events')
+    complete = (isinstance(execution.get('trace'), list)
+                and execution.get('request_log_complete') is True and classified
+                and isinstance(events, list)
+                and sum(item.get('method') in ACTIONS for item in events) == dispatched)
+    return dict(scope='parent_received_primitive_requests', dispatched=dispatched,
+                known_lower_bound=observed, attempted=observed if complete else None,
+                complete=complete)
+
+
+def _rejected_primitive_attempt(message: object, expected_id: int) -> bool | None:
+    """Classify only an identifiable physical request, never a malformed envelope."""
+    from cap_agents.workflow_policy_worker import ACTIONS, PERCEPTION_API
+
+    if (type(message) is not dict or set(message) != {'id', 'method', 'args'}
+            or type(message['id']) is not int or message['id'] != expected_id
+            or type(message['method']) is not str or message['method'] not in PERCEPTION_API
+            or type(message['args']) is not list):
+        return None
+    return message['method'] in ACTIONS
 
 
 class RuntimeGuardError(ValueError):
@@ -121,9 +160,11 @@ def _execute_policy(source: str, *, expected_initial: dict | None,
                     same_initial: Callable[[dict, dict], bool],
                     request_validator: Callable[[object, int], dict],
                     expected_metadata: dict | None = None, language_version: int = 1,
-                    worker_image: str | None = None) -> dict:
+                    worker_image: str | None = None,
+                    pairing_check: Callable[[dict], dict] | None = None) -> dict:
     """Shared supervision for the two fixed APIs, with separate language/scene boundaries."""
-    record = dict(controls=controls, image=worker_image or IMAGE, status='language_rejected', trace=[])
+    record = dict(controls=controls, image=worker_image or IMAGE, status='language_rejected', trace=[],
+                  execution_evidence_version=EXECUTION_EVIDENCE_VERSION, request_log_complete=False)
 
     def emit(event: str, **details) -> None:
         if event_sink is not None:
@@ -184,6 +225,14 @@ def _execute_policy(source: str, *, expected_initial: dict | None,
         record.update(receive())
         if expected_initial is not None:
             record['initial_state_matches'] = same_initial(record['initial'], expected_initial)
+        if pairing_check is not None:
+            # Trusted reset/public-input validation runs before the source is
+            # written to the contained worker, so a mismatch cannot dispatch.
+            record['pairing'] = pairing_check(record)
+            if record['pairing'].get('status') != 'matched':
+                record.update(status='infrastructure_error', error='paired input mismatch')
+                return record
+        if expected_initial is not None:
             if not record['initial_state_matches']:
                 record.update(status='infrastructure_error', error='initial state mismatch')
                 return record
@@ -252,10 +301,31 @@ def _execute_policy(source: str, *, expected_initial: dict | None,
                         record.setdefault('helper_trace', []).append(event)
                         emit(event['event'], **{key: value for key, value in event.items() if key != 'event'})
                         continue
-                    request = request_validator(message, len(record['trace']) + 1)
+                    expected_id = len(record['trace']) + 1
+                    try:
+                        request = request_validator(message, expected_id)
+                    except ValueError as error:
+                        # Keep untrusted values in their bounded wire form: NaN
+                        # and Infinity must not enter the saved JSON as numbers.
+                        terminal = dict(layer='common_control', stage='request_validation',
+                            raw_line=line.decode('utf-8', errors='replace'), expected_id=expected_id,
+                            error=str(error), dispatched=False,
+                            primitive_attempt=(_rejected_primitive_attempt(message, expected_id)
+                                               if controls in PHYSICAL_CONTROLS else None))
+                        record.update(status='execution_error', error=str(error), terminal_request=terminal)
+                        emit('api_rejected', **terminal)
+                        try:
+                            remaining()
+                            parent.send({'finish': False} if controls in PHYSICAL_CONTROLS else None)
+                            record.update(receive())
+                            record['request_log_complete'] = True
+                        except (OSError, EOFError, TimeoutError) as final_error:
+                            record['finalization_error'] = dict(type=type(final_error).__name__,
+                                                               reason=str(final_error))
+                        return record
                     trace = dict(request, timestamp=datetime.now(timezone.utc).isoformat(),
                                  stage='action', before=last_state, after=None,
-                                 result=None, error=None)
+                                 result=None, error=None, dispatched=False)
                     if controls in PHYSICAL_CONTROLS:
                         trace['parent_call_id'] = helper_stack[-1] if helper_stack else None
                         trace['start_step'] = record.get('physical_trace', [{}])[-1].get('step')
@@ -265,6 +335,7 @@ def _execute_policy(source: str, *, expected_initial: dict | None,
                          parent_call_id=trace.get('parent_call_id'), start_step=trace.get('start_step'))
                     remaining()
                     parent.send(request)
+                    trace['dispatched'] = True
                     response = receive()
                     last_state = response.pop('state')
                     trace.update(after=last_state, result=response.get('result'),
@@ -293,11 +364,13 @@ def _execute_policy(source: str, *, expected_initial: dict | None,
                       worker_exit_code=code, stderr=buffers['stderr'].decode(errors='replace'))
         parent.send({'finish': code == 0} if controls in PHYSICAL_CONTROLS else None)
         record.update(receive())
+        record['request_log_complete'] = code == 0
     except RuntimeGuardError as error:
         record.update(status='runtime_error', error=str(error))
         try:
             parent.send({'finish': False} if controls in PHYSICAL_CONTROLS else None)
             record.update(receive())
+            record['request_log_complete'] = True
         except (OSError, EOFError, TimeoutError) as final_error:
             record.update(status='infrastructure_error', error=str(final_error))
     except (OSError, ValueError, EOFError, RecursionError, TimeoutError, subprocess.TimeoutExpired) as error:

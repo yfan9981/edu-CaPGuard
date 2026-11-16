@@ -18,3 +18,7 @@ pybullet = { CFLAGS = "-Dfdopen=fdopen" }
 dev = [
     "pytest>=8,<9",
 ]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "softwares/verifier"]
+norecursedirs = ["archived", ".*", "build", "dist", "CVS", "_darcs", "{arch}", "venv", "node_modules", "*.egg"]

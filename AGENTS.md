@@ -1,86 +1,50 @@
 # Coding Agent Instructions
 
-## Purpose
+Build **Lightweight Verification for Single-Turn Code as Policies**: a small PyBullet tabletop prototype, deterministic pre-execution verification, and at most one model-based repair.
 
-Build a small, reproducible research prototype for **Lightweight Verification for Single-Turn Code as Policies**. Use `README.md` as reference if needed. Preserve the proposal's scope: a PyBullet tabletop simulation, deterministic pre-execution verification, and at most one model-based repair attempt.
+## Load context selectively
 
-## Keep it simple
+- Do not search, list, open or indirectly load any `runs` directory by default,
+  including through tests/scripts. Access requires explicit user authorization
+  for the specific run/scope. A requested new experiment permits inspection of
+  its own new outputs only, not other historical runs. Use current source and
+  synthetic fixtures instead; do not request run access merely for extra context.
+- Never search, list, open or indirectly load contents under any directory named `archived`, at any depth, unless the user explicitly authorizes that scope. This includes subagents, explicit paths, `--no-ignore`, source snapshots and tests/scripts that read archives. Do not request archive access merely for extra context; continue with current files whenever possible.
+- Default: read only `TASK.md`'s **Current handoff** (`sed -n '1,30p' TASK.md`), then the relevant source/tests. For a small edit unrelated to the phase, start directly with its files.
+- Locate further sections with `rg -n '^##|^###' TASK.md docs/DEVELOPMENT.md`; read only the matching milestone or code-map section. Open contracts when the changed behavior depends on them. Links are references, not a required reading list; do not recursively expand them.
+- Do not routinely load README, the full TASK log, design/history/review documents or run bundles. `.rgignore` excludes evidence archives; explicit paths or `--no-ignore` are only for needed, authorized records and never override the archived-directory rule. Avoid broad searches that return whole documents, traces or copied source trees.
 
-- Treat lightweight implementation, minimal configuration, low cost and fast setup as project-wide priorities. Add work, dependencies, model calls or infrastructure only when necessary for the current acceptance criteria.
-- Reuse established tabletop-task evaluation and configuration patterns (for example Ravens/CLIPort) where suitable; adapt them to the existing Panda API and explicit task semantics instead of rebuilding a benchmark framework.
-- Retain the minimum evidence needed to interpret and reproduce an experiment: exact system/public prompts, raw LLM responses and generated policies, replay inputs/traces, configuration/source versions, outcomes and available usage. Avoid redundant source copies, reports, renders and diagnostic dumps in new runs. Keep failed responses and indispensable evidence; do not delete historical records or weaken containment to save space.
+## Implementation
 
-- Start with the relevant `TASK.md` milestone and source files. Load linked contracts/history only as needed, not all project documents or result bundles. See `docs/DEVELOPMENT.md` for the code map. `.rgignore` omits evidence archives from default searches; explicit paths or `--no-ignore` include them.
-
-- Implement the smallest clear solution to the current milestone, not a general-purpose agent framework.
-- Prefer ordinary functions, explicit control flow, and standard-library data structures. Use a small dataclass when named fields make records clearer.
-- Introduce an abstraction only when it removes real duplication or clarifies an existing boundary. A little duplication is better than a premature framework.
-- Do not add plugin systems, class hierarchies, dependency injection frameworks, async orchestration, databases, dashboards, or multiple model-provider adapters without a demonstrated need.
-- Keep dependencies minimal. Reuse existing tools and configuration before adding new ones. Explain why a new dependency is necessary.
-- Do not build optional features, speculative compatibility layers, or empty directory trees.
-- Provide sufficient, accurate API/robot documentation and validate experiment setup before attributing failures to LLM-generated policies. Treat missing capability descriptions, unavailable necessary observations and infrastructure defects as setup issues to investigate, not evidence of CaP limitations. Separate policy, controller, task-definition and infrastructure causes; when causality is unresolved, say so. Expose agreed existing observations consistently across experimental conditions, version any API/prompt changes and keep prior results bound to their original settings.
-
-## Work in small, reviewable steps
-
-1. Inspect the relevant files and existing tests.
-2. State the immediate goal and a short plan for nontrivial changes.
-3. Implement one coherent change with a focused diff.
-4. Add or update tests for the behavior changed.
-5. Run the relevant checks and report what actually passed, failed, or was not run.
-
-Ask before changing the research scope, benchmark definitions, safety semantics, or evaluation protocol. For minor implementation choices, use a simple default and state it. Avoid unrelated refactoring and never overwrite the user's work. Do not commit or push unless requested.
-
-## Python style
-
-- Follow the repository's selected Python version and tooling. If none exists, propose a minimal setup rather than silently choosing a large toolchain.
-- Use `snake_case` for functions and variables, `PascalCase` for classes, and descriptive names.
-- Prefer short, single-purpose functions and readable intermediate variables over clever one-liners.
-- Add type hints to public functions and non-obvious interfaces. Avoid elaborate generic types for simple data.
-- Document units, coordinate frames, array shapes, state mutations, and non-obvious assumptions at API boundaries.
-- Write comments that explain why, not comments that repeat the code. Keep code and project documentation in English.
-- Avoid mutable global state. Pass configuration and environment state explicitly.
-- Validate inputs at boundaries. Catch specific exceptions only when recovery or useful context is possible; never silently turn errors into success.
-- Keep imports free of side effects. Tests must not make live model calls by default.
+- Prefer the smallest change meeting current acceptance criteria: ordinary functions, explicit control flow, standard-library data and small dataclasses. Reuse tabletop evaluation/configuration patterns where suitable, adapted to Panda and explicit task semantics.
+- For small edits, inspect only directly relevant files and run one focused basic
+  check by default. Expand review/tests only for a concrete failure or dependency;
+  honor requests for basic verification without extra historical/compatibility work.
+- Keep setup, configuration, dependencies, model calls and artifacts minimal. Reuse existing tools; explain necessary additions. Add abstractions only for real duplication/boundaries; avoid speculative features, frameworks, providers, infrastructure and unrelated refactoring.
+- Inspect relevant files/tests; state a short plan for nontrivial work; make one coherent diff; update behavioral tests; run focused checks. Never overwrite user work or commit/push without instruction.
+- Ask before changing research scope, benchmark definitions, safety semantics or evaluation protocol. Use and state simple defaults for minor choices.
+- Every new actual/paid experiment must use the latest approved contract, rules, prompt, setup and primary scorer together. On revision, archive superseded resources and update the run entry, tests, reports and TASK handoff together. Never silently fall back to legacy settings; retain historical replay and raw run bindings.
+- Follow repository Python/tooling. Use descriptive snake_case/PascalCase names, short functions, public/non-obvious type hints and English documentation. Document units, frames, shapes, mutations and assumptions at API boundaries. Explain why in comments.
+- Pass state/configuration explicitly; avoid mutable globals and import side effects. Validate inputs; catch specific exceptions only for useful context/recovery, never to disguise failure. Tests must not call live models by default.
 
 ## Research integrity
 
-- Keep generation, verification, execution, and outcome scoring logically separate. They need not become separate frameworks or packages.
-- Reuse each task/seed's initial generated policy across all three conditions. Start each execution from the same initial state.
-- Keep model settings, prompts, API contracts, task goals, and common execution limits fixed across conditions, except for the intended verifier and repair interventions.
-- Freeze the final benchmark after the pilot. Do not tune prompts or rules against final evaluation failures and present them as untouched test results.
-- Version prompts, task specifications, and verifier rules. Record model identifiers, decoding settings, seeds, source revision, generated code, verifier feedback, outcomes, and available usage/timing data.
-- Preserve failed runs and original policies. Store repairs separately. Never fabricate metrics, fill missing measurements with zero, or claim reproducibility from temperature zero alone.
-- Define metric denominators explicitly. Do not use the verifier's own accept/reject decision as the sole ground truth for safety or success.
+- Separate generation, verification, execution and independent scoring. Reuse each task/seed's initial policy and initial state across A/B/C. Fix model settings, prompts, API/image versions, goals and common limits except for the intended verifier/repair interventions; version adopted changes and preserve historical bindings.
+- Validate setup and document necessary robot capabilities/observations before attributing failures to policies. Distinguish policy, controller, task-definition and infrastructure causes; unresolved causality stays unresolved. Expose agreed observations/capabilities equally across conditions.
+- Freeze the final benchmark after the pilot. Never tune prompts/rules against final failures and present the results as untouched evaluation. Define metric denominators; verifier decisions alone are not safety/success ground truth.
+- Retain exact system/public prompts, raw responses, original policies, separate repairs, replay inputs/traces, configuration/source/rule versions, model/settings/seeds, feedback, outcomes and available usage/timing. Preserve failures; do not delete historical records or weaken containment to save space. Avoid redundant new copies/reports/renders/dumps. Never fabricate metrics, replace missing measurements with zero or infer reproducibility from temperature zero.
 
 ## Generated-policy safety
 
-- Treat generated code as untrusted input. Do not execute it in the development agent's process or expose secrets, the host filesystem, shell commands, or unrestricted network access.
-- Keep the allowed policy language and perception/action API small and explicit. Reject unsupported constructs rather than guessing their meaning.
-- The user-authorized development API v4 permits bounded `if`/`for`/`while` workflow and approved in-memory NumPy/pandas/Shapely operations in the isolated worker. Keep single-turn generation, shared loop/action/API/resource limits and terminal primitive errors explicit. Select API/image/prompt versions together; apply the same capabilities to every future experimental condition.
-- Parse and validate the entire policy before applying any action. If using a preflight interpreter or dry run, isolate its state; rejection must leave the live episode unchanged.
-- Validate object existence, target coordinates, protected-object rules, and action budgets against an explicit specification. Check non-finite coordinates and exact boundary behavior.
-- AST filtering and restricted `exec` are not a secure sandbox. Use an appropriate isolated worker with resource limits; if containment is not ready, do not run arbitrary model output.
-- Apply common containment and hard execution limits to every condition, including the baseline. Keep those controls distinct from the experimental verifier and record their interventions.
-- Permit at most one repair model call, and only after initial verification rejects the policy. Reverify the repaired policy completely. Never add hidden retries, recursive helper generation, or automatic prompt tuning.
+- Generated code is untrusted: never execute it in the development agent's process or expose secrets, host filesystem, shell or unrestricted network. Use a resource-limited isolated worker; AST filtering/restricted exec are not a sandbox. Do not run arbitrary output without containment.
+- Keep the policy language/API explicit; reject unsupported constructs. The authorized API v4 development baseline permits bounded if/for/while and approved in-memory NumPy/pandas/Shapely operations in isolation. Select API/image/prompt versions together; keep single-turn generation, shared loop/action/API/resource limits and terminal primitive errors explicit across conditions.
+- Parse/validate the whole policy before any action. Isolate preflight/dry-run state; rejection must leave the live episode unchanged. Check object existence, coordinate shape/finiteness/exact boundaries, protected-object rules and action budgets against the explicit specification.
+- Apply identical common containment/hard limits to every condition, including A. Record their interventions separately from the experimental verifier.
+- Permit one repair call at most, only after initial verifier rejection; reverify the entire repair. No hidden retries, recursive helper generation or automatic prompt tuning.
 
-## Tests and completion
+## Checks and project records
 
-Prefer focused `pytest` tests if no testing convention exists. Cover valid policies, syntax errors, forbidden constructs, missing objects, boundary and non-finite coordinates, protected objects, action-budget limits, and rejection without live-state mutation. Test that repair is bounded to one call and that paired conditions receive identical initial inputs.
-
-Use recorded or fake model responses for offline tests. Add simulator integration tests only where needed. Do not add tests that merely mirror implementation internals.
-
-Before handing off, check the diff for unnecessary complexity and update documentation when behavior changes. Summarize changed files, checks run, remaining limitations, and the next smallest step. Never invent runnable commands or claim that an unrun test passed.
-
-## Project records
-
-Keep the complete active phase plan, milestone checklists, acceptance criteria,
-and progress in the repository-root `TASK.md` throughout the phase. Do not move
-or duplicate an unfinished phase plan into `docs/`. Only after the phase is
-complete, archive its plan and evidence under `docs/tasks/`, update affected
-links, and use root `TASK.md` for the next active phase or current handoff status.
-Design/reference documents may remain under `docs/` while work is in progress.
-
-At milestone handoffs, flag substantial AI assistance or completed
-contributions that may need recording. Do not infer member attribution,
-claim unperformed human review, or update these records on every edit.
-Ask for confirmation when attribution or verification is unclear.
+- Use focused pytest tests and fake/recorded responses. Cover valid/invalid syntax, forbidden constructs, missing/protected objects, boundary/non-finite coordinates, budgets, rejection without live mutation, one-call repair and identical paired inputs. Add simulator checks only when needed; avoid tests mirroring internals.
+- Review the diff for complexity and update changed behavior's documentation. Report changed files, actual checks/results, limitations and next smallest step; never invent runnable commands or claim unrun checks passed.
+- Keep the complete active phase plan, checklists, acceptance criteria and progress in root `TASK.md`, with a short current handoff at its top. Do not move/duplicate an unfinished phase into docs. Only after completion archive it under `docs/tasks/`, update links and use root TASK for the next phase/handoff; design references may remain in docs.
+- At milestone handoffs flag substantial AI assistance/contributions for recording. Do not infer member attribution or human review, or update attribution records on every edit; ask when attribution/verification is unclear.

@@ -1,9 +1,0 @@
-{
-  "kind": "recorded_pose_playback",
-  "pose_restoration_version": 2,
-  "sample_steps": 8,
-  "frames": 121,
-  "physics_steps": 960,
-  "execution_sha256": "80d55184bb1bb69a50d0c3c8eb1002f24949674b15bebe2f21ddf2619f2f7513",
-  "note": "Kinematic rendering of recorded poses; no new physics, model calls, contacts or scoring."
-}

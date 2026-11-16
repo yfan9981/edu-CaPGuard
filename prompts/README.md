@@ -1,13 +1,24 @@
-# Generation prompts
+# Generation prompt
 
-The current manual-review prompt is [candidate_baseline_v13.txt](candidate_baseline_v13.txt),
-paired with candidate API v8. Its filename remains versioned so experiment inputs
-can record the exact contract.
+The current prompt is [candidate_lightweight_v17.txt](candidate_lightweight_v17.txt),
+`candidate-api19-lightweight-v17` / numeric binding 31, for API19.
+It includes the geometry-aware `grasp(name)` primitive.
+It has three sections: basics, available primitives and few-shot examples.
 
-Earlier candidate prompts and the historical robot/physical prompts live in
-[`archived/`](archived/). Their contents are unchanged; historical runners select
-them explicitly. Moving a file does not update the capabilities of an old run.
-See the [development guide](../docs/DEVELOPMENT.md) for runner/version selection.
+[The template](candidate_lightweight_v17.template.txt) and
+[API19 registry](../softwares/primitives/registry.api19.json) are the editable sources.
+The complete `.txt` is the materialized prompt used for exact message/source hashes.
+Generation renders dynamically and refuses stale materialized text before a model call.
+After an approved source edit, refresh offline:
 
-For a future revision, move the superseded prompt into `archived/`, update its
-read/snapshot paths and the current selection, and retain saved run inputs.
+```sh
+uv run --frozen python -m prompts.render_candidate_v17 --write
+```
+
+Omit `--write` to preview. Freeze the template, registry, renderer and exact system
+text together before any separately authorized experiment. A/B/C share that text.
+
+Superseded prompts live in `archived/`; historical API selectors retain their
+version bindings but require explicit `allow_archived=True` selection.
+Current experiment entry points never enable it. Do not read archives without
+explicit authorization.

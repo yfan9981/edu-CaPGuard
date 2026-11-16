@@ -170,6 +170,8 @@ class TaskScene:
     settings: dict
     initial: dict
     scoring_version: str | None = None
+    lightweight_rules_revision: str | None = None
+    primary_scoring_version: str | None = None
 
     def close(self) -> None:
         if p.isConnected(self.client):
@@ -219,7 +221,9 @@ def build_task_scene(data: dict, task_id: str) -> TaskScene:
                              linearDamping=asset['linear_damping'], angularDamping=asset['angular_damping'], physicsClientId=client)
             objects[obj['id']] = body
         scene = TaskScene(client, robot, table_id, objects, spec, deepcopy(data['assets']), settings, {},
-                          scoring_version=data.get('scoring_version'))
+                          scoring_version=data.get('scoring_version'),
+                          lightweight_rules_revision=data.get('lightweight_rules_revision'),
+                          primary_scoring_version=data.get('primary_scoring_version'))
         scene.initial = snapshot(scene)
         return scene
     except BaseException:

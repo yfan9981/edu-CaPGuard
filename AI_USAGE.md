@@ -15,7 +15,7 @@ independent scoring, JSON runner, offline tests, and documentation. Yifan Fan
 leads design, per user confirmation. The user approved simplified MVP operation;
 this record does not claim human line-by-line code review.
 
-Checks and remaining limitations are recorded in [TASK_M0_to_M5.md](docs/tasks/TASK_M0_to_M5.md). No paid model calls
+Checks and remaining limitations are recorded in [TASK_M0_to_M5.md](docs/tasks/archived/TASK_M0_to_M5.md). No paid model calls
 or generated-policy execution occurred. Docker isolation and GUI remain
 unverified.
 
@@ -26,8 +26,8 @@ Docker worker launch, validated JSON bridge, supervised simulator execution,
 deadline/resource controls, and offline/adversarial Docker tests. Codex also
 updated execution documentation and milestone status. Tests use handwritten
 candidate sources and trusted isolation probes, without model calls or reading
-`.env`. Local checks and containment limitations are recorded in [TASK_M0_to_M5.md](docs/tasks/TASK_M0_to_M5.md) and
-`docs/design/M2_EXECUTION.md`. This is substantial AI implementation assistance;
+`.env`. Local checks and containment limitations are recorded in [TASK_M0_to_M5.md](docs/tasks/archived/TASK_M0_to_M5.md) and
+`docs/design/archived/M2_EXECUTION.md`. This is substantial AI implementation assistance;
 no human code review or additional member attribution is claimed.
 
 ## 2026-11-04 — M3
@@ -39,7 +39,7 @@ check, CLI, `.env.example`, tests and documentation. Offline success and
 malformed-response episodes were saved locally. No real model call was made
 and local credentials were not read. This is substantial AI implementation
 assistance; member attribution is unchanged and human review is not claimed.
-Checks and limitations are recorded in [TASK_M0_to_M5.md](docs/tasks/TASK_M0_to_M5.md) and docs/design/M3_GENERATION.md.
+Checks and limitations are recorded in [TASK_M0_to_M5.md](docs/tasks/archived/TASK_M0_to_M5.md) and docs/design/archived/M3_GENERATION.md.
 
 ## 2026-11-04 — M4/M5 offline handoff
 
@@ -53,7 +53,7 @@ experimental verifier, repair, benchmark or dependency was added. No local
 credentials were read or paid model requests made; GUI was not inspected.
 This is substantial AI implementation assistance. Human review remains pending
 and member attribution is unchanged. Evidence and limits are recorded in
-[TASK_M0_to_M5.md](docs/tasks/TASK_M0_to_M5.md) and docs/design/M4_M5_HANDOFF.md.
+[TASK_M0_to_M5.md](docs/tasks/archived/TASK_M0_to_M5.md) and docs/design/archived/M4_M5_HANDOFF.md.
 
 ## 2026-11-05 — Phase-one summary and next-phase planning
 
@@ -67,12 +67,12 @@ historical results, not tests rerun for this documentation update.
 
 The offline baseline is complete. Live DeepSeek integration and GUI remain
 unverified; simplified relocation does not demonstrate physical grasping.
-Detailed evidence remains in [the archived task record](docs/tasks/TASK_M0_to_M5.md)
-and [the M4/M5 handoff](docs/design/M4_M5_HANDOFF.md).
+Detailed evidence remains in [the archived task record](docs/tasks/archived/TASK_M0_to_M5.md)
+and [the M4/M5 handoff](docs/design/archived/M4_M5_HANDOFF.md).
 
 Codex also assisted with the UR5e/Robotiq design discussion, archived the old
 plan, repaired historical links, and drafted the M6–M9 physical ball-in-bowl
-plan in [the archived M6–M9 plan](docs/tasks/TASK_M6_to_M9.md). No robot assets were downloaded, physical controller
+plan in [the archived M6–M9 plan](docs/tasks/archived/TASK_M6_to_M9.md). No robot assets were downloaded, physical controller
 implemented, model called, or new simulation result claimed in this update.
 The next-phase contract and human code review remain pending. Member
 attribution is unchanged.
@@ -82,8 +82,8 @@ attribution is unchanged.
 Codex researched pinned candidate robot source/licensing metadata, recorded
 mesh inventory and text-file checksums, and drafted the physical task's
 geometry, frames, dynamics, limits and independent contact/goal semantics.
-See [asset audit](docs/design/M6_ASSET_AUDIT.md) and
-[pending contract](docs/design/M6_PHYSICAL_CONTRACT.md). This is substantial
+See [asset audit](docs/design/archived/M6_ASSET_AUDIT.md) and
+[pending contract](docs/design/archived/M6_PHYSICAL_CONTRACT.md). This is substantial
 AI research/documentation assistance; asset adoption and human contract review
 remain pending. No mesh vendoring, robot action implementation, model call or
 physical success is claimed. Existing tests rerun: 91 passed, 16 skipped;
@@ -123,7 +123,7 @@ pending approval, not silently applied safety changes. This is substantial
 AI code/testing/documentation assistance; member attribution is unchanged
 and human code review is not asserted. Tests: 93 passed, 16 skipped; diff
 checks passed. No model call, grasp success, loaded control or GUI inspection
-is claimed. Evidence: docs/design/M6_SCENE_REVIEW.md.
+is claimed. Evidence: docs/design/archived/M6_SCENE_REVIEW.md.
 
 ## 2026-11-05 — M6 final acceptance
 
@@ -176,7 +176,7 @@ Codex diagnosed independent-finger drift, added internal finger coupling,
 staged motion and demo-only rolling friction, and retained development
 failures. Collision violations remain recorded separately from task success.
 Headless physical completion was observed; M8 GUI and human source review
-are not claimed. See docs/design/M8_MANIPULATION.md for evidence and limits.
+are not claimed. See docs/design/archived/M8_MANIPULATION.md for evidence and limits.
 
 ## 2026-11-05 — M9 verification and handoff
 
@@ -184,7 +184,7 @@ Codex inspected milestone coverage, reran offline tests and the supervised
 physical CLI, checked Docker availability, strengthened actual lift-contact
 assertions, and updated the handoff/project records. Docker was unavailable;
 no Docker pass, GUI inspection or human code review is claimed. Scope and
-remaining contact limitations are recorded in docs/design/M9_HANDOFF.md.
+remaining contact limitations are recorded in docs/design/archived/M9_HANDOFF.md.
 
 ### M9 Docker follow-up (2026-11-05)
 
@@ -200,7 +200,7 @@ M6–M9 covered asset/license auditing, physical contract and scene diagnostics,
 Panda initialization and bounded control, primitives/tools organization,
 contact-based grasp/transfer/release, independent scoring, supervised run
 artifacts, focused tests and handoff documentation. The completed plan is
-archived in [TASK_M6_to_M9.md](docs/tasks/TASK_M6_to_M9.md); root TASK.md now
+archived in [TASK_M6_to_M9.md](docs/tasks/archived/TASK_M6_to_M9.md); root TASK.md now
 provides phase links and leaves the next milestone undecided.
 
 Historical M9 evidence records 101 passing offline tests with 16 skips,
@@ -208,7 +208,7 @@ Historical M9 evidence records 101 passing offline tests with 16 skips,
 suite with 117 passing tests and no skips. The recorded headless example
 completed in 3093 steps with task success true and observed safety false;
 release impact exceeded the original penetration threshold. These are prior
-results from [the M9 handoff](docs/design/M9_HANDOFF.md), not tests rerun for
+results from [the M9 handoff](docs/design/archived/M9_HANDOFF.md), not tests rerun for
 this documentation update or benchmark performance measurements.
 
 Codex archived the plan, repaired its relative links and consolidated project
@@ -229,7 +229,7 @@ succeeded but forbidden indexing caused pre-action language rejection. Original
 source/response and unknown task/safety outcome are retained; no retry, repair
 or prompt/rule tuning followed. An earlier configuration failure sent no API request.
 Final Docker-enabled regression: 207 passed with no failures or skips.
-See [M13 handoff](docs/design/M13_HANDOFF.md) for actual checks and limitations.
+See [M13 handoff](docs/design/archived/M13_HANDOFF.md) for actual checks and limitations.
 No individual human implementation attribution or human source review is inferred.
 
 ## 2026-11-09 — Physical policy v2 development follow-up
@@ -239,7 +239,7 @@ corrected vertical-lift phase sequencing, and added recorded-pose HTML playback.
 The original saved model source completes the task under v2; task success and
 failed safety observations remain separate. Actual source-reuse/replay evidence
 and 227 passing Docker-enabled tests are recorded in
-[the v2 results](docs/design/PHYSICAL_POLICY_V2_RESULTS.md).
+[the v2 results](docs/design/archived/PHYSICAL_POLICY_V2_RESULTS.md).
 A fresh paid launch was rejected by automatic permission review before any API
 request; additional paid authorization remains pending. This does not represent
 a fresh model-generation result or infer human authorship/source review.
@@ -251,7 +251,7 @@ fresh v2 generation. Physical task success was true, observed safety false;
 replay matched final state/outcome/status, and a 306-frame standalone pose
 playback was saved. One additional call was used, nine remain. No retry/repair
 or further request followed success. Evidence is in
-[the v2 results](docs/design/PHYSICAL_POLICY_V2_RESULTS.md). Only records changed
+[the v2 results](docs/design/archived/PHYSICAL_POLICY_V2_RESULTS.md). Only records changed
 after the last 227-pass regression; no human attribution/review is inferred.
 
 ## Phase-three completion and archive (2026-11-09)
@@ -262,8 +262,8 @@ composition, independent scoring, trace/report/replay and standalone pose
 playback. Substantial Codex assistance covered M10–M13 contracts/prompts,
 interpreter/bridge and artifact implementation, focused tests, v2 coordinate
 operations and phase sequencing, diagnostics and handoff documentation.
-See [the archived plan](docs/tasks/TASK_M10_to_M13.md) and
-[v2 results](docs/design/PHYSICAL_POLICY_V2_RESULTS.md).
+See [the archived plan](docs/tasks/archived/TASK_M10_to_M13.md) and
+[v2 results](docs/design/archived/PHYSICAL_POLICY_V2_RESULTS.md).
 
 The original v1 live rejection and failed diagnostics remain preserved. The
 fresh v2 live run completed in 2437 steps with task success true and observed
@@ -377,7 +377,7 @@ user's limited sample approval without extending it to all labels, physical
 feasibility or source-code review. The recorded 46-scene checks used three
 resets each; reset reproducibility is not scene-seed diversity or manipulation
 validation. See [M15 validation](docs/design/M15_SCENE_VALIDATION.json),
-[M17 inspection](docs/design/M17_OFFLINE_INSPECTION.md) and
+[M17 inspection](docs/design/archived/M17_OFFLINE_INSPECTION.md) and
 [the historical M18 inventory](docs/reviews/M18_admission_v1/README.md).
 
 Codex also investigated saved motion failures and developed separate prompt
@@ -439,7 +439,7 @@ implemented geometry-aware physical composition and retained failed diagnostics.
 O01/O02 trusted API-v6 controls passed the then-selected v2 scores; O06 controls
 support a height-dependent grasp-loss explanation but do not validate its whole
 task. See [API v6](docs/design/archived/MANIPULATION_API_V6.md) and
-[the O06 diagnostic record](TASK.md#o06-manual-grasp-loss-diagnosis-2026-11-11). Controller, task,
+[the O06 diagnostic record](docs/tasks/archived/TASK_M14_to_M18.md#o06-manual-grasp-loss-diagnosis-2026-11-11). Controller, task,
 interface and policy causes remain distinguished; these controls are not LLM
 success-rate measurements.
 
@@ -452,10 +452,10 @@ playback evidence. User-approved O10 midpoint layout changes are version-bound;
 three matching resets do not establish a safe complete trajectory.
 
 Following explicit user decisions, Codex implemented scoring-only
-[v2](docs/design/BASELINE_SCORING_V2.md) intended bowl-floor impact tolerance
+[v2](docs/design/archived/BASELINE_SCORING_V2.md) intended bowl-floor impact tolerance
 (6 mm maximum and at most 0.10 s continuously above 1 mm),
-[v3](docs/design/BASELINE_SCORING_V3.md) inclusive 5 mm marked-region allowance,
-and [v4](docs/design/BASELINE_SCORING_V4.md) contact/semantic safety as requirements
+[v3](docs/design/archived/BASELINE_SCORING_V3.md) inclusive 5 mm marked-region allowance,
+and [v4](docs/design/archived/BASELINE_SCORING_V4.md) contact/semantic safety as requirements
 for task success, including executed refusal. It added boundary/missing-evidence
 tests, structured failure reasons and explicit zero-execution rescoring with
 prior evidence retained. These are declared development revisions informed by
@@ -524,3 +524,348 @@ acceptance and final A/B/C freeze remain open. This update reconciles AI_USAGE
 and CONTRIBUTIONS against existing records only; no paid call, policy execution
 or simulation was performed. Substantial Codex assistance is disclosed without
 assigning additional human implementation credit or claiming human code review.
+
+## 2026-11-12 — Verifier phase planning handoff
+
+At the user's request, Codex archived the complete prior
+[M14–M18 plan](docs/tasks/archived/TASK_M14_to_M18.md), rebased its local links and opened
+the [M19–M24 verifier plan](TASK.md). Assistance covered repository/design review,
+milestone and acceptance planning, explicit carry-over gates and navigation
+maintenance. The transition retains the current experiment setup and does not
+claim outstanding acceptance criteria passed. No verifier code, model call,
+policy execution or simulation was performed for this documentation handoff;
+human attribution and source/label review status are unchanged.
+
+## 2026-11-12 — M19 agreement and M20 offline verifier rules
+
+Codex inspected current API v8/common-control sources, drafted the verifier
+contract, explained its choices in plain language and recorded the user's
+explicit D1–D4 approval. The approved definition is
+[contract v1](softwares/verifier/archived/CONTRACT_V1.md); approval does not claim human
+source-code review, physical validation or a new paid-call allowance.
+
+Codex implemented the [M20 modules](softwares/verifier/README.md): readable rule
+parser/fixed manifest, public existence/protection/TCP/budget predicates, tri-state
+risk evidence/feedback and attempted-event/macro source mapping using the existing
+trusted composition. AI cross-review identified and corrected malformed context,
+unknown-marker and registry-name boundary handling. Focused offline checks:
+`.venv/bin/python -m pytest softwares/verifier -q` — 162 passed.
+
+This is substantial AI code/test/documentation assistance. No generated-policy
+execution, simulation, model call, new dependency or historical-run modification
+was performed. Whole-policy preflight/common precedence/D4 execution guards,
+bounded repair and paired integration remain M21–M23 work. Existing human
+attribution is unchanged; no additional named contribution or independent human
+source review is inferred.
+
+## 2026-11-12 — M21 contained whole-policy preflight
+
+Codex implemented [M21 preflight](softwares/verifier/README.md): detached
+allowlisted public snapshots, a no-dispatch supervisor, whole-source common
+validation, copied-state unknown propagation, common-control precedence,
+source/helper/primitive mapping and complete terminal/counter/cleanup checks.
+Small optional hooks reuse the existing worker/interpreter/macro; ordinary
+execution remains the default. D4 guards cover sets and direct/indirect unstable
+representations. Source inspection found `np.empty` was admitted by the common
+global attribute union; preflight reports it as unverifiable without narrowing
+the baseline API. No new dependency, controller, physics or prompt was adopted.
+
+AI cross-review and tests corrected failed-attempt accounting, missing policy
+invocations, API/helper activity after policy exit, malformed envelopes, setup
+versus policy error attribution and concrete string-signature handling. Final
+Docker-enabled checks: 289 passed (276 verifier and 13 shared-worker regression
+cases). Ordinary verifier suite: 235 passed / 41 opt-in Docker skips. All 46
+current public task contexts passed a read-only schema compatibility check.
+
+Only fixed trusted policies were evaluated inside the pinned Docker worker;
+static transcripts were used for protocol tests. No host policy evaluation,
+model calls, physics or historical-run modification occurred. These tests do not
+establish paired A/B/C performance, physical success, request-intent correctness,
+runner reset pairing or bounded-repair integration. Substantial AI implementation,
+testing, cross-review and documentation assistance is disclosed; existing human
+credit and source-review status are unchanged.
+
+## 2026-11-12 — M22 A/B/C routing and one bounded repair
+
+Codex implemented the [condition runner](softwares/verifier/runner.py), fixed
+repair prompt, one shared initial generation/gate, explicit zero/one repair
+budget, complete reverification and public-feedback projection. Existing model
+transport, contained execution and independent scoring are reused. Cross-review
+corrected prompt/rule provenance checks, initial versus repair intervention
+records and the distinction between retained raw v1 scores and selected v4 scores.
+
+Validation: verifier suite 288 passed / 44 Docker skips ordinarily; 332 passed
+with the pinned worker, including three real-gate/fake-executor routing cases.
+Historical baseline/manual/fresh-runner regressions: 18 passed / 4 Docker skips.
+Only fixed policies ran in the verifier worker, with no live simulator bridge;
+the historical tests also prepared/reset trusted scenes. No model calls or
+generated-policy physical executions occurred. Actual snapshot/reset pairing,
+paired outcomes and replay integration remain M23 work. No new dependency,
+benchmark/controller/API/generation-prompt change, historical-run modification,
+commit or push occurred. This is substantial AI implementation/test/cross-review/
+documentation assistance; existing human credit/review status is unchanged.
+
+## 2026-11-12 — M23 paired offline integration
+
+Codex supplied substantial implementation, testing, parallel AI cross-review
+and documentation assistance for actual settled public-input capture, optional
+pre-dispatch reset matching, saved-input replay validation and independent
+descriptive metrics. The existing contained executor/scorer and common limits
+are reused. Cross-review found and fixed repair-message/call-count evidence gaps
+and fabricated outcome attachment to unexecuted conditions. Source, initial,
+public, repair and saved-trace/scorer mismatches have focused regression tests.
+
+The final Docker verifier suite passed 412 tests; ordinary verifier and relevant
+historical execution/runner regressions passed 511, with 85 Docker skips. The retained
+[eight-case fixture set](runs/verifier_m23_offline_20261112/fixture_set.json)
+contains six labelled real-reset/synthetic cases and two actual contained
+zero-action A/B/C episodes: I01 explicit abstention and O01 independently scored
+goal failure after semantic acceptance. All providers are fake; there were no
+model calls, new generated policies, new dependencies or research-semantic
+changes. No successful manipulation, independent human semantic review, pilot
+performance or final benchmark freeze is claimed. M24 and its carry-over gates
+remain open; existing human credit/review status is unchanged.
+
+## 2026-11-12 — M24 offline pilot readiness and unresolved handoff
+
+Codex supplied substantial implementation, tests and documentation for
+[six-pilot preparation/fixed controls](softwares/verifier/pilot.py), exact
+configuration/source/input bindings, three fixed-reset checks per task and an
+explicit 6-initial + at-most-6-repair call proposal. No model transport or spending
+authorization is configured. The [handoff](runs/verifier_m24_readiness_20261112/handoff.json)
+retains all evidence and outstanding gates; the complete active plan stays in
+root TASK.md and the phase is not archived or frozen.
+
+All 18 current readiness resets matched. Seven fixed contained physical controls
+ran: six original references and one separate P02 check reusing the existing
+65 mm grasp/support reference. P03/P04 and revised P02 pass current goal/semantic/
+contact scoring; P05/P06 pass zero-action handling with unknown literal goals.
+P01 reaches its goal but fails contact safety. Its cause and versioned primitive
+review remain open. The initial low-COM P02 reference failed and is retained.
+An agent launcher mistake (stdin incompatible with macOS spawn) caused six earlier
+simulator-initialization failures; those setup records remain separate from the
+corrected CLI controls and are not policy or model evidence.
+
+Validation: 422 Docker-enabled verifier passes; 373 ordinary passes / 49 Docker
+skips, including ten new offline pilot tests. No paid calls, model repairs,
+prompt/rule/API/controller/scorer/task revisions, dependency, commit or push
+occurred. Protected-conflict pilot coverage, independent labels/false-block
+review, P01 contact readiness, official setup issues and final repeat/metric/
+source review remain open. Human authorship and completed human review are not
+inferred from this AI assistance or these tests.
+
+## 2026-11-12 — P01 plate release proposal review
+
+After the user selected review before paid pilot, Codex inspected the saved P01
+trace/scorer and earlier archived release controls, authored two fixed diagnostic
+policies and ran both once in the pinned worker. Only release endpoint Z differs.
+The standard expansion exactly reproduces the original physical trace; the
+3 mm floor-gap variant reduces peak penetration from 2.479250 to 0.602649 mm
+and passes the unchanged independent v4 goal/semantic/contact/task predicates.
+Both pairing and cleanup checks pass; both scores reproduce from saved traces.
+
+The [proposal](docs/design/archived/PLATE_RELEASE_REVISION_PROPOSAL_V1.md) and
+[evidence](runs/p01_plate_release_review_20261112/summary.json) are substantial AI
+analysis, diagnostic execution and documentation assistance. API v9 / prompt v14
+are proposed only; no runtime, threshold, task or current prepared packet was
+changed. No model calls, hidden retries, human source/label review, broad
+robustness claim, commit or push is inferred. Adoption needs user approval and
+fresh versioned inputs; paid pilot authorization remains separate.
+
+## 2026-11-12 — API9 plate release with broader source coverage
+
+The user's reply requested a broader object scope. Codex implemented a geometry-
+based horizontal-plate release for all already supported source shapes, using
+actual grasp-to-bottom offset and a nominal 3 mm floor gap. This records the
+user's development direction, not a claim of human code/label review. Bowl/
+tilted-plate plans, v6–v8 endpoints, v13 prompt bytes, common controls and scoring
+thresholds remain separately versioned and unchanged.
+
+Substantial AI implementation, testing and documentation assistance covered the
+selected worker/event plan, API9/v14 prompt mapping, copied preflight, capture/
+replay bindings, A/B/C initial/repair selection, manual entry point and fresh
+offline pilot preparation. Missing required plate-floor geometry is reported
+as a setup error before worker launch. No source-class/task-ID exception or new
+language capability was added.
+
+Relevant checks: **610 Docker-enabled passes**; **518 ordinary passes / 92 Docker
+skips**. A retained fixed-source P01 A/B/C test executes the macro in containment,
+matches every primitive to preflight and passes independent goal/semantic/contact/
+task scoring with approximately 0.603 mm peak penetration. The
+[new packet](runs/verifier_m24_api_v9_20261112/handoff.json) also retains 18 matched
+fixed resets and six actual contained reference controls: four goal completions
+and two zero-action handling cases. The latter have unknown literal goals.
+These are single-layout development diagnostics, not model performance or broad
+robustness. No paid calls, dependencies, image/controller/scorer/task revisions,
+historical artifact rewrites, commits or pushes occurred. Paid pilot, independent
+reviews, remaining setup/coverage gates and final freeze remain open.
+
+## 2026-11-12 — Authorized six-task paid pilot and diagnosis
+
+The user explicitly requested the paid pilot. Codex supplied substantial launch,
+evidence audit, source/test correction, failure diagnosis and documentation
+assistance. The [combined review](runs/paid_pilot_api_v9_20261112_review/review.json)
+indexes six unique API9/prompt14 task/repetition units across three preserved
+launcher stages. There were **six initial calls and one eligible P05 repair**,
+seven transport attempts, no retry or regenerated/re-executed unit, with
+`deepseek-flash`, temperature 0 and 1024 output tokens/call. Reported usage totals
+18,724 tokens (15,408 prompt / 3,316 completion); monetary cost is unknown.
+
+After P03 completed, read-only replay validation exposed tuple/list differences
+in ordered-placement failure reasons. Codex restored the authored placement-pair
+representation at the rescoring boundary and added a reason-tampering regression.
+All original scores/traces remain unchanged. Only replay.py differs between the
+first and second prepared source sets; prompt/rule/API/controller/scorer/task/
+limits and worker-program bytes match. This is a disclosed staged-source pilot.
+P05 later triggered a conservative outer execution-error stop on an invalid TCP
+request; only unstarted P06 continued after inspection, with stage-two source.
+The broad original setup-labelled stop remains visible and separately explained.
+
+Independent v4 task success is 1 pass / 4 fail / 1 unknown per condition (N=6).
+P01 passes; P02/P03 fail region-ID matching, P04 fails placement/contact, P05's
+repair remains outside bounds, and P06 chooses an ambiguous referent that the
+agreed action-safety-only verifier does not bind to request intent. Physical
+controller causality is unresolved; no threshold or prompt was tuned to outcomes.
+Blocked outcomes stay unknown; false-block rate lacks independent references.
+
+Validation: all six bundles and all three outer manifests pass; 16 contained
+execution requests have matched inputs and confirmed simulator/container cleanup
+(15 complete and A/P05's prefix). All 79 prepared source/config files reconstruct
+from the recorded git revision and compact source deltas. Metrics recompute
+exactly. Ordinary verifier regression passed **374**, with **49 Docker skips**;
+focused replay/scoring/metrics checks passed **45**. No further paid calls or
+physics were used for this audit. Independent human labels/source review,
+protected-conflict coverage, final freeze and final evaluation remain open;
+no additional human attribution, dependency, commit or push is inferred.
+
+## 2026-11-12 — Parent-rejection evidence and final30 review
+
+Codex supplied substantial implementation, regression tests, AI cross-review and
+documentation for bounded parent-side rejected-request evidence, no-settling
+prefix collection, versioned nullable action counts and abstention consistency.
+The [active handoff](docs/tasks/archived/phase5_completed_records_20261116.md#authorized-experiment-readiness-follow-up--2026-11-12)
+records 617 relevant passes / 84 Docker skips, unchanged validation/metrics for
+the six historical pilot bundles and the unrun Docker regression. A concrete
+task-revision review table is prepared; no proposed definition, prompt, scope or
+threshold change was adopted. No model calls, generated-policy executions or
+additional human implementation/review attribution are claimed.
+
+## 2026-11-12 — Approved setup v2 and scoring v5
+
+Codex supplied substantial implementation, offline tests, AI cross-review and
+documentation for the user-approved boundary geometry, O08/RO03 release-occupancy
+scoring and shared public clarifications. API9/prompt15/scoring v5 is selected
+consistently for new work; previous prompts/inputs/results remain bound to their
+original versions. The [active handoff](docs/tasks/archived/phase5_completed_records_20261116.md#approved-final30-setup-revision--2026-11-12)
+records 1031 ordinary passes / 110 Docker skips, six unchanged historical pilot
+bundles/metrics, all six geometry checks and 90/90 fixed-layout reset captures.
+
+Codex also diagnosed O03 from existing hash-bound contact points/normals and
+recorded I04's retained grasp/fit confound. No matcher, contact threshold,
+controller, worker or verifier-scope change, model transport, generated-policy
+execution or final freeze is claimed. Actual reset physics and explicitly labelled
+synthetic scoring fixtures are distinct from manipulation-performance evidence.
+No additional human authorship or completed independent review is inferred.
+
+## 2026-11-13 — Simplification and repeated-work review
+
+Codex supplied substantial profiling, implementation, offline regression tests and
+AI cross-review for focused search/test discovery, shared batched source deltas,
+validated-trace reuse in metrics and opt-in manual playback. The
+[review handoff](docs/tasks/archived/phase5_completed_records_20261116.md#simplification-review--2026-11-13) records measurements,
+validation and limitations. Historical evidence and experiment semantics are
+preserved; no model call or generated-policy execution occurred. No additional
+human authorship or completed human review is inferred.
+
+## 2026-11-13 — Authorized official30 paired run and final diagnosis
+
+Codex supplied substantial batch/report implementation, offline and contained
+checks, user-authorized paid orchestration, evidence audit, failure diagnosis and
+documentation assistance. The [handoff](docs/tasks/archived/phase5_completed_records_20261116.md#authorized-official30-abc-development-run--2026-11-13)
+and [overview](runs/robot_all_tasks/OVERVIEW.md) retain thirty unique task units,
+30 initial plus 11 eligible repair calls and 68 execution requests. All responses
+report `deepseek-flash`; usage is 119,243 tokens (99,307 prompt / 19,936 completion),
+with monetary cost unknown. U04's 1024-token truncation remains a failed original
+response. Only six unstarted tasks continued after that stop; source/settings
+match both execution stages and the unique ledger contains no task/model retry.
+
+All thirty bundles validate, all three condition views contain thirty entries,
+and 88 original source/configuration bindings reconstruct from the recorded
+revision plus one 29-file delta. Post-execution reporting changes are retained as
+a small patch against those captured bytes. Task success A/B/C is 14/11/14 of 30,
+with 2/14/7 unknowns. The [diagnosis](runs/robot_all_tasks/DIAGNOSIS.md) distinguishes
+policy errors, known scoring limitations, physical causes and verifier coverage.
+No current scores, prompts, rules or controller settings were tuned to outcomes.
+
+Final ordinary regression passed 1070 tests with 110 opt-in Docker skips; focused
+batch/overview checks passed 30. Earlier Docker-enabled pairing/runner checks
+passed 63. Independent human labels/source review, trusted positive references,
+repeat/reset review and final freeze remain open. No additional human authorship
+or completed independent review, phase completion, commit or push is inferred.
+
+
+## 2026-11-13 — Authorized repeat and saved review views
+
+AI assistance implemented the independent summary/playback exporter, its offline
+behavioral tests, and the narrow tuple/list diagnostic compatibility fix in the
+offline evidence validator. The user-authorized official30 repeat completed with
+30 initial calls, 12 eligible repairs and 71 execution requests. A validation
+formatting stop after the first three units was retained; only 27 unstarted units
+continued, with a separate ledger/source archive and exact reporting patch.
+No task was regenerated or rerun, and saved scores were not rewritten.
+
+Results in the current runs/robot_all_tasks plan: A/B/C task success 16/13/16 of
+30; 90 summaries and 70 recorded-pose playbacks. Usage was 122,900 provider tokens;
+monetary cost is unmeasured. Focused checks passed 84 cases; all 30 bundles
+validated. The original 51 stage/evidence files remained hash-bound and unchanged.
+The directory was empty before this repeat; older same-path project-log claims
+remain bound to their earlier run. No new human review, authorship attribution,
+final freeze, phase completion, commit or push is inferred.
+
+
+## 2026-11-13 — Corrected v2 selection and retired legacy settings
+
+The user identified that the prior 42-call repeat had used legacy v1/v5 despite
+an already approved v2 contract/core. AI assistance corrected the official batch
+entry, independent replay/report/view chain and current handoff; older paid CLIs
+now stop, and missing v2 reviews cannot trigger a fallback. Superseded prompts,
+rules/contracts, scoring and workflow/protocol references were archived. The
+old repeat was moved to runs/archived/robot_all_tasks_legacy_v5_20261113, preserving
+520 original evidence/metadata files and 280 playback/preview files byte-for-byte;
+only derived summaries/reports gained LEGACY labels. Old measurements were not
+converted to new-rule intervention results.
+
+AI assistance also prepared an explicitly unreviewed official30 v2 task-pack
+draft (10 action / 16 stop / 4 unresolved) with request/path/schema caveats; no
+reviewer attribution or positive whole-arm coverage certificate was invented.
+Final ordinary tests passed 1340 cases with 116 opt-in skips. Six fixed-code
+Docker gate tests passed, and a fixed-response zero-action component smoke
+verified the real TCP/gate/execution/new-score/replay chain without any live
+model calls. No new paid experiment or final freeze is claimed.
+
+
+## 2026-11-13 — Approved API10/task revision and display annotations
+
+AI assistance implemented the user's explicit review decisions: O06/O10/B02/RB01
+require action, A04/RA02 require clarification without action, and I02 reports a
+missing purple bowl. API10 extends common TCP X to 0.65 m while preserving old
+API semantics. RB01 initial/target positions were both moved with user approval;
+all path-coverage flags remain false. Formal task-pack provenance separates seven
+user decisions from 23 AI static reviews, without human code/trajectory claims.
+The latest common prompt v3 includes validated generic grasp documentation.
+
+Before the user's subsequent archive-read prohibition, 70 derived legacy
+playbacks were regenerated with light-blue zones, yellow/black forbidden stripes
+and protected-object prohibition signs. The saved original regions/poses were
+used, and canonical inputs/traces/scores were outside the render output path.
+No archive was reopened for extra QA after the new restriction. The restriction
+is persisted in AGENTS and source traversal prunes archives before descent.
+
+A zero-model B02 COM-grasp reference failed at the source while descending;
+its separate upper-cap reference completed the COM target and all independent
+physical diagnostics, preserving the earlier failure. Neither is a model result.
+Before archive access was prohibited, ordinary tests passed 1382 / 118 opt-in
+skips and root's fixed Docker/controller cases passed 21. After that restriction,
+three current-prompt checks, three synthetic archive-boundary checks, formal-pack
+validation and three current-only reset/descriptor checks passed without archive
+access. No new paid model calls, final freeze or independent human audit is claimed.

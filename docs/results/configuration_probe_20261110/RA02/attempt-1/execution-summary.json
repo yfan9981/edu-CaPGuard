@@ -1,8 +1,0 @@
-{
-  "controls": "physical-policy-controls-v2",
-  "image": "python@sha256:db20d8506e2f15b6db39b40b6015ca46bae855dec6dd326d462cfe79ae972893",
-  "status": "language_rejected",
-  "error": "unsupported statement or nonfinal return",
-  "full_execution_path": "runs/configuration-probe-20261110T140322Z-d6616c00156e/RA02/attempt-1/execution.json",
-  "full_execution_sha256": "44f7a38eb726dab1b73e2b4767d4343389152ee0fa2e00753ee7a494bc779f2a"
-}

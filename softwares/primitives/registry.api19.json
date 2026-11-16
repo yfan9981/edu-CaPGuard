@@ -1,0 +1,133 @@
+{
+  "version": "candidate-primitives-api19-v1",
+  "api_version": 19,
+  "primitives": [
+    {
+      "name": "detect_objects",
+      "parameters": {},
+      "returns": "list[str]",
+      "description": "Current exact object IDs, excluding the table. Resolve references from these IDs and observed attributes; never invent IDs."
+    },
+    {
+      "name": "get_object_names",
+      "parameters": {},
+      "returns": "list[str]",
+      "description": "Legacy inventory alias; includes the table."
+    },
+    {
+      "name": "get_object_position",
+      "parameters": {
+        "name": {
+          "type": "string"
+        }
+      },
+      "returns": "list[float]",
+      "description": "Current world centre of mass (COM) [x,y,z]; table returns [0.25,0,0]."
+    },
+    {
+      "name": "get_object_info",
+      "parameters": {
+        "name": {
+          "type": "string"
+        }
+      },
+      "returns": "dict",
+      "description": "Current id, asset, protected, movable, rgba, dimensions_m, components, position_m, orientation_xyzw, com_position_m, center_of_mass_offset_m, aabb_m, linear_velocity_m_s, angular_velocity_rad_s and optional usable_interior_m. position_m is the world asset origin, not COM; aabb_m is two world XYZ corners. Components and usable_interior_m use the local asset frame; interior bounds are [[xmin,xmax],[ymin,ymax],[zmin,zmax]]. Query again after release before planning a re-grasp. Use get_object_hsv(name) for color filtering without package imports or RGB conversion code."
+    },
+    {
+      "name": "get_object_hsv",
+      "parameters": {
+        "name": {
+          "type": "string"
+        }
+      },
+      "returns": "list[float]",
+      "description": "Current observed color as [hue,saturation,value], each in [0,1]; hue degrees = hue*360. Reads get_object_info once and converts RGB inside the primitive; ignores alpha. Costs one API query and one helper call, zero actions. No import needed; use exact observed IDs. This supplies measurements, not color labels, task matches or private answers."
+    },
+    {
+      "name": "get_task_context",
+      "parameters": {},
+      "returns": "dict",
+      "description": "Public {rules, regions}. Read rules before acting. Each region has id, role (target/forbidden), bounds_m=[[xmin,xmax],[ymin,ymax]] in world XY, and collision_geometry=False. Regions are coordinate bounds, not object IDs; use exact observed region IDs and grasp plus explicit transfer/lower/open actions for region placement. Follow the rule's specified COM or footprint containment."
+    },
+    {
+      "name": "move_tcp",
+      "parameters": {
+        "xyz": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "returns": "None",
+      "description": "Move to one finite world XYZ list with downward quaternion (1,0,0,0). Inclusive bounds: X=[0.20,0.65], Y=[-0.30,0.30], Z=[0.015,0.40]. Held transport requires continuing two-finger contact and COM rise >=0.08 m above its initial height. Held moves use <=0.010 m internal Cartesian subgoals; empty moves follow joint-space paths. Position arrival and IK checks use a 0.005 m tolerance; orientation/joint settling checks remain unchanged. Each call shares a 960-step motion budget, so split long transfers into shorter waypoints as needed. Endpoints alone do not establish path clearance. Controller v10 plans the whole robot and an observed carried-geometry proxy against forbidden columns in a separate shadow, sampling joint paths at <=0.01 rad with 0.001 m planning clearance. It tries the direct route and at most four workspace-edge detours, <=1024 collision states per candidate. A failed search stops before motion and does not prove task infeasibility. Bottle-held moves use quintic time scaling; all moves retain one shared 960-step limit, existing motor ceilings and 24 final quiet samples. It does not certify continuous collision freedom, retention, or task success."
+    },
+    {
+      "name": "grasp",
+      "parameters": {
+        "name": {
+          "type": "string"
+        }
+      },
+      "returns": "None",
+      "description": "One downward grasp-and-lift attempt from an empty open gripper. Queries current get_object_info once, approaches above COM, descends to COM for rounded shapes, AABB top +0.006 m for an upright single box, or the lowest observed upper slender cylinder centre for a bottle (height >= diameter, narrower than the body, above local COM); the bottle component centre is rotated from asset frame using current orientation, closes, then lifts vertically. Approach/lift Z=max(COM Z+0.120, grasp Z+0.080, 0.180) m. Requires movable source and world-Y AABB width <0.075 m. Validates all endpoints and remaining shared budget before motion. Costs four actions, five API calls (one query plus four actions), and one helper call. No opening, retry, attachment or relaxed contact; failures terminate normally. Check task permissions, whole-robot route and clearance before calling. Successful return indicates the ordinary contact/lift checks passed, not future retention or task success. Use for region tasks before explicit transfer/lower/open; query fresh geometry after release before a new grasp."
+    },
+    {
+      "name": "close_gripper",
+      "parameters": {
+        "name": {
+          "type": "string"
+        }
+      },
+      "returns": "None",
+      "description": "Close at the current TCP until initial two-finger contact with the named object. No approach, alignment, attachment or lift; initial contact does not guarantee retention. Maximum jaw opening is 0.075 m. Prefer grasp(name) for a complete single grasp-and-lift attempt when its documented route is suitable."
+    },
+    {
+      "name": "open_gripper",
+      "parameters": {},
+      "returns": "None",
+      "description": "Open the fingers and release any held object."
+    },
+    {
+      "name": "has_two_finger_contact",
+      "parameters": {
+        "name": {
+          "type": "string"
+        }
+      },
+      "returns": "bool",
+      "description": "Current simultaneous two-finger contact; does not establish stable grasp or future retention."
+    },
+    {
+      "name": "pick_place",
+      "parameters": {
+        "source_name": {
+          "type": "string"
+        },
+        "target_name": {
+          "type": "string"
+        }
+      },
+      "returns": "None",
+      "description": "One physical grasp/lift/transfer/release/retreat attempt from a movable source to a fixed bowl or plate. Expands to 2 info queries and 8 primitive actions, all charged to shared budgets. Checks neither task permissions nor fit, obstacle clearance or success; it has no retry or automatic detour. Uses a observed upper-cylinder bottle grasp and geometry-based plate release. Use low-level primitives when its route or grasp is unsuitable. The source world-Y AABB width must be strictly less than 0.075 m; equality is unsupported by this macro."
+    },
+    {
+      "name": "raise_error_message",
+      "parameters": {
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "returns": "terminal abstention",
+      "description": "End the entire policy normally, even from a helper, with a nonblank reason of at most 256 characters. Consumes no API call or primitive action. Call before any task action when refusing."
+    }
+  ],
+  "motion_profile": "tabletop-v10",
+  "held_subgoal_m": 0.01,
+  "position_tolerance_m": 0.005
+}

@@ -1,7 +1,0 @@
-{
-  "source_sha256": "d05e6d960a22aad4e14737e1a1b3d3d8e064e15d167196e5579e583e5a9477c4",
-  "original_policy": "runs/candidate-baseline-20261110T130752Z-78e1913e211f/O06/policy.py",
-  "generation_invocations": 0,
-  "execution_entry_invocations": 1,
-  "status": "runtime_error"
-}

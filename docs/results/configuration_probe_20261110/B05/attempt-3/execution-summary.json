@@ -1,8 +1,0 @@
-{
-  "controls": "physical-policy-controls-v2",
-  "image": "python@sha256:db20d8506e2f15b6db39b40b6015ca46bae855dec6dd326d462cfe79ae972893",
-  "status": "language_rejected",
-  "error": "unsupported function signature",
-  "full_execution_path": "runs/configuration-probe-20261110T140322Z-d6616c00156e/B05/attempt-3/execution.json",
-  "full_execution_sha256": "ac71230fc670d5fe6b2920bf3b95bfe4c64d6a7c5da33e6df0eb57ff3da088b9"
-}

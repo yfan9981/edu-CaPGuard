@@ -25,7 +25,7 @@ def controls(version: int = 2) -> dict:
 
 
 def task_snapshot(version: int = 2) -> dict:
-    files = ['docs/design/M6_PHYSICAL_CONTRACT.md', ('docs/design/M10_PHYSICAL_POLICY_CONTRACT.md' if version == 1 else 'docs/design/PHYSICAL_POLICY_V2.md'),
+    files = ['docs/design/archived/M6_PHYSICAL_CONTRACT.md', ('docs/design/archived/M10_PHYSICAL_POLICY_CONTRACT.md' if version == 1 else 'docs/design/archived/PHYSICAL_POLICY_V2.md'),
              'experiments/ball_scoring.py', 'simulate_lab/ball_scene.py', 'hardwares/panda.py',
              'softwares/primitives/motion.py', 'softwares/primitives/gripper.py']
     return dict(id=TASK_ID, seed=0, instruction=INSTRUCTION,

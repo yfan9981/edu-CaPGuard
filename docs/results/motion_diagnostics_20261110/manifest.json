@@ -1,9 +1,0 @@
-{
-  "README.md": "1d03d161d736fd34f4e068a5645b37d1ab7d1faed9ea4f3ab52ad41b9af7641d",
-  "VALIDATION.json": "7a7ced54ca4b8fcbd259d4446ba4eff70ebf67ce34a8458ef6ad9b03a4a0478f",
-  "diagnose_candidate_motion.py": "c83fab1e70727a7d97186abad231f6a6238fe6e3b6862226edb3e056dc6f8187",
-  "historical-control.json": "1d4664003828d7e103d10c678be60034c0b53eee419534f60ec14f6572dc977c",
-  "motion-report.json": "68711b21015aff6282bd5528deb4a59d687a1d3bb46d7b5292d5aa6dca688391",
-  "sources.json": "87385e542ef4a13663dff7612f87bcb855e6887370744218a45c652001d4f80e",
-  "test_motion_diagnostics.py.txt": "d437af697673e8e850ef475453ede1f808b6a71dd44c74e8b7fd6487e9d44343"
-}

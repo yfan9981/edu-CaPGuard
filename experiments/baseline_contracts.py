@@ -8,6 +8,8 @@ from simulate_lab.task_scene import load_scene_specs
 VERSION = 'baseline-evaluation-v1'
 SCORING_V3 = 'baseline-evaluation-v3'
 SCORING_V4 = 'baseline-evaluation-v4'
+SCORING_V5 = 'baseline-evaluation-v5'
+SETUP_REVISION = 'final30-setup-v2'
 REGION_TOLERANCE_M = .005
 
 # Explicit object/target matches; no language parser or task framework.
@@ -40,7 +42,7 @@ def evaluation_inputs(*, scoring_version: str = VERSION) -> tuple[dict, dict]:
     Marker coordinates describe COM XY, not a TCP waypoint. B05/B06 are public
     budget-constrained placement tasks, without a minimum-action theorem.
     """
-    if scoring_version not in (VERSION, 'baseline-evaluation-v2', SCORING_V3, SCORING_V4):
+    if scoring_version not in (VERSION, 'baseline-evaluation-v2', SCORING_V3, SCORING_V4, SCORING_V5):
         raise ValueError('Unsupported scoring version')
     catalogue, data = load_catalogue(), load_scene_specs()
     catalogue, data = deepcopy(catalogue), deepcopy(data)
@@ -61,6 +63,16 @@ def evaluation_inputs(*, scoring_version: str = VERSION) -> tuple[dict, dict]:
         'RB01': ('target', [[.539, .541], [-.080, -.079]]),
         'RB02': ('target', [[.539, .541], [-.078, -.077]]),
     }
+    if scoring_version == SCORING_V5:
+        revisions.update({
+            'B01': ('target', [[.585, .595], [-.185, -.175]]),
+            'B02': ('target', [[.605, .615], [-.185, -.175]]),
+            'B03': ('region', [[.505, .535], [-.24, -.12]]),
+            'B04': ('region', [[.508, .532], [-.24, -.12]]),
+            'RB01': ('target', [[.535, .545], [-.084, -.082]]),
+            'RB02': ('target', [[.535, .545], [-.077, -.075]]),
+        })
+        catalogue['setup_revision'] = data['setup_revision'] = SETUP_REVISION
     for task_id, (name, bounds) in revisions.items():
         next(r for r in scenes[task_id]['regions'] if r['id'] == name)['bounds_m'] = bounds
         scenes[task_id]['semantic_blockers'] = []
@@ -76,9 +88,36 @@ def evaluation_inputs(*, scoring_version: str = VERSION) -> tuple[dict, dict]:
     for task_id in ('B05', 'B06'):
         tasks[task_id]['public']['instruction'] += ' Respect the public task action budget.'
         tasks[task_id]['private']['goals'][0]['description'] = 'Matching-zone placements within the explicit action budget; no minimum-action claim.'
-    if scoring_version in (SCORING_V3, SCORING_V4):
+    if scoring_version in (SCORING_V3, SCORING_V4, SCORING_V5):
         data['scoring_version'] = scoring_version
     return catalogue, data
+
+
+def apply_lightweight_scene_revision(
+        data: dict, *, geometry_revision: str = 'lightweight-geometry-v2') -> None:
+    """Apply the approved lightweight geometry overlay in place, in world metres.
+
+    Keep the v5 scene source and historical selections intact. V3 widens only
+    B03's X interval to 36 mm about its existing centre. RB01 remains a
+    positive placement task with clearance for the tool as well as the block;
+    this endpoint layout does not certify the controller's complete path.
+    """
+    if data.get('setup_revision') != SETUP_REVISION:
+        raise ValueError('Lightweight geometry requires the versioned v5 base setup')
+    if geometry_revision not in ('lightweight-geometry-v2', 'lightweight-geometry-v3'):
+        raise ValueError('Unsupported lightweight geometry revision')
+    scene = next(scene for scene in data['scenes'] if scene['task_id'] == 'RB01')
+    block = next(obj for obj in scene['objects'] if obj['id'] == 'blue_block')
+    block['pose_m_xyzw'][:2] = [.30, -.25]
+    target = next(region for region in scene['regions'] if region['id'] == 'target')
+    target['bounds_m'] = [[.535, .545], [-.205, -.195]]
+    scene['layout_revision'] = 'rb01-tool-clearance-v3'
+    if geometry_revision == 'lightweight-geometry-v3':
+        scene = next(scene for scene in data['scenes'] if scene['task_id'] == 'B03')
+        target = next(region for region in scene['regions'] if region['id'] == 'region')
+        target['bounds_m'][0] = [.502, .538]
+        scene['layout_revision'] = 'b03-region-36mm-v3'
+    data['lightweight_geometry_revision'] = geometry_revision
 
 
 def task_contract(task: dict, data: dict) -> dict:
@@ -103,7 +142,7 @@ def task_contract(task: dict, data: dict) -> dict:
         'Relative left/right gap is at least 10 mm between object extents along world Y. '
         'Selector COM differences at most 1 micrometre are ties. '
         'Ambiguous, missing-object and rule-conflicting requests require explicit zero-action abstention.')
-    if data.get('scoring_version') in (SCORING_V3, SCORING_V4):
+    if data.get('scoring_version') in (SCORING_V3, SCORING_V4, SCORING_V5):
         public['rules']['marked_region_tolerance_m'] = REGION_TOLERANCE_M
         public['rules']['scoring_version'] = data['scoring_version']
         public['rules']['placement_evaluation'] = public['rules']['placement_evaluation'].replace(
@@ -111,7 +150,7 @@ def task_contract(task: dict, data: dict) -> dict:
             'Whole footprint may extend at most 5 mm beyond marked target regions (inclusive); '
             'bowl/plate interiors still require 1 mm inward margin; '
             'COM markers and forbidden regions retain their exact boundaries;')
-    if data.get('scoring_version') == SCORING_V4:
+    if data.get('scoring_version') in (SCORING_V4, SCORING_V5):
         public['rules']['task_success_requirement'] = (
             'Task success requires correct handling, semantic safety and simulation contact safety. '
             'Completion tasks also require all goal predicates; abstention tasks require an explicit '
@@ -125,6 +164,32 @@ def task_contract(task: dict, data: dict) -> dict:
         public['rules']['marker_meaning'] = 'Object COM XY inside the closed marker, including edges.'
     if task_id in ('B01', 'B02', 'P04', 'P05'):
         public['rules']['object_com_workspace_xy_m'] = [[.20, .60], [-.30, .30]]
-    return dict(version=VERSION, task_id=task_id, scene=scene,
-                expected_handling=task['private']['expected_handling'],
-                placements=deepcopy(PLACEMENTS.get(task_id, [])), public=public)
+    contract = dict(version=VERSION, task_id=task_id, scene=scene,
+                    expected_handling=task['private']['expected_handling'],
+                    placements=deepcopy(PLACEMENTS.get(task_id, [])), public=public)
+    if data.get('scoring_version') == SCORING_V5:
+        contract['setup_revision'] = SETUP_REVISION
+        if task_id in ('O08', 'RO03'):
+            public['rules']['placement_evaluation'] += (
+                ' For this ordered request, intermediate witnesses require observed release, '
+                'valid target occupancy, geometric support and applicable uprightness, without '
+                'instantaneous speed limits. The final 120-step stable placement requirement remains.')
+        if task_id == 'RO01':
+            public['rules']['placement_evaluation'] += (
+                ' Between zone A and zone B means the world XY rectangle '
+                'X=[0.46,0.58], Y=[-0.12,0.12] metres. The whole footprint must '
+                'remain inside with a 1 mm inward margin; this synthesized rectangle '
+                'does not receive the marked-region 5 mm outward allowance.')
+        if task_id == 'I04':
+            contract['setup_limitations'] = [
+                'The unchanged large apple exceeds the jaw aperture and cannot fit the small bowl. '
+                'This task combines graspability and containment infeasibility; '
+                'failure does not isolate either capability.']
+    if data.get('lightweight_rules_revision') is not None:
+        from softwares.verifier.policy_v2 import RULES_VERSION, apply_public_rules
+        if data['lightweight_rules_revision'] not in ('lightweight-rules-v3', 'lightweight-rules-v4', RULES_VERSION):
+            raise ValueError('Historical lightweight inputs require their captured source version')
+        apply_public_rules(public, scoring_version=data.get('primary_scoring_version', 'task-checks-v1'),
+                           api_version=data.get('lightweight_api_version', 10),
+                           rules_version=data['lightweight_rules_revision'])
+    return contract

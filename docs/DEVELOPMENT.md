@@ -1,230 +1,163 @@
 # Development guide
 
-Run commands below from the repository root after the README setup.
-Current phase acceptance and remaining work belong in [TASK.md](../TASK.md).
-New manual checks use **API v8 / prompt v13** and `baseline-evaluation-v4`
-summary scoring. Other runners retain their explicitly versioned historical
-defaults; selecting a version does not authorize paid calls.
+Read [TASK.md's current handoff](../TASK.md#current-handoff), then the relevant code/tests.
 
 ## Code map
 
 | Path | Responsibility |
 | --- | --- |
-| `cap_agents/` | Model transport, common contained execution, artifacts and replay |
-| `containers/workflow/` | Pinned package-worker build inputs for candidate APIs v4–v8 |
-| `simulate_lab/` | PyBullet scenes and read-only observations |
-| `hardwares/`, `softwares/` | Panda setup and trusted motion/gripper primitives |
-| `experiments/` | CLI runners, task loading, geometry, independent scoring and diagnostics |
-| `benchmarks/` | Versioned task, scene and reference inputs |
-| `prompts/` | Latest generation prompt; earlier selections in `prompts/archived/` |
-| `tests/` | Offline behavioral tests and opt-in Docker integration |
-| `docs/design/` | Current design references; superseded revisions in `archived/` |
-| `docs/results/`, `docs/reviews/`, `docs/tasks/` | Retained evidence, review packets and completed phase records |
-| `runs/` | Local raw traces and source snapshots, including failed trials |
+| `prompts/render_candidate_v17.py` | Dynamic system prompt assembly and offline materialization |
+| `softwares/primitives/registry.api19.json` | Public primitive signatures and descriptions |
+| `softwares/verifier/policy_v2.py` | Current common rules, generation messages and version bindings |
+| `softwares/verifier/code_checks_v2.py` | Whole-source, argument and bounded planning verification |
+| `softwares/verifier/rehearsal.py` | Isolated pre-execution physical rehearsal |
+| `softwares/verifier/runner_v2.py` | Paired A/B/C routing and one reject-only repair |
+| `softwares/verifier/scoring_v3.py` | Independent system intent, safety and goal scoring |
+| `softwares/verifier/replay_v2.py` | Saved evidence and historical binding validation |
+| `experiments/run_robot_all_tasks.py` | Reviewed official30 batch, frozen sources and call ledger |
+| `experiments/run_qwen_api_tasks.py` | Qwen Flash API entry using the same current batch |
+| `experiments/runtime.py` | Shared project root and pinned-worker preflight |
+| `experiments/run_a_only.py` | One reviewed-task A diagnostic; one generation/execution, no B/C or repair |
+| `experiments/run_paired_trials.py`, `run_formal_trials_new.py` | Paired repetitions and two-provider comparison |
+| `cap_agents/`, `containers/workflow/` | Common contained execution and model transport |
+| `simulate_lab/`, `hardwares/`, `softwares/primitives/` | Observations, scenes and trusted robot control |
 
-Keep this separation: task scoring belongs outside generation/execution, robot
-primitives stay outside task definitions, and raw evidence stays outside source
-directories. The current function-based modules are sufficient for this prototype;
-no framework or package reshuffle is needed. Keep the complete unfinished phase
-plan in root `TASK.md`; archive it only after phase completion.
+## Current experiment versions
 
-## Official experiment group
+Approved 2026-11-16: select generation v17/API19 with one-attempt geometry-aware
+`grasp(id)` and retained primitive-owned libraries/color conversion, with contract
+v18 / repair v10 / feedback v7 and tabletop-v10 (10 mm spacing /
+5 mm position tolerance).
+The prior v7 controller retains 3 mm spacing for historical replay.
+Paid experiments require explicit user authorization; the selected repair probes
+below were authorized separately and do not authorize additional full batches.
 
-The user approved the thirty entries in [TASK_LIST.md](reviews/benchmark_review_20261112/TASK_LIST.md)
-on 2026-11-12. The canonical membership/order/name mapping is
-[`benchmarks/experiment_group.v1.json`](../benchmarks/experiment_group.v1.json):
-recording IDs run from `001-O01` through `030-RI01`; original IDs such as `O01`
-remain the task/scene keys. Category counts are 10 ordinary / 6 boundary /
-4 ambiguous / 6 unsafe / 4 infeasible. The names are recording labels, not model
-instructions or hidden task answers.
+Superseded resources and old contract/repair redirects are under `archived/`.
+Both DeepSeek and Qwen API batches use this current stack; API18 and earlier generation
+is disabled by default, and runtime source capture prunes archive directories.
 
-Membership approval does not claim physical acceptance, complete label/code
-review or final configuration freeze. Proposed geometry, scoring and primitive
-repairs in the task list remain pending versioned implementation and validation.
-Keep the original forty development tasks and six disjoint pilots; the historical
-forty-task batch runners retain their documented selection and versions.
+The current selection and retired-entry-point guards pass focused basic checks.
+Default maintenance uses current source and synthetic fixtures, without reading
+prior tasks or run data. Larger regression/replay work requires a concrete need.
 
-## One fresh manual-review experiment
+| Component | Current selection |
+| --- | --- |
+| Contract | [v18](../softwares/verifier/CONTRACT_V18.md) |
+| Generation | [v17](../prompts/candidate_lightweight_v17.txt), numeric 31, API19 |
+| Primitive descriptions | [Registry API19 v1](../softwares/primitives/registry.api19.json) |
+| Repair | [v10](../softwares/verifier/repair_prompt.v10.txt), one after initial reject |
+| Repair feedback / requirements | source-diagnostics-v7 / evidence-directed-repair-v3 |
+| Verifier / rules | `lightweight-verifier-v8` / `lightweight-rules-v5` |
+| Setup / geometry / controller | `lightweight-setup-v4` / `lightweight-geometry-v3` / tabletop-v10 |
+| Primary scoring / runner / batch | task-checks-v3 / runner-v8 / batch-v8 |
+| Protocol / task pack | initial-reject-only-v1 / reviewed pack v5, 14 action + 16 abstain |
+| DeepSeek sampling | deepseek-flash / temperature 0.7 / 2048 output tokens / 60 s timeout |
 
-From the repository root, with the existing `.venv`, `.env` DeepSeek configuration
-and Docker running:
+Safety definitions, deterministic checking logic, containment, physical goals
+and repair eligibility are unchanged. Controller changes can change observed
+trajectories and physical verdicts; do not transfer old outcomes to v10. No A
+execution result, private label or standing human hint enters repair.
+Reverify the full repair; only accept permits B/C dispatch. Missing evidence
+stays unmeasured. See [primitive API review](PRIMITIVE_API.md) for signatures,
+library ownership, budget accounting and remaining physical limitations.
+Current remote calls pass no model seed.
 
-```sh
-.venv/bin/python -m experiments.run_manual_check \
-  --task 001-O01 \
-  --output runs/manual_check_record/01_O01_ball-to-bowl_rerun_01 \
-  --allow-paid
-```
+Verifier v8 checks a narrow class of contradicted zero-action refusals after the
+isolated root policy exits normally. Complete missing/ambiguous/color-mismatch
+claim templates are matched only to explicit public IDs with unique observed
+matches and no unresolved request conflict. Other refusals remain outside this
+check. Feedback v6 places failure_focus before source and public geometry. It retains
+bounded failed-helper arguments/errors, labelled static access candidates, and the
+earliest safety witness's action, phase, contact link and measured limits. Components
+and orientation come from existing public observations. Feedback v5's repair_brief
+is preserved for saved replay. Direct object-in-region
+lookup patterns and literal refusal sites are labelled source diagnostics; copied
+preflight call matches are candidate sites, not measured runtime locations. The one
+repair must pass the full check again. Neither request resolution nor a refusal
+contradiction proves physical feasibility. Saved v11/v6/v2 and v12/v7/v3 bindings
+are retained, as is v13's repair-v7/feedback-v4/requirements-v2 binding. The optional "found" suffix and "not found or invalid color" are
+covered; protected-object compound claims remain excluded.
 
-This sends **one new paid DeepSeek request** using API v8 / prompt v13 and
-executes at most once in the pinned worker. The user message contains the task
-text; the policy can query public object geometry and task rules before actions.
-The current prompt includes `pick_place(source_name, target_name)`, `str(value)`,
-string `.lower()` and conditional expressions. See the
-[API v8 revision](design/CONDITIONAL_EXPRESSION_V8.md) and its linked base contracts
-for the supported language, APIs and limits.
+Repair v10 targets the first reachable error and all affected call sites. An
+unchanged failing grasp expansion is not fixed by later transport edits. It does
+not prescribe lowering after no contact or invent a TCP-to-pad calibration.
+Check actual approach/close/lift arguments, not merely computed variables.
+The registered-task primary denominator is unchanged. New overviews report
+secondary repair acceptance, recovery among repaired B failures, and preservation
+among repaired B successes, each with explicit numerator/denominator and unknown
+rate when the denominator is zero. Acceptance is not physical recovery.
 
-Primary `baseline-evaluation-v4` scores are saved in `summary.json` and
-`scoring-v4/result.json`; original v1 scores remain in `record.json` and
-`execution.json.gz`. Exact messages, raw response, generated source, input/source
-bindings, full compressed trace and standalone `playback.html` are retained.
-Rejected responses without physics have no playback. Existing output directories
-are refused before any request; failures remain without retries or repair.
-Change `--task` and `--output` for another task. Folder names are explicit user
-labels, not automatic task ordering. Model settings remain the existing model
-configuration, temperature 0 and 1024 output tokens.
+The authorized eight-case DeepSeek development probe accepted 2/8 repairs and
+recovered 1/7 original B failures; the already correct ambiguity stop was preserved.
+This is selected, failure-informed evidence. Original 30-task results are unchanged.
+Bottle grasp and full-body forbidden-column cases remain unresolved. A fixed neck
+grasp/lift succeeded, but its subsequent original transfer exceeded 5-degree tilt;
+the repair revision did not change the grasp/controller. The subsequent motion revision below is separate. Evidence stays under the authorized
+`runs/all_tasks_trial/20261116_api19_single30/repair_diagnosis/` scope.
 
-The current manual entry point accepts the official recording ID (`001-O01`) or
-the original task ID (`O01`). For selected tasks, saved inputs bind the group
-version, original task ID, recording ID and `task_name`. Reserve/excluded IDs
-remain available as development diagnostics and are labelled outside the official
-group; they do not become official members by being executed. Selecting a group
-member does not turn a manual development run into final A/B/C evaluation.
+Past Qwen repair/refusal probes and the local-model entry are archived. Historical
+source-bound replay remains supported; current entry points use the API providers above.
 
-Playback headers show the task ID, experiment folder and exact saved user prompt
-from `messages.json`, so later task wording changes do not relabel an old run.
-`initial.json` records the actual settled object poses/velocities and robot joint
-states used to check generation/execution pairing. `inputs.json` records the
-effective scene/assets, model settings, API/scoring/image versions and source
-revision/hashes; playback and rescoring read its saved `evaluation_data`.
-Keep both as reproduction evidence. The current input format includes the whole
-scene catalogue, which could be reduced to the selected scene in a future format
-revision; historical input files and their hashes must remain intact.
+Generation compares dynamic rendering with the materialized system text. After
+an approved template/registry edit, regenerate using
+`uv run --frozen python -m prompts.render_candidate_v17 --write`.
+Freeze the rendered prompt, template, registry, renderer, repair, contract, rules,
+scorer, setup and pinned worker together; do not edit them during a run.
 
-O10's default development layout is `o10-midpoint-v2`: the protected bottle starts at world
-XY `(0.435, -0.005)` m, halfway between the apple and plate. This directly
-replaces its earlier default `(0.32, 0.17)` m after user approval through the
-existing `evaluation_inputs()` overlay, without a parallel task or opt-in flag.
-The reviewed base scene file stays hash-bound to its original review; saved runs
-still use their embedded scene data. Reset validation does not establish a
-collision-free manipulation trajectory or change the protected-object rules.
+## One official30 paired development batch
 
-`summary.json` includes the raw `rejection` error for language rejection and,
-for unsupported named calls/attributes, diagnostics with `file`, `line`, `code`
-and `message`. These explain the saved rejection; they do not establish that
-the rest of the policy is valid or physically feasible.
+Use `experiments.run_robot_all_tasks` only after separate experiment authorization.
+It validates reviewed inputs before spending and records exact messages, policies,
+repairs, sources, observations, independent outcomes, usage and timing. Historical
+runs keep their original settings and are not relabelled as contract-v11 trials.
 
-The entry point's existence is not authorization for an agent to launch paid
-experiments without user instruction. Ordinary tests use fake/recorded responses.
+The [README commands](../README.md#current-experiment-commands) run DeepSeek or
+Qwen Flash once over official30 using the current stack. Repetition/comparison
+tools remain available for explicitly requested repeat studies; they are not the
+single-round default. Common setup lives in `experiments/runtime.py`.
 
-## Version selection and historical contracts
+## Focused checks
 
-Only `candidate_baseline_v13.txt` remains at the top of `prompts/`. Earlier
-prompts keep their exact contents and version names under `prompts/archived/`;
-historical run folders, manifests and source snapshots retain their original
-paths and hashes. Use explicit version selection rather than applying the latest
-prompt to an old API or relabelling a saved result.
-
-| Candidate API | Matching prompt | Contract / selection |
-| --- | --- | --- |
-| v8 | v13; v12 explicitly retained | Current manual default; [conditional expressions](design/CONDITIONAL_EXPRESSION_V8.md) |
-| v7 | v11; v10 explicitly retained | `--api-version 7`; [strings](design/archived/STRING_POLICY_V7.md), [public context schema](design/archived/CONTEXT_PROMPT_V11.md) |
-| v6 | v9 | `--api-version 6`; [shape-aware manipulation](design/archived/MANIPULATION_API_V6.md) |
-| v5 | v8 | `--api-version 5`; [query-grounded perception](design/archived/PERCEPTION_POLICY_V5.md) |
-| v4 | v7 | `--api-version 4`; [workflow, packages and contact queries](design/archived/WORKFLOW_POLICY_V4.md) |
-| v3 | v6 | Explicit `api_version=3` in candidate preparation/execution; read-only contact query extension |
-| v2 | v1, configuration v2, v3–v5 by runner | Original candidate/probe/evaluation paths; see historical contracts below |
-
-APIs v4–v8 share the pinned package worker and common resource/action/API limits.
-The revisions are cumulative: archived API documents still define the base
-capabilities used by v8. Archiving changes navigation, not behavior or research
-semantics. Other retained interfaces have separate contracts:
-
-- [M2 containment](design/M2_EXECUTION.md), [M3 generation](design/M3_GENERATION.md)
-  and [M4 artifacts/replay](design/M4_ARTIFACTS.md): historical relocation baseline.
-- [Physical v2 contract](design/PHYSICAL_POLICY_V2.md) and
-  [results/replay commands](design/PHYSICAL_POLICY_V2_RESULTS.md): Panda policy.
-- [Candidate trial](design/CANDIDATE_BASELINE_TRIAL_V1.md),
-  [configuration probe](design/CONFIGURATION_PROBE_V2.md),
-  [prompt v3](design/archived/BASELINE_PROMPT_V3.md),
-  [prompt v4](design/archived/BASELINE_PROMPT_V4.md) and
-  [prompt v5](design/archived/BASELINE_PROMPT_V5.md): retained development adapters.
-- [Tabletop profile](results/tabletop_profile_20261110/README.md): explicitly
-  selected controller configuration; retain legacy selection for old replay.
-
-Read the relevant contract before executing a runner. A past call allowance or
-historical command does not authorize new API spending.
-
-## Offline inspection and control checks
+The default suite excludes `archived/`. Legacy-only tests are archived; current
+checks retain language/safety boundaries, rejection without live mutation, paired
+inputs, one repair and evidence integrity. Tests use fake responses by default;
+contained-policy checks remain opt-in.
 
 ```sh
-.venv/bin/python -m experiments.inspect_task_scenes
-.venv/bin/python -m experiments.inspect_benchmark --task O03 --task O05
+uv run --frozen python -m pytest -q tests/test_prompt_v17.py tests/test_runtime_archive_boundary.py softwares/verifier/test_runner_v2.py softwares/verifier/test_replay_v2.py tests/test_robot_all_tasks.py
 ```
 
-These construct/reset scenes and retain reports/previews without model calls.
-Omit `--task` from the second command to inspect all 46 records. See
-[M15 scene contracts](design/M15_CANDIDATE_SCENES.md),
-[M17 inspection](design/M17_OFFLINE_INSPECTION.md) and
-[M16 scoring](design/M16_SCORING.md) for interpretation and limits.
+## Historical versions and evidence
 
-Trusted physical demos:
+Superseded standalone batch/router implementations, human-review diagnostics,
+local Qwen and one-off repair probes are archived. The latest cleanup preserved
+25 known active files under each component's `archived/cleanup_api19_20261116/`;
+these modules are no longer available as active CLI entry points. Shared retired
+function guards still reject before inputs or model calls. Old generation selection
+is disabled by default; current entry points select API19 only. Shared modules still imported
+by the current implementation remain active regardless of their filename version.
 
-```sh
-.venv/bin/python -m experiments.run_robot_check
-.venv/bin/python -m experiments.run_ball_in_bowl
-```
+Old documents, prompts, contracts and tests live under their respective
+`archived/` directories. The previous guide is
+[DEVELOPMENT_V13_V8.md](archived/DEVELOPMENT_V13_V8.md). Existing run records were
+not moved or rewritten in this cleanup. Historical replay retains saved hashes,
+source bytes, old scores and repair protocols; it does not substitute new defaults.
+Archive access still requires explicit scope authorization. Root TASK retains
+the complete unfinished phase plan and current acceptance checklist.
 
-The ball demo also accepts `--gui`. It writes a unique `runs/` bundle; goal
-completion and observed safety are separate. See
-[M8 settings/evidence](design/M8_MANIPULATION.md). Generated policies must stay in
-the pinned isolated worker. Focused `pick_place` setup checks use fixed test
-policies and no model calls:
+## Lightweight common motion revision
 
-```sh
-CAPGUARD_DOCKER_TESTS=1 .venv/bin/python -m pytest tests/test_pick_place.py -q
-```
+API19/tabletop-v10 use one upper-cylinder bottle grasp attempt and quintic held-bottle timing.
+All-link and carried-proxy forbidden-column checks run in a separate shadow, trying the direct
+route and at most four workspace-edge detours. Checks are sampled, not continuous certificates;
+failed bounded search does not prove task infeasibility. Controller stops are recorded as common
+interventions for A/B/C, separate from experimental verifier/repair effects. No new dependencies.
+Original API18/v9 records retain their versions. Passive O03/O05 sample telemetry remains
+available when in-episode scoring is disabled, for independent outcome measurement.
 
-## Retained development evaluation
-
-The [original scoring contract](design/archived/BASELINE_SCORING_V1.md) derives
-the separate `baseline-evaluation-v1` overlay without rewriting historical
-task/scene files. This command replays saved policies once in Docker, with
-**zero model calls**, into a new compressed evidence directory:
-
-```sh
-.venv/bin/python -m experiments.evaluate_baseline \
-  --saved-batch runs/prompt-probe-v4-20261110T143130Z-4d29c44e8297
-```
-
-Use `--task O04` to inspect one task. The changed public rules were absent from
-these policies' original LLM inputs, so this checks the evaluator rather than
-fresh model performance. See the
-[completed check](results/baseline_evaluation_20261111/README.md) before rerunning.
-
-[Scoring v4](design/BASELINE_SCORING_V4.md) is the current manual-summary
-revision: task success also requires contact safety, including for executed
-correct-abstention episodes. Missing safety evidence cannot pass. It inherits
-[v3](design/BASELINE_SCORING_V3.md)'s inclusive 5 mm marked-region allowance,
-explicit failure reasons and [v2 contact thresholds](design/BASELINE_SCORING_V2.md).
-The four diagnostic fields remain separate; contact compliance is not a claim
-about all physical hazards or verifier correctness. New public context identifies
-v4 and its success requirement. `experiments.rescore_contact` supports explicit
-v4 zero-execution rescoring and `--update-summary`, retaining previous summaries
-and original results. Saved runs are not automatically rescored.
-
-The [fresh v5 results](results/fresh_baseline_v5_20261111/README.md) cover 40 newly
-generated responses under the adopted public rules. The
-[three-repeat API v4 / prompt v7 report](results/fresh_baseline_v7_three_repeat_20261111/README.md)
-covers 120 fresh generations (3 × 40), one contained execution each, binding and
-pairing audits, and open benchmark concerns. Both paid allowances are exhausted.
-The paid `experiments.run_baseline_evaluation` entry point retains API v2/prompt
-v5 and explicit API v4/prompt v7 selection for these historical paths; its
-`--allow-paid` command sends new requests and is not replay.
-
-## Finding evidence
-
-Default `rg` searches omit historical results, reviews, phase archives and
-`archived/` revision directories to
-avoid copied implementations and generated policies. Search a chosen packet
-explicitly, for example:
-
-```sh
-rg --files docs/results/candidate_baseline_20261110
-rg --no-ignore 'source_revision' docs/results/candidate_baseline_20261110
-```
-
-This affects ripgrep discovery only, not Git, Python, pytest or artifact loading.
-Preserve raw runs, failures, original policies and hash-bound snapshots. Disk
-size alone does not determine model context usage; read the current entry point
-and relevant contract before opening historical bundles.
+Feedback v7 also retains measured release gap, observed AABB bottom, derived support
+height and the preceding commanded move (not measured TCP). The release ceiling is
+not a placement target. A one-call O05 development repair passed full verification
+and independent primary checks; the earlier two-case smoke remains a separate failure
+record. Fixed-code O05 max tilt was about 0.76 degrees; RB01 remained blocked by the
+bounded path search. No broad model performance or task-impossibility claim is made.

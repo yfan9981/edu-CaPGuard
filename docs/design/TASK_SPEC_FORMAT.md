@@ -91,7 +91,7 @@ remain separate regardless of that decision.
 ## M15 candidate geometry sidecar
 
 M15 now supplies separate `capguard-scenes-candidate-v1` records with explicit
-provisional geometry and reset evidence; see [scene audit](M15_CANDIDATE_SCENES.md).
+provisional geometry and reset evidence; see [scene audit](archived/M15_CANDIDATE_SCENES.md).
 The original draft format and its null numeric fields/statuses are retained.
 The sidecar loader checks task/object/region IDs, asset mappings and seeds against
 this file; it does not promote draft labels or introduce scoring semantics.

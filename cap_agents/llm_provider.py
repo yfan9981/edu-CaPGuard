@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 class ModelSettings:
     model: str = 'deepseek-flash'
     temperature: float = 0.0
-    max_tokens: int = 1024
+    max_tokens: int = 2048
     timeout_seconds: float = 60.0
 
     def __post_init__(self) -> None:
@@ -42,6 +42,7 @@ class ProviderResult:
     attempts: int = 0
     endpoint: str | None = None
     redactions_applied: bool = False
+    request: dict | None = None
 
 
 def load_deepseek_config(path: Path, environment: dict | None = None) -> dict:
@@ -107,8 +108,8 @@ def complete_deepseek(messages: list[dict], settings: ModelSettings, *,
                       api_key: str, base_url: str = 'https://api.deepseek.com') -> ProviderResult:
     """Non-streaming POST, no redirects or automatic retries; socket timeout in s.
 
-    Raw successful response bodies are retained (up to 1 MiB). Error bodies,
-    headers, keys and transport exception text are never logged. Missing usage
+    Raw response bodies are retained (up to 1 MiB), including redacted HTTP
+    failures. Headers, keys and transport exception text are never logged. Missing usage
     is None, not zero. Thinking is explicitly disabled in the request.
     """
     validate_base_url(base_url)
@@ -118,12 +119,22 @@ def complete_deepseek(messages: list[dict], settings: ModelSettings, *,
     started = time.monotonic()
     connection = http.client.HTTPSConnection('api.deepseek.com', timeout=settings.timeout_seconds)
     try:
-        body = json.dumps(dict(model=settings.model, messages=messages,
-                               temperature=settings.temperature, max_tokens=settings.max_tokens,
-                               thinking={'type': 'disabled'}, stream=False), allow_nan=False)
+        request = dict(model=settings.model, messages=messages,
+                       temperature=settings.temperature, max_tokens=settings.max_tokens,
+                       thinking={'type': 'disabled'}, stream=False)
+        result.request = _redact(request, api_key)
+        result.redactions_applied = result.request != request
+        body = json.dumps(request, allow_nan=False)
         connection.request('POST', '/chat/completions', body.encode('utf-8'),
                            {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + api_key})
         response = connection.getresponse()
+        data = response.read(1024 * 1024 + 1)
+        if len(data) > 1024 * 1024:
+            result.error = dict(kind='response_size_limit')
+            return result
+        raw = data.decode('utf-8')
+        result.raw_response = _redact(raw, api_key)
+        result.redactions_applied = result.redactions_applied or result.raw_response != raw
         if response.status != 200:
             kind = {400: 'invalid_request', 401: 'authentication', 402: 'insufficient_balance',
                     403: 'permission', 404: 'model_or_endpoint_unavailable',
@@ -131,13 +142,6 @@ def complete_deepseek(messages: list[dict], settings: ModelSettings, *,
                     503: 'server_overloaded'}.get(response.status, 'http_error')
             result.error = dict(kind=kind, http_status=response.status)
             return result
-        data = response.read(1024 * 1024 + 1)
-        if len(data) > 1024 * 1024:
-            result.error = dict(kind='response_size_limit')
-            return result
-        raw = data.decode('utf-8')
-        result.raw_response = _redact(raw, api_key)
-        result.redactions_applied = result.raw_response != raw
         payload = json.loads(raw)
         # Python's decoder accepts NaN/Infinity, which are not valid API JSON.
         json.dumps(payload, allow_nan=False)

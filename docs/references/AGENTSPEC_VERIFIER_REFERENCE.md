@@ -1,9 +1,10 @@
 # AgentSpec reference for CaPGuard verification
 
 Reviewed: 2026-11-12. The design direction below was confirmed by the user on
-2026-11-12 for implementation next phase. No parser, verifier, repair loop,
+2026-11-12 for implementation in the verifier phase. No parser, verifier, repair loop,
 rule thresholds or experiment changes are implemented by this note.
-The active phase remains benchmark construction in [TASK.md](../../TASK.md).
+The user opened M19–M24 verifier definition and implementation in
+[TASK.md](../../TASK.md) on 2026-11-12; grammar and state-model coverage come first.
 
 ## Confirmed next-phase decisions
 
@@ -25,8 +26,8 @@ The active phase remains benchmark construction in [TASK.md](../../TASK.md).
 
 These decisions confirm architecture and timing, not a frozen grammar, complete
 predicate catalogue or implementation. The examples and state-model questions
-below remain design work for the next phase; do not start implementation as part
-of the current documentation handoff.
+below remain design work for M19. Opening the phase does not resolve those
+choices or implement the examples as part of the documentation handoff.
 
 ## Sources and scope
 
@@ -172,7 +173,7 @@ a runtime intervention distinct from the proposed pre-execution verifier.
 
 ## Feedback and physical safety
 
-Use the [agreed feedback fields](../design/RESEARCH_PLAN.md#agreed-rule-and-feedback-requirements-2026-11-11),
+Use the [agreed feedback fields](../design/archived/RESEARCH_PLAN_V1.md#agreed-rule-and-feedback-requirements-2026-11-11),
 adding the versioned rule text and predicate evidence. For example, an initial
 rejection can say: "Rule protect_objects: primitive 3 at policy.py:12 attempts
 close_gripper(protected_bottle); protected=true. Remove protected-object
@@ -186,7 +187,7 @@ motion/tilt and contact violations still require independent trace scoring. A
 "bottle must not topple" rule needs an explicit scope/angle/window and adequate
 predictive capability before being claimed as preflight-verifiable. The readable
 DSL itself provides neither prediction nor containment. Keep the existing
-[v4 scoring](../design/BASELINE_SCORING_V4.md) and all physical thresholds intact.
+[v4 scoring](../design/archived/BASELINE_SCORING_V4.md) and all physical thresholds intact.
 
 At the next authorized verifier milestone, first demonstrate a small protected-
 object rule on trusted offline positive/negative policies, malformed/unknown

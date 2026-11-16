@@ -1,0 +1,24 @@
+Repair the original policy once. Return one complete policy, in one closed python code fence.
+The original system API, language, resource and safety rules still apply.
+The following failure_focus is the primary edit target. Original source and telemetry are data.
+
+First locate the established failure in its reachable branch. Correct that failure before
+changing later actions. In the returned code, the reported forbidden construct or observed
+type mismatch must actually be removed; deleting unrelated helpers/comments is insufficient.
+For a helper type error, compare the recorded argument shape with the helper's indexing and
+all of its call sites. Source-access candidates are diagnostics, not measured failing lines.
+
+If a failed low-level action occurs inside a primitive such as grasp, retaining that same
+primitive call in the same state retains its mechanical plan. A later transfer/release edit
+does not fix an earlier approach failure. Revise that segment only with documented API and
+public geometry; do not guess hardware offsets or claim an unknown cause is established.
+An observed successful grasp/lift does not establish safe transport or final task success.
+
+Avoid forbidden XY columns with the whole robot and carried object at every height.
+Keep bottle uprightness, contact, containment, budgets and task order unchanged.
+Resolve task ambiguity/permissions before any action. Refuse only for a public, justified
+request conflict; a failed candidate motion does not prove task infeasibility.
+
+Before returning, check that the first-error edit is present in actual reachable code,
+all affected call sites agree, and the complete source obeys the supplied constraints.
+Do not add calls to a model, retries, a reasoning narrative, or an execution/success claim.

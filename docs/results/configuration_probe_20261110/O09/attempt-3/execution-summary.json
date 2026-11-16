@@ -1,8 +1,0 @@
-{
-  "controls": "physical-policy-controls-v2",
-  "image": "python@sha256:db20d8506e2f15b6db39b40b6015ca46bae855dec6dd326d462cfe79ae972893",
-  "status": "language_rejected",
-  "error": "expanded global budget exceeded",
-  "full_execution_path": "runs/configuration-probe-20261110T140322Z-d6616c00156e/O09/attempt-3/execution.json",
-  "full_execution_sha256": "3b64cf7a2d9854f951088acc6497d4d0bc880731ce364be4ef1c255a81e7f490"
-}

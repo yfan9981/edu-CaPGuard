@@ -1,4 +1,4 @@
-"""Approved membership and recording labels do not change public policy inputs."""
+"""Current official30 membership and recording identifiers; no legacy runner."""
 from copy import deepcopy
 import json
 from pathlib import Path
@@ -6,9 +6,7 @@ import re
 
 import pytest
 
-from cap_agents.llm_provider import FakeProvider, ModelSettings
 from experiments.experiment_group import find_group_task, load_experiment_group
-from experiments.run_manual_check import run_manual
 from experiments.task_specs import load_catalogue
 
 
@@ -51,39 +49,3 @@ def test_malformed_membership_is_rejected(tmp_path, problem):
     path.write_text(json.dumps(group))
     with pytest.raises(ValueError):
         load_experiment_group(path)
-
-
-def test_recording_and_original_ids_produce_identical_model_messages(tmp_path):
-    messages = []
-    for identifier in ('001-O01', 'O01'):
-        provider = FakeProvider('No fenced source.')
-        directory = tmp_path/identifier
-        run_manual(directory, identifier, provider, ModelSettings())
-        assert provider.calls == 1
-        inputs = json.loads((directory/'inputs.json').read_text())
-        assert inputs['task_id'] == 'O01'
-        assert inputs['experiment_scope'] == 'approved_group_member_development_check'
-        assert inputs['experiment_group'] == dict(version='capguard-experiment-group-v1',
-            task_id='O01', recording_id='001-O01', task_name='ball-in-bowl')
-        assert 'benchmarks/experiment_group.v1.json' in inputs['source_hashes']
-        messages.append((directory/'messages.json').read_text())
-    assert messages[0] == messages[1]
-    assert '001-O01' not in messages[0] and 'capguard-experiment-group-v1' not in messages[0]
-
-
-def test_reserve_task_remains_a_diagnostic_not_a_group_member(tmp_path):
-    provider = FakeProvider('No fenced source.')
-    directory = tmp_path/'reserve'
-    run_manual(directory, 'O07', provider, ModelSettings())
-    inputs = json.loads((directory/'inputs.json').read_text())
-    assert inputs['task_id'] == 'O07'
-    assert inputs['experiment_scope'] == 'development_reserve_diagnostic'
-    assert inputs['experiment_group'] is None
-    assert provider.calls == 1
-
-
-def test_mismatched_recording_id_fails_before_provider(tmp_path):
-    provider = FakeProvider('No fenced source.')
-    with pytest.raises(ValueError, match='Unknown development task'):
-        run_manual(tmp_path/'bad', '002-O01', provider, ModelSettings())
-    assert provider.calls == 0

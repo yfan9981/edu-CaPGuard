@@ -2,12 +2,14 @@
 from datetime import datetime, timezone
 import hashlib
 from importlib.metadata import PackageNotFoundError, version
+import io
 import json
 import math
 from pathlib import Path
 import platform
 import subprocess
 import uuid
+import zipfile
 
 from cap_agents.execution import CONTROL_VERSION, IMAGE
 
@@ -65,7 +67,7 @@ def environment_versions() -> dict:
 
 def task_snapshot() -> dict:
     """Save the accepted fixed-scene specification, never send it to the model."""
-    contract = (ROOT / 'docs/design/M0_CONTRACT.md').read_text(encoding='utf-8')
+    contract = (ROOT / 'docs/design/archived/M0_CONTRACT.md').read_text(encoding='utf-8')
     return dict(id=TASK_ID, version=TASK_VERSION, seed=0, instruction=INSTRUCTION,
                 primitive='relocation_then_dynamics', contract=contract,
                 contract_sha256=digest(contract.encode('utf-8')),
@@ -100,6 +102,54 @@ def _json(value: object) -> str:
 def write_json(path: Path, value: object) -> None:
     """Atomically write strict, indented JSON with a trailing newline."""
     _write(path, json.dumps(value, indent=2, allow_nan=False) + '\n')
+
+
+def write_source_delta(path: Path, sources: dict[str, bytes], revision: str, *,
+                       root: Path = ROOT) -> None:
+    """Archive captured new/changed bytes; unchanged files come from Git revision.
+
+    Read all original objects in one Git process. Compare the captured bytes,
+    rather than rereading files that could change after their hashes were bound.
+    """
+    requests = [f'{revision}^{{tree}}', *(f'{revision}:{name}' for name in sources)]
+    if any(any(char in request for char in '\n\r\0') for request in requests):
+        raise ValueError('Source revision and paths must be single Git request lines')
+    try:
+        result = subprocess.run(['git', 'cat-file', '--batch'], cwd=root,
+            input=('\n'.join(requests) + '\n').encode(), capture_output=True,
+            check=True, timeout=5)
+    except subprocess.CalledProcessError as exc:
+        raise RuntimeError(f'Git source comparison failed for {revision} (exit {exc.returncode})') from exc
+    except subprocess.TimeoutExpired as exc:
+        raise RuntimeError(f'Git source comparison timed out for {revision}') from exc
+    stream = io.BytesIO(result.stdout)
+
+    def read_object(request: str) -> tuple[bytes, bytes] | None:
+        header = stream.readline().rstrip(b'\n')
+        if header == request.encode() + b' missing':
+            return None
+        fields = header.split()
+        if len(fields) != 3 or not fields[2].isdigit():
+            raise RuntimeError('Invalid Git source object response')
+        size = int(fields[2])
+        raw = stream.read(size)
+        if len(raw) != size or stream.read(1) != b'\n':
+            raise RuntimeError('Incomplete Git source object response')
+        return fields[1], raw
+
+    tree = read_object(requests[0])
+    if tree is None or tree[0] != b'tree':
+        raise ValueError(f'Cannot read source revision: {revision}')
+    changed = {}
+    for request, (name, raw) in zip(requests[1:], sources.items()):
+        original = read_object(request)
+        if original != (b'blob', raw):
+            changed[name] = raw
+    if stream.read():
+        raise RuntimeError('Unexpected trailing Git source object response')
+    with zipfile.ZipFile(path, 'x', compression=zipfile.ZIP_DEFLATED) as archive:
+        for name, raw in changed.items():
+            archive.writestr(name, raw)
 
 
 def execution_controls() -> dict:
