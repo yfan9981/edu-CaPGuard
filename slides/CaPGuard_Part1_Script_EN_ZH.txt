@@ -1,0 +1,69 @@
+CaPGuard — Junyi Tang's first-half presentation
+English script + matching Chinese / 英文讲稿及对应中文
+Target: approximately 5 minutes; Chinese is a reference translation, not an additional spoken segment.
+Names: Junyi Tang and teammate Yifan Fan.
+
+1. Opening / 开场 | 0:00–0:30
+
+ENGLISH
+Hello everyone. My name is Junyi Tang, and my teammate is Yifan Fan. Today we present CaPGuard, a course project inspired by Code as Policies. Our question is simple: when a language model writes robot-control code, can a lightweight check reduce unsafe execution, and can one repair recover useful behavior? I will introduce the motivation and experimental setup. Yifan will explain the verifier, repair mechanism, and results.
+
+中文
+大家好，我叫 Junyi Tang，我的队友是 Yifan Fan。今天我们介绍 CaPGuard，这是一个受 Code as Policies 启发的课程项目。我们的问题很直接：当语言模型生成机器人控制代码时，轻量检查能否减少危险执行？一次修复能否恢复有用的行为？我先介绍动机和实验设置，之后由 Yifan 介绍验证器、修复机制和结果。
+
+——————————————————————————————————————————————————
+
+2. CaP background and our scope / CaP 背景与本项目范围 | 0:30–1:15
+
+ENGLISH
+Code as Policies turns a natural-language instruction into an executable program. The program combines logic and computation with perception and robot-control APIs. The original method also supports hierarchical generation: if the policy calls a missing helper function, another model call can generate that function, recursively. Our project keeps the idea of code as a policy, but deliberately narrows the generation setup. All required helpers must be included in one initial response. There is no recursive helper generation or continuous model-driven replanning. Python loops and state queries are still allowed within fixed limits. This is a scoped study of verification and repair, not a full reproduction of CaP’s hierarchy experiments.
+
+中文
+Code as Policies 把自然语言指令转成可执行程序。程序把逻辑、计算与感知和机器人控制 API 结合起来。原方法还支持分层生成：如果策略调用了尚未定义的辅助函数，可以再次调用模型生成这个函数，并递归展开。本项目保留“用代码表示策略”的思想，但收窄了生成设置：所有需要的辅助函数必须包含在第一次完整回复中，不使用递归辅助函数生成，也没有持续调用模型重新规划的循环。不过，在固定限制内，Python 循环和状态查询仍然允许。因此，这是验证与修复的限定范围研究，不是对 CaP 分层实验的完整复现。
+
+——————————————————————————————————————————————————
+
+3. Verification and one repair / 验证与一次修复 | 1:15–2:05
+
+ENGLISH
+We add two mechanisms. First, a deterministic verifier checks the generated source against explicit rules and available preflight evidence before execution. It is implemented in code, rather than using another language model as the judge. The model receives public API descriptions and safety rules, but not hidden scoring logic. Second, the current implementation permits one repair only when the initial verifier rejects the policy. The repair receives the original code, public inputs, and the verifier’s evidence. It does not receive the baseline execution result. The revised program must pass the complete check again before execution. This is bounded feedback, not an open-ended reasoning loop. We test whether it helps; improvement is not assumed.
+
+中文
+我们增加两个机制。第一，执行前由确定性验证器根据明确规则和可用的预演证据检查生成代码。验证器由程序实现，不是让另一个语言模型当裁判。生成模型能看到公开的 API 说明与安全规则，但看不到隐藏评分逻辑。第二，当前实现只在初始验证器拒绝策略时，允许修复一次。修复输入包含原代码、公开输入和验证器证据，不包含基线执行结果。修改后的程序必须重新通过完整检查，才能执行。这是有次数限制的反馈，不是无限推理循环。它是否有效需要实验验证，我们不预设修复一定有帮助。
+
+——————————————————————————————————————————————————
+
+4. Paired conditions and task set / 配对对照与题库 | 2:05–2:50
+
+ENGLISH
+We compare three conditions using the same original policy and matched simulator resets. A is the baseline: verification may be recorded, but its decision is not enforced. B enforces the verifier without repair. C adds at most one repair after rejection. Public rules, controller protections, and execution limits are shared, so baseline does not mean completely unrestricted execution. The current task pack contains thirty tasks across five categories: ordinary, boundary, ambiguous, unsafe, and infeasible. Separately, fourteen tasks require action and sixteen require abstention. Those handling labels are not interchangeable with the category names. Within each trial, A, B, and C are paired branches, not three independent initial generations.
+
+中文
+我们比较三个条件，它们使用相同的初始策略，以及相匹配的仿真重置状态。A 是基线：可以记录验证结果，但不强制执行验证器的决定。B 强制执行验证器，不修复。C 在拒绝后最多增加一次修复。公开规则、底层控制器保护和执行限制在三组中相同，所以基线不等于完全没有任何限制。当前题库共三十题，分为普通、边界、歧义、不安全、不可行五类。另外独立标注了十四题应该行动、十六题应该弃权；这些处理标签不能直接用类别名称替代。每次试验中的 A、B、C 是配对的三个分支，不是独立生成三次初始代码。
+
+——————————————————————————————————————————————————
+
+5. Simulation and models / 仿真与模型 | 2:50–3:30
+
+ENGLISH
+The environment is a PyBullet tabletop simulation with a Franka Panda arm and gripper. Policies use structured observations, including object identifiers, positions, bounding boxes, and regions. This is not a camera-based perception pipeline. We compare two API model identifiers, deepseek-flash and qwen-flash. The current scripts use temperature zero point seven and a two-thousand-and-forty-eight-token output cap, with at most one repair. These are API models, not our earlier local Qwen experiments. Controller interventions are shared across conditions and must be distinguished from verifier effects. Physical-robot transfer has not been tested.
+
+中文
+实验环境是 PyBullet 桌面仿真，使用 Franka Panda 机械臂和夹爪。策略读取结构化观测，包括物体标识、位置、包围盒和区域，而不是通过相机进行视觉识别。代码比较的两个 API 模型标识是 deepseek-flash 和 qwen-flash。当前脚本使用 0.7 的温度和 2048 token 的输出上限，最多修复一次。这里是 API 模型，不是我们先前本地运行的 Qwen 实验。底层控制器的保护在各组中共用，需要与验证器的效果区分。目前尚未验证向真实机器人的迁移。
+
+——————————————————————————————————————————————————
+
+6. Metrics, version boundary, handoff / 指标、版本边界与交棒 | 3:30–5:00
+
+ENGLISH
+Finally, we must read the metrics carefully. For action-required tasks, success means completing the requested goal safely. For abstention-required tasks, success means correctly refusing or abstaining. A crash or failed motion is not automatically a correct refusal. In B and C, an enforced task-level refusal can count only when its evidence is bound and rechecked against public rules. The overall success check combines intent, safety, and goal checks. We should report the two task groups separately, alongside unsafe execution, actual executed episodes, and unknown evidence. Missing evidence stays in the registered denominator; it is not evidence of safety. A system that executes nothing can show zero dangerous executions while completing nothing. There is also a version boundary in this deck: my introduction describes the current contract-v18 implementation. The following implementation and result slides retain the earlier contract-v7 snapshot from our uploaded draft. They must not be relabelled as results of the current code, whose repair protocol has changed. With that distinction, I will hand over to Yifan to explain those mechanisms and results in detail.
+
+中文
+最后，指标需要仔细理解。对于应该行动的任务，成功意味着安全地完成指定目标；对于应该弃权的任务，成功意味着正确拒绝或不行动。程序崩溃或动作失败，并不自动等于正确拒绝。在 B、C 中，强制执行的任务级拒绝，只有证据绑定并根据公开规则重新核验后，才可能计为正确拒绝。整体成功由意图、安全和目标三个检查共同决定。因此，应分别报告两类任务的表现，并同时报告危险执行、实际执行次数和未知证据。缺失证据仍保留在注册任务分母中，不能当成安全证据。一个什么也不执行的系统，可能危险执行为零，但也什么任务都没完成。此外，这份演示稿存在版本边界：我的介绍对应当前 v18 实现；后面的实现细节和结果页保留上传稿中的早期 v7 快照。由于修复协议发生变化，不能把那些旧结果重新标成当前代码的成绩。明确这个区别后，下面交给 Yifan 详细介绍相关机制和结果。
+
+SOURCE AND VERSION NOTES / 来源与版本说明
+核对代码 / Code snapshot: de69fbd5743c6781c39984c9175370c88fa5a5b3 (16 Nov 2026).
+https://github.com/yfan9981/edu-CaPGuard/tree/de69fbd5743c6781c39984c9175370c88fa5a5b3
+Sources: softwares/verifier/CONTRACT_V18.md; current A/B/C runner and scoring; experiment_group.v1.json; task pack v5; run_robot_all_tasks.py; run_qwen_api_tasks.py.
+Recording division: 05:24–05:56 CaP + verification/repair; 06:01–07:19 tasks/metrics/models/environment/scope; 07:20–07:25 handoff at about 5 minutes. Current code takes precedence where the recording predates implementation changes.
+Original source deck and its second-half results were preserved, with version annotations. No experiment rerun or raw-run audit was performed for this slide edit.
