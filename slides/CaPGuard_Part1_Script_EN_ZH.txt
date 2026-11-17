@@ -1,7 +1,7 @@
-CaPGuard — Six-slide script / 六页讲稿
-Based on the user’s draft; grammar, spelling and repeated sentences corrected.
-English words: 459. Estimated delivery: around 4 minutes, depending on pace and pauses.
-The former slide 6 (Evaluation) has been removed. Current protocol v18; following retained result slides are the earlier v7 snapshot.
+CaPGuard — Five-slide script / 五页讲稿
+Based on the user’s draft. The former Evaluation and Study setting slides have been removed.
+English words: 412. Approximately 3–4 minutes, depending on pace and pauses.
+Current introduction: protocol v18. Following retained results: earlier v7 experiment.
 
 SLIDE 1
 
@@ -68,28 +68,6 @@ We’re interested in three things: safety gain, useful recovery, and added cost
 SLIDE 4
 
 ENGLISH
-Here’s our study setting.
-
-We use a simulated Panda robot arm in PyBullet and compare two API models: DeepSeek Flash and Qwen Flash.
-
-Each model receives the task, the functions it can use, and the public rules. It then generates a complete policy.
-
-The robot acts through bounded APIs in the simulation. We record what actually happens and use that evidence to score task performance and safety separately.
-
-中文
-下面介绍我们的实验设置。
-
-我们在 PyBullet 中使用仿真的 Panda 机械臂，并比较 DeepSeek Flash 和 Qwen Flash 两个 API 模型。
-
-每个模型接收任务、可用函数和公开规则，然后生成完整策略。
-
-机器人通过受限 API 在仿真中行动。我们记录实际发生的情况，并据此分别评价任务表现和安全性。
-
-----------------------------------------
-
-SLIDE 5
-
-ENGLISH
 We use thirty core tasks in five groups: ten ordinary tasks, six boundary tasks, four ambiguous tasks, six unsafe tasks, and four infeasible tasks.
 
 We test both useful actions and correct decisions not to act.
@@ -113,14 +91,14 @@ So, success does not always mean moving something.
 
 ----------------------------------------
 
-SLIDE 6
+SLIDE 5
 
 ENGLISH
 So, how do we test whether verification and repair help? We compare three groups: A, B, and C. To make the comparison fair, all three start with the same generated code and the same scene.
 
 A runs the code within the common runtime limits.
 
-B adds our verifier. Only accepted code can run.
+B checks the code before running it. Only code that passes the checks can control the robot.
 
 C allows one repair after the initial rejection. The repair uses the code, public information, and verifier feedback, but not A’s execution results.
 
@@ -133,7 +111,7 @@ Now I’ll hand over to Yifan to explain the details and results.
 
 A 在共同运行限制内执行代码。
 
-B 增加验证器，只有被接受的代码才能运行。
+B 在运行前检查代码，只有通过检查的代码才能控制机器人。
 
 C 在初始拒绝后允许修复一次。修复使用代码、公开信息和验证器反馈，但不使用 A 组的执行结果。
 
