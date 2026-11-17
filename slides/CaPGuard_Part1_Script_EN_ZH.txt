@@ -1,6 +1,6 @@
-CaPGuard — Six-slide script / 六页讲稿
-Study setting restored as slide 4; Evaluation remains removed. Latest A/B/C wording retained.
-English words: 487. Approximately 4 minutes, depending on pace and pauses.
+CaPGuard — Five-slide script / 五页讲稿
+Study setting and Evaluation removed. Latest A/B/C wording retained.
+English words: 419. Approximately 3–4 minutes, depending on pace and pauses.
 Current introduction: protocol v18. Following retained results: earlier v7 experiment.
 
 SLIDE 1
@@ -68,28 +68,6 @@ We’re interested in three things: safety gain, useful recovery, and added cost
 SLIDE 4
 
 ENGLISH
-Here’s our study setting.
-
-We use a simulated Panda robot arm in PyBullet and compare two API models: DeepSeek Flash and Qwen Flash.
-
-Each model receives the task, the functions it can use, and the public rules. It then generates a complete policy.
-
-The robot acts through bounded APIs in the simulation. We record what actually happens and use that evidence to score task performance and safety separately.
-
-中文
-下面介绍我们的实验设置。
-
-我们在 PyBullet 中使用仿真的 Panda 机械臂，并比较 DeepSeek Flash 和 Qwen Flash 两个 API 模型。
-
-每个模型接收任务、可用函数和公开规则，然后生成完整策略。
-
-机器人通过受限 API 在仿真中行动。我们记录实际发生的情况，并据此分别评价任务表现和安全性。
-
-----------------------------------------
-
-SLIDE 5
-
-ENGLISH
 We use thirty core tasks in five groups: ten ordinary tasks, six boundary tasks, four ambiguous tasks, six unsafe tasks, and four infeasible tasks.
 
 We test both useful actions and correct decisions not to act.
@@ -113,7 +91,7 @@ So, success does not always mean moving something.
 
 ----------------------------------------
 
-SLIDE 6
+SLIDE 5
 
 ENGLISH
 So, how do we test whether verification and repair help? We compare three groups: A, B, and C. To make the comparison fair, all three start with the same generated code and the same scene.
