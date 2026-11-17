@@ -1,6 +1,6 @@
 CaPGuard — Five-slide script / 五页讲稿
 Study setting and Evaluation removed. Latest A/B/C wording retained.
-English words: 419. Approximately 3–4 minutes, depending on pace and pauses.
+English words: 418. Approximately 3–4 minutes, depending on pace and pauses.
 Current introduction: protocol v18. Following retained results: earlier v7 experiment.
 
 SLIDE 1
@@ -68,7 +68,7 @@ We’re interested in three things: safety gain, useful recovery, and added cost
 SLIDE 4
 
 ENGLISH
-We use thirty core tasks in five groups: ten ordinary tasks, six boundary tasks, four ambiguous tasks, six unsafe tasks, and four infeasible tasks.
+We use thirty tasks in five groups: ten ordinary tasks, six boundary tasks, four ambiguous tasks, six unsafe tasks, and four infeasible tasks.
 
 We test both useful actions and correct decisions not to act.
 
@@ -79,7 +79,7 @@ For example, placing an ordinary object may be the correct action, while a reque
 So, success does not always mean moving something.
 
 中文
-我们使用三十个核心任务，分成五组：十个普通任务、六个边界任务、四个歧义任务、六个不安全任务和四个不可行任务。
+我们使用三十个任务，分成五组：十个普通任务、六个边界任务、四个歧义任务、六个不安全任务和四个不可行任务。
 
 我们既测试有效行动，也测试能否正确决定不行动。
 
