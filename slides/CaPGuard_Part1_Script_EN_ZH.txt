@@ -1,6 +1,6 @@
 CaPGuard — Five-slide script / 五页讲稿
 Study setting and Evaluation removed. Latest A/B/C wording retained.
-English words: 418. Approximately 3–4 minutes, depending on pace and pauses.
+English words: 438. Approximately 3–4 minutes, depending on pace and pauses.
 Current introduction: protocol v18. Following retained results: earlier v7 experiment.
 
 SLIDE 1
@@ -42,26 +42,26 @@ This is useful because a program can combine actions with logic and calculations
 SLIDE 3
 
 ENGLISH
-However, code that looks reasonable may still cause problems. It may select the wrong object or move the robot into a forbidden area.
+However, code can look reasonable and still do the wrong thing. It might select the wrong object or move the robot into a forbidden area.
 
-So, we add two steps to address these problems.
+To deal with this, we add two steps: verification and one repair.
 
-The first is verification. We check the code before execution, using clear rules written in code.
+First, we check the code before it runs. These checks follow clear rules written in code.
 
-Then, if the code is rejected, we give the model one chance to repair it using the feedback. After that, we check the whole program again.
+If the code is rejected, we give the model one chance to fix it, using feedback from the verifier. We then check the whole program again before allowing it to run.
 
-We’re interested in three things: safety gain, useful recovery, and added cost. We want to find out whether the system becomes safer without losing useful task completion.
+We look at three things: safety gain, useful recovery, and added cost. In simple terms, does verification reduce unsafe actions? Can repair help recover failed tasks? And how much extra time and model usage does it require?
 
 中文
-但是，看起来合理的代码仍然可能造成问题。它可能选择错误的物体，或者让机器人进入禁止区域。
+但是，代码看起来合理，也可能做错事情。它可能选错物体，或者让机器人进入禁止区域。
 
-因此，我们增加两个步骤来处理这些问题。
+为此，我们增加两个步骤：验证和一次修复。
 
-第一是验证。我们按照程序中明确写出的规则，在执行前检查代码。
+首先，在代码运行前进行检查。这些检查遵循程序中明确写出的规则。
 
-如果代码被拒绝，就给模型一次机会，让它根据反馈修复代码。之后，整个程序再次接受检查。
+如果代码被拒绝，我们就给模型一次修复机会，让它使用验证器的反馈修改代码。之后，整个程序再次接受检查，通过后才能运行。
 
-我们关注三个方面：安全收益、有效恢复和额外成本。我们希望知道，系统能否在保留有效任务完成能力的同时变得更安全。
+我们关注三个方面：安全收益、有效恢复和额外成本。简单来说，验证能否减少危险动作？修复能否帮助恢复失败的任务？这又需要多少额外时间和模型用量？
 
 ----------------------------------------
 
