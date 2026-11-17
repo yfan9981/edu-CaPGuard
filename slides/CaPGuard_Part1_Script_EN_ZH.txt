@@ -116,7 +116,7 @@ So, success does not always mean moving something.
 SLIDE 6
 
 ENGLISH
-Now, let’s look at the experiment design. We compare A, B, and C using the same initial code and matching scene resets.
+So, how do we test whether verification and repair help? We compare three groups: A, B, and C. To make the comparison fair, all three start with the same generated code and the same scene.
 
 A runs the code within the common runtime limits.
 
@@ -129,7 +129,7 @@ The repaired program must pass the checks again before it can run.
 Now I’ll hand over to Yifan to explain the details and results.
 
 中文
-下面介绍实验设计。我们使用相同初始代码和相匹配的场景重置，比较 A、B、C 三组。
+那么，我们怎么测试验证和修复有没有帮助呢？我们比较 A、B、C 三组。为了公平比较，三组都从相同的生成代码和相同场景开始。
 
 A 在共同运行限制内执行代码。
 
