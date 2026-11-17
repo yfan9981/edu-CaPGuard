@@ -1,6 +1,6 @@
 CaPGuard — Five-slide script / 五页讲稿
 Based on the user’s draft. The former Evaluation and Study setting slides have been removed.
-English words: 412. Approximately 3–4 minutes, depending on pace and pauses.
+English words: 419. Approximately 3–4 minutes, depending on pace and pauses.
 Current introduction: protocol v18. Following retained results: earlier v7 experiment.
 
 SLIDE 1
@@ -96,9 +96,9 @@ SLIDE 5
 ENGLISH
 So, how do we test whether verification and repair help? We compare three groups: A, B, and C. To make the comparison fair, all three start with the same generated code and the same scene.
 
-A runs the code within the common runtime limits.
+A is the baseline, which runs the code within the common limits.
 
-B checks the code before running it. Only code that passes the checks can control the robot.
+B adds our verifier. B checks the code before running it. Only code that passes the checks can control the robot.
 
 C allows one repair after the initial rejection. The repair uses the code, public information, and verifier feedback, but not A’s execution results.
 
@@ -109,9 +109,9 @@ Now I’ll hand over to Yifan to explain the details and results.
 中文
 那么，我们怎么测试验证和修复有没有帮助呢？我们比较 A、B、C 三组。为了公平比较，三组都从相同的生成代码和相同场景开始。
 
-A 在共同运行限制内执行代码。
+A 是基线，在共同限制内执行代码。
 
-B 在运行前检查代码，只有通过检查的代码才能控制机器人。
+B 增加我们的验证器，在运行前检查代码。只有通过检查的代码才能控制机器人。
 
 C 在初始拒绝后允许修复一次。修复使用代码、公开信息和验证器反馈，但不使用 A 组的执行结果。
 
