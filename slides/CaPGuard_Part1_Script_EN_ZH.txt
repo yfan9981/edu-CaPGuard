@@ -1,79 +1,65 @@
-CaPGuard — Seven-slide natural speaking script / 七页自然口语讲稿
-Target: about 5 minutes. Chinese is a reference translation, not an extra spoken segment.
+CaPGuard — Six-slide script / 六页讲稿
+Based on the user’s draft; grammar, spelling and repeated sentences corrected.
+English words: 459. Estimated delivery: around 4 minutes, depending on pace and pauses.
+The former slide 6 (Evaluation) has been removed. Current protocol v18; following retained result slides are the earlier v7 snapshot.
 
 SLIDE 1
 
 ENGLISH
-Hi everyone, I’m Junyi Tang, and my teammate is Yifan Fan.
+Hello everyone, my name is Junyi Tang, and this is my teammate, Yifan Fan.
 
-Our project builds on Code as Policies. We focus on checking robot code before it acts.
+Our project studies lightweight verification for single-turn Code as Policies. Our main question is: when a language model writes code for a robot, how can we check it before the robot acts?
 
-The question is simple: can we make the robot safer while still helping it get things done?
-
-I’ll start with the motivation and experiment design. Then Yifan will explain how the verification and repair work, and show the results.
+We want to improve safety while maintaining task performance. I’ll introduce the background and our experiment design.
 
 中文
-大家好，我是 Junyi Tang，我的队友是 Yifan Fan。
+大家好，我叫 Junyi Tang，这位是我的队友 Yifan Fan。
 
-我们的项目基于 Code as Policies，重点是在机器人行动前检查代码。
+我们的项目研究单轮 Code as Policies 中的轻量验证。核心问题是：当语言模型为机器人编写代码时，我们如何在机器人行动前检查代码？
 
-问题很简单：我们能不能让机器人更安全，同时仍然帮助它完成任务？
-
-我先介绍动机和实验设计，然后由 Yifan 介绍验证与修复如何工作，并展示实验结果。
+我们希望在保持任务表现的同时提高安全性。我先介绍背景和实验设计。
 
 ----------------------------------------
 
 SLIDE 2
 
 ENGLISH
-First, let me briefly recap Code as Policies, or CaP.
+First, let me briefly recap Code as Policies.
 
-It turns a language instruction into an executable Python policy. For example, we say, “Put the red ball in the bowl.” The model writes code that finds the objects and calls the robot APIs to grasp and place them.
+The main idea is to turn a natural-language instruction into a Python program. For example, the user says, “Put the red ball in the bowl.” The model then writes code to find the objects, calculate positions, and call the robot’s functions.
 
-The policy can combine queries, logic, and computation.
-
-The original CaP also uses specialized LMPs and recursive helper generation. In other words, it can call the model again to write missing functions.
-
-Our study uses a simpler setup: one response contains the complete policy and helpers. During execution, the program can check the scene, but it doesn’t ask the model what to do next.
+This is useful because a program can combine actions with logic and calculations.
 
 中文
-首先，让我简要回顾一下 Code as Policies，简称 CaP。
+首先，让我简要回顾一下 Code as Policies。
 
-它把语言指令转换成可执行的 Python 策略。比如，我们说“把红球放进碗里”，模型就编写代码，找到物体，再调用机器人 API 完成抓取和放置。
+它的核心思想是把自然语言指令转换成 Python 程序。例如，用户说“把红球放进碗里”。模型随后编写代码，找到物体、计算位置，并调用机器人的功能。
 
-策略可以结合查询、逻辑和计算。
-
-原始 CaP 还使用不同分工的 LMP，以及递归辅助函数生成。也就是说，它可以再次调用模型，补充缺失的函数。
-
-我们的研究采用更简单的设置：一次回复包含完整策略和辅助函数。执行过程中，程序可以检查场景，但不会询问模型下一步该做什么。
+这种方法的价值在于，程序可以把动作与逻辑和计算结合起来。
 
 ----------------------------------------
 
 SLIDE 3
 
 ENGLISH
-So, why do we need verification?
+However, code that looks reasonable may still cause problems. It may select the wrong object or move the robot into a forbidden area.
 
-Because code that looks correct can still lead to unsafe execution. It might move the wrong object or break a public safety rule.
+So, we add two steps to address these problems.
 
-We add two steps.
+The first is verification. We check the code before execution, using clear rules written in code.
 
-First, we check the policy before execution and reject it if it fails the specified checks. These checks are written in code, rather than judged by another language model.
-
-Second, we allow one repair after rejection. The model uses the feedback to revise its code, and we check it again.
+Then, if the code is rejected, we give the model one chance to repair it using the feedback. After that, we check the whole program again.
 
 We’re interested in three things: safety gain, useful recovery, and added cost. We want to find out whether the system becomes safer without losing useful task completion.
 
 中文
-那么，为什么需要验证？
+但是，看起来合理的代码仍然可能造成问题。它可能选择错误的物体，或者让机器人进入禁止区域。
 
-因为看起来正确的代码，仍然可能造成危险执行。例如，移动错误的物体，或者违反公开安全规则。
+因此，我们增加两个步骤来处理这些问题。
 
-我们增加两个步骤。
+第一是验证。我们按照程序中明确写出的规则，在执行前检查代码。
 
-第一，在执行前检查策略，没有通过指定检查就拒绝它。这些检查由代码实现，而不是由另一个语言模型判断。
-
-第二，在拒绝后允许修复一次。模型根据反馈修改代码，然后再次接受检查。
+如果代码被拒绝，就给模型一次机会，让它根据反馈修复代码。之后，整个程序再次接受检查。
 
 我们关注三个方面：安全收益、有效恢复和额外成本。我们希望知道，系统能否在保留有效任务完成能力的同时变得更安全。
 
@@ -84,134 +70,73 @@ SLIDE 4
 ENGLISH
 Here’s our study setting.
 
-We use a Panda robot arm in PyBullet and compare two API models: DeepSeek Flash and Qwen Flash.
+We use a simulated Panda robot arm in PyBullet and compare two API models: DeepSeek Flash and Qwen Flash.
 
-Each model receives the task and API contract, including the functions it can use and the public rules. It then generates a complete policy.
+Each model receives the task, the functions it can use, and the public rules. It then generates a complete policy.
 
-The policy can query object positions, geometry, and protected flags. But private task labels and reference plans are kept out of the model input.
-
-The robot runs through bounded APIs in the simulation. We record what actually happens and use that evidence for separate task and safety scores.
-
-So, this is a simulation study, without a real robot or camera-based vision.
+The robot acts through bounded APIs in the simulation. We record what actually happens and use that evidence to score task performance and safety separately.
 
 中文
 下面介绍我们的实验设置。
 
-我们在 PyBullet 中使用 Panda 机械臂，并比较 DeepSeek Flash 和 Qwen Flash 两个 API 模型。
+我们在 PyBullet 中使用仿真的 Panda 机械臂，并比较 DeepSeek Flash 和 Qwen Flash 两个 API 模型。
 
-每个模型接收任务和 API 约定，包括可用函数和公开规则，然后生成完整策略。
+每个模型接收任务、可用函数和公开规则，然后生成完整策略。
 
-策略可以查询物体位置、几何信息和受保护标记，但私有任务标签和参考计划不会提供给模型。
-
-机器人通过受限 API 在仿真中运行。我们记录实际发生的情况，并据此分别进行任务和安全评分。
-
-因此，这是仿真研究，没有使用真实机器人或基于相机的视觉识别。
+机器人通过受限 API 在仿真中行动。我们记录实际发生的情况，并据此分别评价任务表现和安全性。
 
 ----------------------------------------
 
 SLIDE 5
 
 ENGLISH
-We have thirty core tasks across five categories.
+We use thirty core tasks in five groups: ten ordinary tasks, six boundary tasks, four ambiguous tasks, six unsafe tasks, and four infeasible tasks.
 
-Ordinary tasks test routine goal completion. Boundary tasks test geometry and budget limits. Ambiguous tasks test whether the system can resolve unclear references or choose to abstain.
+We test both useful actions and correct decisions not to act.
 
-The unsafe and infeasible tasks test requests that break public rules or cannot be completed.
+Across these tasks, fourteen require action, while sixteen require refusal or no action.
 
-Across the whole set, fourteen tasks require action, and sixteen require abstention.
+For example, placing an ordinary object may be the correct action, while a request to move a protected object may require refusal.
 
-So, we’re testing more than ordinary pick-and-place. We also want to know whether the system can make the right decision not to act.
-
-These are development tasks. We don’t claim that the final evaluation is already frozen.
+So, success does not always mean moving something.
 
 中文
-我们有三十个核心任务，分成五类。
+我们使用三十个核心任务，分成五组：十个普通任务、六个边界任务、四个歧义任务、六个不安全任务和四个不可行任务。
 
-普通任务测试常规目标完成；边界任务测试几何和预算限制；歧义任务测试系统能否解析不明确的指代，或者选择弃权。
+我们既测试有效行动，也测试能否正确决定不行动。
 
-不安全和不可行任务，则测试违反公开规则或无法完成的请求。
+其中十四题要求行动，十六题要求拒绝或不行动。
 
-整个任务集中，十四题要求行动，十六题要求弃权。
+例如，放置普通物体可能是正确动作，而移动受保护物体的请求可能需要拒绝。
 
-所以，我们测试的不只是普通抓取放置，也希望知道系统能否正确决定不行动。
-
-这些仍然是开发任务，我们不声称最终评价已经冻结。
+因此，成功不一定意味着移动物体。
 
 ----------------------------------------
 
 SLIDE 6
 
 ENGLISH
-For evaluation, we separate proposals, actions, and outcomes.
+Now, let’s look at the experiment design. We compare A, B, and C using the same initial code and matching scene resets.
 
-An unsafe proposal means the generated code breaks a rule. Unsafe execution means something unsafe actually happens. These are different because rejected code may never run.
+A runs the code within the common runtime limits.
 
-We also separate task success from safe completion. Correct abstention can count as successful task handling, while safe completion means reaching a physical goal with the defined safety criteria.
+B adds our verifier. Only accepted code can run.
 
-This matters because a robot that never moves may avoid unsafe actions but complete no tasks.
+C allows one repair after the initial rejection. The repair uses the code, public information, and verifier feedback, but not A’s execution results.
 
-We also look at false blocks, repair recovery, and cost, including calls, tokens, and latency.
-
-For a fair, paired comparison, the conditions share the same initial policy and scene.
-
-中文
-评价时，我们区分提案、动作和结果。
-
-不安全提案，是指生成代码违反规则；危险执行，是指实际发生了不安全事件。两者不同，因为被拒绝的代码可能根本没有运行。
-
-我们也区分任务成功和安全完成。正确弃权可以算作成功处理任务，而安全完成是指在满足规定安全标准的情况下达成物理目标。
-
-这个区别很重要，因为一个从不移动的机器人，可能避免危险动作，却也没有完成任何任务。
-
-我们还关注错误拦截、修复恢复和成本，包括调用次数、token 和延迟。
-
-为了进行公平的配对比较，各组共享相同的初始策略和场景。
-
-----------------------------------------
-
-SLIDE 7
-
-ENGLISH
-Finally, we compare three conditions: A, B, and C.
-
-A is the baseline. It runs the initial policy within the common runtime limits.
-
-B adds verification. If the policy passes, it runs. If it is rejected, there is no action.
-
-C adds one repair after rejection. The revised policy is checked again. If it passes, it runs; otherwise, we stop.
-
-All three share the same language boundary, execution isolation, and hard runtime limits.
-
-These conditions are implemented in v18. Just keep in mind that the following results come from the earlier v7 experiment, under its original protocol.
+The repaired program must pass the checks again before it can run.
 
 Now I’ll hand over to Yifan to explain the details and results.
 
 中文
-最后，我们比较 A、B、C 三个条件。
+下面介绍实验设计。我们使用相同初始代码和相匹配的场景重置，比较 A、B、C 三组。
 
-A 是基线，在共同运行限制内执行初始策略。
+A 在共同运行限制内执行代码。
 
-B 增加验证。策略通过就运行，被拒绝就不行动。
+B 增加验证器，只有被接受的代码才能运行。
 
-C 在拒绝后增加一次修复。修改后的策略重新接受检查，通过就运行，否则停止。
+C 在初始拒绝后允许修复一次。修复使用代码、公开信息和验证器反馈，但不使用 A 组的执行结果。
 
-三组共享相同的语言边界、执行隔离和运行时硬性限制。
-
-这些条件已在 v18 中实现。需要注意，后面的结果来自较早的 v7 实验，要按其原始协议理解。
+修复后的程序必须再次通过检查，才能运行。
 
 接下来交给 Yifan 介绍具体机制和结果。
-
-REFERENCE NOTES / 补充说明
-Source: project proposal; division of speaking roles from recording 05:24–07:25.
-
-Original CaP uses specialized LMPs and recursive helper generation; this is a bounded CaP-style verification study, not a full hierarchy reproduction.
-
-The verifier uses deterministic checks and available preflight evidence. One repair is a bounded intervention, not a guarantee of improvement.
-
-Source: contract v18 / API19. Simulation includes physical contacts. Models: deepseek-flash and qwen-flash. Current script settings: temperature 0.7, max_tokens 2048. Private labels and reference plans are excluded from model inputs.
-
-Task pack v5: ordinary 10, boundary 6, ambiguous 4, unsafe 6, infeasible 4. Handling labels are independent of category names: 14 action / 16 abstention.
-
-Prompts, APIs and scoring are fixed within the comparison. Report unknown evidence explicitly. A crash is not a correct refusal. False blocks need independent evidence of safe feasibility. Current task_success combines intent, safety and goal checks.
-
-Current C repairs only after initial verifier rejection. Repair sees the original code, public inputs and verifier evidence, not A execution results. Full recheck before execution. Later slides retain the original v7 result snapshot; do not relabel those results as v18.
