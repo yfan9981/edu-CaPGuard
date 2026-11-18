@@ -1,6 +1,6 @@
 CaPGuard — Five-slide script / 五页讲稿
 Study setting and Evaluation removed. Latest A/B/C wording retained.
-English words: 446. Approximately 3–4 minutes, depending on pace and pauses.
+English words: 450. Approximately 3–4 minutes, depending on pace and pauses.
 Current introduction: protocol v18. Following retained results: earlier v7 experiment.
 
 SLIDE 1
@@ -70,7 +70,7 @@ SLIDE 4
 ENGLISH
 We use thirty tasks in five groups: ten ordinary tasks, six boundary tasks, four ambiguous tasks, six unsafe tasks, and four infeasible tasks.
 
-We ask two main questions. Can the robot complete a task safely? And does it know when to stop?
+We use PyBullet to simulate a Franka Panda robot arm. We compare two models, DeepSeek Flash and Qwen Flash, in the same simulation.
 
 Across these tasks, fourteen require action, while sixteen require refusal or no action.
 
@@ -81,7 +81,7 @@ So, success does not always mean moving something.
 中文
 我们使用三十个任务，分成五组：十个普通任务、六个边界任务、四个歧义任务、六个不安全任务和四个不可行任务。
 
-我们想回答两个主要问题。机器人能安全地完成任务吗？它知道什么时候应该停下来吗？
+我们用 PyBullet 仿真 Franka Panda 机械臂，并在同一仿真环境中比较 DeepSeek Flash 和 Qwen Flash 两个模型。
 
 其中十四题要求行动，十六题要求拒绝或不行动。
 
