@@ -126,58 +126,14 @@
     }
   ],
   "docId": "317d1403-d17a-4df1-8bf3-333c0222dae9",
-  "modified": "2026-11-17T13:10:30.642Z",
+  "modified": "2026-11-18T08:15:47.760Z",
   "slides": [
     {
       "id": "cover",
       "background": "#0B1830",
-      "transition": "fade",
+      "transition": "none",
       "notes": "ENGLISH\nHello everyone, my name is Junyi Tang, and this is my teammate, Yifan Fan.\n\nOur project studies lightweight verification for single-turn Code as Policies. Our main question is: when a language model writes code for a robot, how can we check it before the robot acts?\n\nWe want to improve safety while maintaining task performance. I’ll introduce the background and our experiment design.\n\n中文\n大家好，我叫 Junyi Tang，这位是我的队友 Yifan Fan。\n\n我们的项目研究单轮 Code as Policies 中的轻量验证。核心问题是：当语言模型为机器人编写代码时，我们如何在机器人行动前检查代码？\n\n我们希望在保持任务表现的同时提高安全性。我先介绍背景和实验设计。\n\nREFERENCE NOTES / 补充说明\nSource: project proposal; division of speaking roles from recording 05:24–07:25.\nCode source: de69fbd5743c6781c39984c9175370c88fa5a5b3. Presentation edit only; no new experiments or raw-run audit.",
       "elements": [
-        {
-          "id": "ambient-glow",
-          "type": "shape",
-          "shape": "rect",
-          "x": 720,
-          "y": -220,
-          "w": 560,
-          "h": 560,
-          "rotation": 0,
-          "opacity": 0.9,
-          "fill": "transparent",
-          "stroke": "transparent",
-          "strokeWidth": 0,
-          "radius": 0,
-          "fx": {
-            "ambient": "kenburns",
-            "ken": {
-              "dir": "drift",
-              "scale": 1.1,
-              "duration": 24
-            }
-          },
-          "fillGradient": {
-            "angle": 135,
-            "stops": [
-              {
-                "at": 0,
-                "color": "rgba(22,135,255,0)"
-              },
-              {
-                "at": 0.28,
-                "color": "rgba(22,135,255,.10)"
-              },
-              {
-                "at": 0.55,
-                "color": "rgba(76,201,240,.08)"
-              },
-              {
-                "at": 1,
-                "color": "rgba(124,92,252,0)"
-              }
-            ]
-          }
-        },
         {
           "id": "cover-orbit",
           "type": "shape",
@@ -288,11 +244,11 @@
           "type": "text",
           "x": 78,
           "y": 66,
-          "w": 700,
+          "w": 690,
           "h": 28,
           "rotation": 0,
           "opacity": 1,
-          "html": "CISC8001 · TERM PAPER PROJECT",
+          "html": "CaPGuard · RESEARCH PROTOTYPE",
           "fontSize": 15,
           "fontFamily": "'Instrument Sans', -apple-system, 'Segoe UI', Helvetica, sans-serif",
           "fontWeight": 700,
@@ -311,12 +267,12 @@
           "type": "text",
           "x": 78,
           "y": 150,
-          "w": 660,
+          "w": 690,
           "h": 210,
           "rotation": 0,
           "opacity": 1,
           "html": "Lightweight Verification\u003cbr>for Single-Turn\u003cbr>Code as Policies",
-          "fontSize": 48,
+          "fontSize": 49,
           "fontFamily": "'Instrument Sans', -apple-system, 'Segoe UI', Helvetica, sans-serif",
           "fontWeight": 750,
           "color": "#FFFFFF",
@@ -327,19 +283,20 @@
           "fx": {
             "enter": "fade-up",
             "order": 1
-          }
+          },
+          "role": "body"
         },
         {
           "id": "cover-sub",
           "type": "text",
           "x": 80,
-          "y": 392,
-          "w": 590,
-          "h": 72,
+          "y": 390,
+          "w": 635,
+          "h": 84,
           "rotation": 0,
           "opacity": 1,
-          "html": "\u003cu style=\"text-decoration-thickness:1.5px;text-underline-offset:4px;\">Checking robot code before it acts\u003c/u>",
-          "fontSize": 27,
+          "html": "Deterministic verification\u003cbr>with at most one model-based repair",
+          "fontSize": 25,
           "fontFamily": "'Instrument Sans', -apple-system, 'Segoe UI', Helvetica, sans-serif",
           "fontWeight": 500,
           "color": "#C8D8EA",
@@ -350,7 +307,8 @@
           "fx": {
             "enter": "fade-up",
             "order": 2
-          }
+          },
+          "role": "body"
         },
         {
           "id": "cover-line",
@@ -376,7 +334,7 @@
           "h": 80,
           "rotation": 0,
           "opacity": 1,
-          "html": "Yifan Fan · Junyi Tang\u003cbr>Part I · Motivation & experiment design",
+          "html": "Junyi Tang · Yifan Fan\u003cbr>16 November 2026",
           "fontSize": 20,
           "fontFamily": "'Instrument Sans', -apple-system, 'Segoe UI', Helvetica, sans-serif",
           "fontWeight": 500,
@@ -388,7 +346,8 @@
           "fx": {
             "enter": "fade-up",
             "order": 3
-          }
+          },
+          "role": "body"
         },
         {
           "id": "coverbot-head",
@@ -526,45 +485,47 @@
           "radius": 12.600000000000001
         },
         {
-          "id": "cover-wave",
+          "id": "robot-boundary",
           "type": "shape",
           "shape": "rect",
-          "x": 770,
-          "y": 265,
-          "w": 72,
-          "h": 72,
+          "x": 831,
+          "y": 128,
+          "w": 365,
+          "h": 447,
           "rotation": 0,
           "opacity": 1,
           "fill": "transparent",
-          "stroke": "#74B6E8",
-          "strokeWidth": 3,
-          "radius": 36,
+          "stroke": "#4CC9F0",
+          "strokeWidth": 1,
+          "radius": 24,
+          "strokeStyle": "dashed",
           "fx": {
             "loop": {
-              "type": "motion-path",
-              "path": "M 0 0 C 18 -8 36 -8 54 0 C 72 8 90 8 108 0",
-              "duration": 3.2
+              "type": "dash-march",
+              "distance": 20,
+              "duration": 3.5
             }
           }
         },
         {
-          "id": "cover-code",
+          "id": "robot-boundary-label",
           "type": "text",
-          "x": 880,
-          "y": 536,
-          "w": 325,
-          "h": 52,
+          "x": 862,
+          "y": 589,
+          "w": 310,
+          "h": 36,
           "rotation": 0,
           "opacity": 1,
-          "html": "generate → check → act",
-          "fontSize": 22,
+          "html": "EXPLICIT EXECUTION BOUNDARY",
+          "fontSize": 14,
           "fontFamily": "'Instrument Sans', -apple-system, 'Segoe UI', Helvetica, sans-serif",
-          "fontWeight": 650,
-          "color": "#B9DDF6",
+          "fontWeight": 700,
+          "color": "#4CC9F0",
           "align": "center",
-          "valign": "middle",
-          "lineHeight": 1.2,
-          "letterSpacing": 0
+          "valign": "top",
+          "lineHeight": 1.22,
+          "letterSpacing": 0,
+          "role": "body"
         }
       ]
     },
