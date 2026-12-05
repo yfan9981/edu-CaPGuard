@@ -2,7 +2,7 @@
 
 Build the lightweight PyBullet single-turn code-policy prototype with a
 deterministic pre-execution verifier and at most one model repair. The current
-bindings and semantics are [contract v11](../../softwares/verifier/CONTRACT_V11.md).
+bindings and semantics are [contract v18](../../softwares/verifier/CONTRACT_V18.md).
 The full active phase, checklist and acceptance gates remain in
 [root TASK](../../TASK.md#current-handoff).
 

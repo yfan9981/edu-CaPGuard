@@ -1,13 +1,13 @@
 # Code as Policies Slides
 
-This repository contains a self-contained [Bento Slides](https://bento.page) presentation about *Code as Policies*. The deck is designed for a 15-20 minute classroom presentation and remains editable as structured JSON inside a single HTML file.
+This directory retains the Bento authoring reference and sanitizer from the earlier Code as Policies presentation. The public CaPGuard decks are [the final presentation](../CaPGuard_slides_final.bento.html) and [Part 1](../CaPGuard_Part1.bento.html), with an [English speaking script](../CaPGuard_Part1_Script_EN.txt). Each deck remains editable as structured JSON inside one self-contained HTML file. Historical source/working decks named below are not bundled in this checkout.
 
 ## Quick Start
 
 No package installation or build step is required.
 
 1. Clone the repository and open it in VS Code.
-2. Open [slides/CaP_AI_Working.bento.html](slides/CaP_AI_Working.bento.html) in Safari 16.4+, Firefox 113+, Chrome, or Edge.
+2. Open [the final CaPGuard deck](../CaPGuard_slides_final.bento.html) in a current browser.
 3. Use the Bento editor to inspect or edit the deck. Use presentation mode to review transitions, animations, and speaker notes.
 
 The working deck is self-contained, so it can be opened directly from disk. A local web server is optional, not required.
@@ -16,8 +16,8 @@ The working deck is self-contained, so it can be opened directly from disk. A lo
 
 | File | Purpose |
 | --- | --- |
-| [slides/CaP_AI_Working.bento.html](slides/CaP_AI_Working.bento.html) | Current editable and shareable working deck. |
-| [slides/CaP_Original.bento.html](slides/CaP_Original.bento.html) | Original/source deck. Treat it as an archive and do not edit it casually. |
+| `slides/CaP_AI_Working.bento.html` | Earlier working deck; not bundled. |
+| `slides/CaP_Original.bento.html` | Earlier original/source deck; not bundled. Preserve original records. |
 | [sanitize_bento.py](sanitize_bento.py) | Removes the top-level `collab` object from the original and writes the working copy. |
 | [SPEC.md](SPEC.md) | Presentation goals and editing requirements. |
 | [AGENTS.md](AGENTS.md) | Bento authoring, validation, layout, and security reference. |
@@ -61,7 +61,7 @@ Use a feature branch for each focused change:
 git switch -c update/<short-description>
 # edit and validate the deck
 git diff --check
-git add README.md slides/CaP_AI_Working.bento.html
+git add README.md ../CaPGuard_slides_final.bento.html
 git commit -m "Describe the change"
 git push -u origin update/<short-description>
 ```
@@ -79,7 +79,7 @@ Because a `.bento.html` file contains a large embedded runtime, resolve merge co
 
 Do not publish a deck containing collaboration credentials. In particular, never commit or paste a deck containing `collab`, `ownerPriv`, `writerPriv`, or `invite` values into GitHub issues, Pull Requests, chat, or AI tools.
 
-The existing sanitizer reads `slides/CaP_Original.bento.html`, removes its top-level `collab` object, and overwrites `slides/CaP_AI_Working.bento.html`:
+The historical sanitizer requires the unbundled input, reads `slides/CaP_Original.bento.html`, removes its top-level `collab` object, and overwrites `slides/CaP_AI_Working.bento.html`:
 
 ```bash
 python3 sanitize_bento.py
@@ -108,7 +108,7 @@ An empty result is expected. Removing keys after a live deck has already been sh
 
 **The deck does not open:** use a current browser, and make sure you opened the `.bento.html` file rather than the Markdown documentation.
 
-**The editor shows unexpected content:** confirm that you are using `CaP_AI_Working.bento.html`. Keep `CaP_Original.bento.html` as the source/archive copy.
+**The editor shows unexpected content:** confirm that you opened the intended public CaPGuard deck. Historical source/working filenames in this guide refer to the earlier presentation workspace.
 
 **Validation reports a broken link or asset:** check the referenced slide ID or asset key in the same `#bento-doc` JSON block.
 

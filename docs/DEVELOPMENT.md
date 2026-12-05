@@ -54,6 +54,13 @@ Authoritative evidence: [result overview](../runs/final_task_trial/OVERVIEW.md),
 [saved validation](../runs/final_task_trial/validation.json).
 The saved validation reports 180 terminal bundles checked and 540 condition
 results retained; it was not rerun for this documentation closeout.
+These evidence paths refer to local records excluded from Git. The public
+checkout contains the [aggregate result overview](../run_summary/OVERVIEW.md),
+[per-condition data](../run_summary/overview.json) and
+[task index](../run_summary/index.html). Its saved collection manifests and
+validation describe the original full collection, not a fresh validation of the
+smaller public subset. Raw policies, source bundles and per-task playback are
+not included; exact experimental replay requires the original local evidence.
 
 ## Final experiment configuration
 
@@ -156,6 +163,8 @@ Use `experiments.run_robot_all_tasks` only after separate experiment authorizati
 It validates reviewed inputs before spending and records exact messages, policies,
 repairs, sources, observations, independent outcomes, usage and timing. Historical
 runs keep their original settings and are not relabelled as contract-v11 trials.
+The CLI references below start fresh experiments. They do not replay the adopted
+results; exact replay requires the original evidence excluded from this checkout.
 
 The [README commands](../README.md#current-experiment-commands) run DeepSeek or
 Qwen Flash once over official30 using the current stack. Repetition/comparison

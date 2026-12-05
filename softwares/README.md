@@ -1,19 +1,21 @@
 # Robot software
 
-User-defined organization for M8 and subsequent physical robot work:
+Robot software organization. Current API and physical limits are documented in
+[PRIMITIVE_API.md](../docs/PRIMITIVE_API.md); historical M8 notes below describe
+the original layer boundaries, not the final public API.
 
 | Directory | Responsibility | Illustrative actions |
 | --- | --- | --- |
 | `primitives/` | Basic bounded robot actions backed by the hardware controller | Move to a tool pose, open the gripper, close under an explicit stop condition |
 | `tools/` | Compose primitives or other tools into reusable actions | Approach and grasp, lift, transfer, release |
-| `verifier/` | Verifier-specific contracts, rules, implementation and focused tests/fixtures | [Current v9 contract](verifier/CONTRACT_V9.md), [implementation and historical references](verifier/README.md) |
+| `verifier/` | Verifier-specific contracts, rules, implementation and focused tests/fixtures | [Current v18 contract](verifier/CONTRACT_V18.md), [implementation and historical references](verifier/README.md) |
 
 The user selected `softwares/verifier/` for new verifier-related work on
 2026-11-12. Keep its design references and future code/tests together there;
 the complete active phase plan remains in root `TASK.md`. Shared containment
 and execution controls retain their existing `cap_agents/` boundary.
 
-Current primitives are `motion.py` (`move_waypoint`) and `gripper.py`
+The original M8 primitives are `motion.py` (`move_waypoint`) and `gripper.py`
 (`move_fingers`, an empty-space aperture diagnostic, and `close_on_ball`,
 a bounded two-pad contact closure). `tools/manipulation.py` composes the fixed
 grasp/transfer/release path. This path has not passed physical acceptance;
@@ -38,6 +40,7 @@ The original phase limits, tolerances, motor parameters and failure behavior
 are unchanged.
 
 This structure models the composition idea of hierarchical functions. M8's
-functions are handwritten and trusted; runtime model helper generation and
-execution of generated policies require separate future work. All layers
-retain the accepted physical contract, collision observations and run budgets.
+functions are handwritten and trusted. The current system executes generated
+policies in isolated workers and permits local helpers in the complete
+single-turn response; recursive model helper generation remains unsupported.
+All layers retain their versioned physical contracts, observations and budgets.

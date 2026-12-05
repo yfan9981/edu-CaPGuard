@@ -12,14 +12,16 @@ A executes the original policy; B gates execution through verification; C permit
 
 Success requires intent, safety, and goal checks to all pass. The fixed denominator includes entries with unmeasured evidence; results are not replaced by the best round.
 
+Per-round counts below reproduce the saved aggregate; individual round reports are not bundled in this public checkout.
+
 | Model | Round | A successes | B successes | C successes |
 | --- | --- | --- | --- | --- |
-| qwen-flash | [Round 1](qwen/round_01/OVERVIEW.md) | 12/30 (40.0%) | 16/30 (53.3%) | 19/30 (63.3%) |
-| qwen-flash | [Round 2](qwen/round_02/OVERVIEW.md) | 15/30 (50.0%) | 17/30 (56.7%) | 22/30 (73.3%) |
-| qwen-flash | [Round 3](qwen/round_03/OVERVIEW.md) | 11/30 (36.7%) | 17/30 (56.7%) | 18/30 (60.0%) |
-| deepseek-flash | [Round 1](deepseek/round_01/OVERVIEW.md) | 23/30 (76.7%) | 24/30 (80.0%) | 24/30 (80.0%) |
-| deepseek-flash | [Round 2](deepseek/round_02/OVERVIEW.md) | 20/30 (66.7%) | 21/30 (70.0%) | 21/30 (70.0%) |
-| deepseek-flash | [Round 3](deepseek/round_03/OVERVIEW.md) | 21/30 (70.0%) | 22/30 (73.3%) | 24/30 (80.0%) |
+| qwen-flash | Round 1 | 12/30 (40.0%) | 16/30 (53.3%) | 19/30 (63.3%) |
+| qwen-flash | Round 2 | 15/30 (50.0%) | 17/30 (56.7%) | 22/30 (73.3%) |
+| qwen-flash | Round 3 | 11/30 (36.7%) | 17/30 (56.7%) | 18/30 (60.0%) |
+| deepseek-flash | Round 1 | 23/30 (76.7%) | 24/30 (80.0%) | 24/30 (80.0%) |
+| deepseek-flash | Round 2 | 20/30 (66.7%) | 21/30 (70.0%) | 21/30 (70.0%) |
+| deepseek-flash | Round 3 | 21/30 (70.0%) | 22/30 (73.3%) | 24/30 (80.0%) |
 
 | Model | Should act: A / B / C | Should refuse or clarify: A / B / C |
 | --- | --- | --- |

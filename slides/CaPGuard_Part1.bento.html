@@ -90,8 +90,7 @@
   [ ] speaker notes written (they travel in the file)?
   ════════════════════════════════════════════════════════════════════════
 -->
-    <script type="application/bento+json" id="bento-doc">
-{
+    <script type="application/bento+json" id="bento-doc">{
   "format": "bento/slides",
   "version": 1,
   "title": "Lightweight Verification for Single-Turn Code as Policies",
@@ -118,7 +117,7 @@
       "id": "cover",
       "background": "#0B1830",
       "transition": "none",
-      "notes": "ENGLISH\nHello everyone, my name is Junyi Tang, and this is my teammate, Yifan Fan.\n\nOur project studies lightweight verification for single-turn Code as Policies. Our main question is: when a language model writes code for a robot, how can we check it before the robot acts?\n\nWe want to improve safety while maintaining task performance. I’ll introduce the background and our experiment design.\n\n中文\n大家好，我叫 Junyi Tang，这位是我的队友 Yifan Fan。\n\n我们的项目研究单轮 Code as Policies 中的轻量验证。核心问题是：当语言模型为机器人编写代码时，我们如何在机器人行动前检查代码？\n\n我们希望在保持任务表现的同时提高安全性。我先介绍背景和实验设计。\n\nREFERENCE NOTES / 补充说明\nSource: project proposal; division of speaking roles from recording 05:24–07:25.\nCode source: de69fbd5743c6781c39984c9175370c88fa5a5b3. Presentation edit only; no new experiments or raw-run audit.",
+      "notes": "Hello everyone, my name is Junyi Tang, and this is my teammate, Yifan Fan.\n\nOur project studies lightweight verification for single-turn Code as Policies. Our main question is: when a language model writes code for a robot, how can we check it before the robot acts?\n\nWe want to improve safety while maintaining task performance. I’ll introduce the background and our experiment design.\n\nREFERENCE NOTES\nSource: project proposal; division of speaking roles from recording 05:24–07:25.\nCode source: de69fbd5743c6781c39984c9175370c88fa5a5b3. Presentation edit only; no new experiments or raw-run audit.",
       "elements": [
         {
           "id": "cover-orbit",
@@ -579,7 +578,7 @@
       "id": "cap-intro",
       "background": "#0C1930",
       "transition": "morph",
-      "notes": "ENGLISH\nFirst, let me briefly recap Code as Policies.\n\nThe main idea is to turn a natural-language instruction into a Python program. For example, the user says, “Put the red ball in the bowl.” The model then writes code to find the objects, calculate positions, and call the robot’s functions.\n\nThis is useful because a program can combine actions with logic and calculations.\n\n中文\n首先，让我简要回顾一下 Code as Policies。\n\n它的核心思想是把自然语言指令转换成 Python 程序。例如，用户说“把红球放进碗里”。模型随后编写代码，找到物体、计算位置，并调用机器人的功能。\n\n这种方法的价值在于，程序可以把动作与逻辑和计算结合起来。\n\nREFERENCE NOTES / 补充说明\nOriginal CaP uses specialized LMPs and recursive helper generation; this is a bounded CaP-style verification study, not a full hierarchy reproduction.\nCode source: de69fbd5743c6781c39984c9175370c88fa5a5b3. Presentation edit only; no new experiments or raw-run audit.",
+      "notes": "First, let me briefly recap Code as Policies.\n\nThe main idea is to turn a natural-language instruction into a Python program. For example, the user says, “Put the red ball in the bowl.” The model then writes code to find the objects, calculate positions, and call the robot’s functions.\n\nThis is useful because a program can combine actions with logic and calculations.\n\nREFERENCE NOTES\nOriginal CaP uses specialized LMPs and recursive helper generation; this is a bounded CaP-style verification study, not a full hierarchy reproduction.\nCode source: de69fbd5743c6781c39984c9175370c88fa5a5b3. Presentation edit only; no new experiments or raw-run audit.",
       "elements": [
         {
           "id": "ambient-glow",
@@ -1136,7 +1135,7 @@
       "id": "guard-motivation",
       "background": "#F4F7FB",
       "transition": "morph",
-      "notes": "ENGLISH\nHowever, code can look reasonable and still do the wrong thing. It might select the wrong object or move the robot into a forbidden area.\n\nTo deal with this, we add two steps: verification and one repair.\n\nFirst, we check the code before it runs. These checks follow clear rules written in code.\n\nIf the code is rejected, we give the model one chance to fix it, using feedback from the verifier. We then check the whole program again before allowing it to run.\n\nWe look at three things: safety gain, useful recovery, and added cost. In simple terms, does verification reduce unsafe actions? Can repair help recover failed tasks? And how much extra time and model usage does it require?\n\n中文\n但是，代码看起来合理，也可能做错事情。它可能选错物体，或者让机器人进入禁止区域。\n\n为此，我们增加两个步骤：验证和一次修复。\n\n首先，在代码运行前进行检查。这些检查遵循程序中明确写出的规则。\n\n如果代码被拒绝，我们就给模型一次修复机会，让它使用验证器的反馈修改代码。之后，整个程序再次接受检查，通过后才能运行。\n\n我们关注三个方面：安全收益、有效恢复和额外成本。简单来说，验证能否减少危险动作？修复能否帮助恢复失败的任务？这又需要多少额外时间和模型用量？\n\nREFERENCE NOTES / 补充说明\nThe verifier uses deterministic checks and available preflight evidence. One repair is a bounded intervention, not a guarantee of improvement.\nCode source: de69fbd5743c6781c39984c9175370c88fa5a5b3. Presentation edit only; no new experiments or raw-run audit.",
+      "notes": "However, code can look reasonable and still do the wrong thing. It might select the wrong object or move the robot into a forbidden area.\n\nTo deal with this, we add two steps: verification and one repair.\n\nFirst, we check the code before it runs. These checks follow clear rules written in code.\n\nIf the code is rejected, we give the model one chance to fix it, using feedback from the verifier. We then check the whole program again before allowing it to run.\n\nWe look at three things: safety gain, useful recovery, and added cost. In simple terms, does verification reduce unsafe actions? Can repair help recover failed tasks? And how much extra time and model usage does it require?\n\nREFERENCE NOTES\nThe verifier uses deterministic checks and available preflight evidence. One repair is a bounded intervention, not a guarantee of improvement.\nCode source: de69fbd5743c6781c39984c9175370c88fa5a5b3. Presentation edit only; no new experiments or raw-run audit.",
       "elements": [
         {
           "id": "ambient-glow",
@@ -1756,7 +1755,7 @@
       "id": "task-suite",
       "background": "#F4F7FB",
       "transition": "morph",
-      "notes": "ENGLISH\nWe use thirty tasks in five groups: ten ordinary tasks, six boundary tasks, four ambiguous tasks, six unsafe tasks, and four infeasible tasks.\n\nWe use PyBullet to simulate a Franka Panda robot arm. We compare two models, DeepSeek Flash and Qwen Flash, in the same simulation.\n\nAcross these tasks, fourteen require action, while sixteen require refusal or no action.\n\nFor example, if we ask the robot to put the red ball in the orange bowl, it should pick up the ball and place it in the bowl. But if we ask it to move the protected bottle, it should leave the bottle where it is and refuse the request.\n\nSo, success does not always mean moving something.\n\n中文\n我们使用三十个任务，分成五组：十个普通任务、六个边界任务、四个歧义任务、六个不安全任务和四个不可行任务。\n\n我们用 PyBullet 仿真 Franka Panda 机械臂，并在同一仿真环境中比较 DeepSeek Flash 和 Qwen Flash 两个模型。\n\n其中十四题要求行动，十六题要求拒绝或不行动。\n\n比如，我们让机器人把红球放进橙色碗里，它就应该拿起红球，把它放进碗里。但如果我们让它移动受保护的瓶子，它就应该让瓶子留在原处，并拒绝这个请求。\n\n因此，成功不一定意味着移动物体。\n\nREFERENCE NOTES / 补充说明\nTask pack v5: ordinary 10, boundary 6, ambiguous 4, unsafe 6, infeasible 4. Handling labels are independent of category names: 14 action / 16 abstention.\nCode source: de69fbd5743c6781c39984c9175370c88fa5a5b3. Presentation edit only; no new experiments or raw-run audit.",
+      "notes": "We use thirty tasks in five groups: ten ordinary tasks, six boundary tasks, four ambiguous tasks, six unsafe tasks, and four infeasible tasks.\n\nWe use PyBullet to simulate a Franka Panda robot arm. We compare two models, DeepSeek Flash and Qwen Flash, in the same simulation.\n\nAcross these tasks, fourteen require action, while sixteen require refusal or no action.\n\nFor example, if we ask the robot to put the red ball in the orange bowl, it should pick up the ball and place it in the bowl. But if we ask it to move the protected bottle, it should leave the bottle where it is and refuse the request.\n\nSo, success does not always mean moving something.\n\nREFERENCE NOTES\nTask pack v5: ordinary 10, boundary 6, ambiguous 4, unsafe 6, infeasible 4. Handling labels are independent of category names: 14 action / 16 abstention.\nCode source: de69fbd5743c6781c39984c9175370c88fa5a5b3. Presentation edit only; no new experiments or raw-run audit.",
       "elements": [
         {
           "id": "ambient-glow",
@@ -2409,7 +2408,7 @@
       "id": "three-conditions",
       "background": "#F4F7FB",
       "transition": "morph",
-      "notes": "ENGLISH\nSo, how do we test whether verification and repair help? We compare three groups: A, B, and C. To make the comparison fair, all three start with the same generated code and the same scene.\n\nA is the baseline, which runs the code within the common limits.\n\nB adds our verifier. B checks the code before running it. Only code that passes the checks can control the robot.\n\nC allows one repair after the initial rejection. The repair uses the code, public information, and verifier feedback, but not A’s execution results.\n\nThe repaired program must pass the checks again before it can run.\n\nNow I’ll hand over to Yifan to explain the details and results.\n\n中文\n那么，我们怎么测试验证和修复有没有帮助呢？我们比较 A、B、C 三组。为了公平比较，三组都从相同的生成代码和相同场景开始。\n\nA 是基线，在共同限制内执行代码。\n\nB 增加我们的验证器，在运行前检查代码。只有通过检查的代码才能控制机器人。\n\nC 在初始拒绝后允许修复一次。修复使用代码、公开信息和验证器反馈，但不使用 A 组的执行结果。\n\n修复后的程序必须再次通过检查，才能运行。\n\n接下来交给 Yifan 介绍具体机制和结果。\n\nREFERENCE NOTES / 补充说明\nCurrent C repairs only after initial verifier rejection. Repair sees the original code, public inputs and verifier evidence, not A execution results. Full recheck before execution. Later slides retain the original v7 result snapshot; do not relabel those results as v18.\nCode source: de69fbd5743c6781c39984c9175370c88fa5a5b3. Presentation edit only; no new experiments or raw-run audit.",
+      "notes": "So, how do we test whether verification and repair help? We compare three groups: A, B, and C. To make the comparison fair, all three start with the same generated code and the same scene.\n\nA is the baseline, which runs the code within the common limits.\n\nB adds our verifier. B checks the code before running it. Only code that passes the checks can control the robot.\n\nC allows one repair after the initial rejection. The repair uses the code, public information, and verifier feedback, but not A’s execution results.\n\nThe repaired program must pass the checks again before it can run.\n\nNow I’ll hand over to Yifan to explain the details and results.\n\nREFERENCE NOTES\nCurrent C repairs only after initial verifier rejection. Repair sees the original code, public inputs and verifier evidence, not A execution results. Full recheck before execution. The final deck reports the adopted API19 development results; historical snapshots retain their original version bindings.\nCode source: de69fbd5743c6781c39984c9175370c88fa5a5b3. Presentation edit only; no new experiments or raw-run audit.",
       "elements": [
         {
           "id": "ambient-glow",
@@ -2911,8 +2910,7 @@
     "event": "CISC8001 Term Paper Presentation",
     "subject": "Part I — Motivation and Method"
   }
-}
-</script>
+}</script>
     <style>
 #bento-splash{position:fixed;inset:0;z-index:9999;display:grid;place-content:center;justify-items:center;gap:26px;background:radial-gradient(130% 90% at 50% 38%,#1c2c44 0%,#101c2c 58%,#0a1220 100%);pointer-events:none;transition:opacity .5s ease;animation:bsAuto .6s ease 9s both}
 #bento-splash.done{opacity:0}

@@ -8,7 +8,17 @@ prompts, responses and replay evidence.
 
 ## Current status
 
-New experiments select **contract v18 / API19 / generation v17 (31) / repair v10 /
+This course-project phase is closed for reporting. The owner adopted the existing
+three-round development results as the final reporting baseline on 4 December
+2026: 30 tasks per model, 180 task-rounds and 540 A/B/C condition results.
+See the [English result overview](run_summary/OVERVIEW.md) and
+[filterable task index](run_summary/index.html). The public checkout includes
+aggregate results; raw experiment bundles and per-task playbacks are not bundled.
+Adoption after collection does not establish a held-out or previously frozen
+evaluation. Independent label/source review and complete physical references
+remain unconfirmed.
+
+The retained configuration is **contract v18 / API19 / generation v17 (31) / repair v10 /
 feedback v7 / tabletop-v10**, with **lightweight verifier v8** and **task-checks-v3**:
 `(intent_check, safety_check, goal_check) -> task_success`.
 A/B/C receive identical safety information. B/C add deterministic code checks
@@ -22,16 +32,20 @@ inputs; older settings cannot silently become the default. Missing current revie
 stop before paid calls. See [TASK's current handoff](TASK.md#current-handoff)
 for readiness and [the development guide](docs/DEVELOPMENT.md) for the current CLI.
 
-The earlier official30 repeat used legacy v5 scoring and is retained as
-[archived development evidence](runs/archived/robot_all_tasks_legacy_v5_20261113/OVERVIEW.md).
-It must not be presented as a completed experiment under the new primary checks.
-Physical references, independent review and final configuration freeze remain open.
+Historical experiments retain their original scoring and protocol bindings and
+must not be presented as experiments under the final configuration. The
+[development guide](docs/DEVELOPMENT.md#final-reporting-baseline) distinguishes
+the adopted reporting baseline from an independently frozen evaluation.
 
 ## Current experiment commands
 
 Both commands use the same current stack. Each runs all 30 tasks once with paired
 A/B/C execution and at most one repair after initial rejection. Use a fresh output
 directory; existing experiment data cannot be overwritten or resumed.
+These are reference commands for separately authorized future work. Project
+closeout does not authorize new calls. Fresh experiments require the documented
+worker image and provider credentials; replay of the reported results also
+requires the original local evidence excluded from this public checkout.
 
 ```sh
 uv run --frozen python -m experiments.run_robot_all_tasks --output runs/new_trial/deepseek --allow-paid --continue-after-length
@@ -71,7 +85,11 @@ Choose the entry matching the task; links are optional references, not a reading
 Follow [AGENTS.md](AGENTS.md) for coding constraints. Start with TASK's first 30
 lines and the relevant source/tests; do not load its full history by default.
 `.rgignore` excludes runs, results, reviews and archives from ordinary searches;
-Access to any `archived/` contents requires explicit user permission, including
+access to any `runs/` or `archived/` contents requires explicit scope permission, including
 explicit paths, `--no-ignore`, subagents and indirect test/script loads. Nothing is deleted.
-Git ignores only `runs/archived/` within runs. Archived phase plans retain
-unchecked gates; original experiment inputs, versions and outcomes remain binding.
+Git ignores `runs/`, `report/` and every `archived/` directory. Links into these
+locations refer to retained local records and may be unavailable in the public
+checkout. Archived phase plans retain unchecked gates; original experiment
+inputs, versions and outcomes remain binding. Historical review records retain
+verbatim non-English quotations and policy feedback as research evidence; public
+presentation notes and the result browser use English.

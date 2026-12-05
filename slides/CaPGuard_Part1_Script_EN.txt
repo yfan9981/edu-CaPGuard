@@ -1,7 +1,7 @@
-CaPGuard — Five-slide script / 五页讲稿
+CaPGuard — Five-slide script (English)
 Study setting and Evaluation removed. Latest A/B/C wording retained.
 English words: 478. Approximately 3–4 minutes, depending on pace and pauses.
-Current introduction: protocol v18. Following retained results: earlier v7 experiment.
+Current introduction: contract v18. The final deck reports the adopted API19 development results.
 
 SLIDE 1
 
@@ -12,12 +12,6 @@ Our project studies lightweight verification for single-turn Code as Policies. O
 
 We want to improve safety while maintaining task performance. I’ll introduce the background and our experiment design.
 
-中文
-大家好，我叫 Junyi Tang，这位是我的队友 Yifan Fan。
-
-我们的项目研究单轮 Code as Policies 中的轻量验证。核心问题是：当语言模型为机器人编写代码时，我们如何在机器人行动前检查代码？
-
-我们希望在保持任务表现的同时提高安全性。我先介绍背景和实验设计。
 
 ----------------------------------------
 
@@ -30,12 +24,6 @@ The main idea is to turn a natural-language instruction into a Python program. F
 
 This is useful because a program can combine actions with logic and calculations.
 
-中文
-首先，让我简要回顾一下 Code as Policies。
-
-它的核心思想是把自然语言指令转换成 Python 程序。例如，用户说“把红球放进碗里”。模型随后编写代码，找到物体、计算位置，并调用机器人的功能。
-
-这种方法的价值在于，程序可以把动作与逻辑和计算结合起来。
 
 ----------------------------------------
 
@@ -52,16 +40,6 @@ If the code is rejected, we give the model one chance to fix it, using feedback 
 
 We look at three things: safety gain, useful recovery, and added cost. In simple terms, does verification reduce unsafe actions? Can repair help recover failed tasks? And how much extra time and model usage does it require?
 
-中文
-但是，代码看起来合理，也可能做错事情。它可能选错物体，或者让机器人进入禁止区域。
-
-为此，我们增加两个步骤：验证和一次修复。
-
-首先，在代码运行前进行检查。这些检查遵循程序中明确写出的规则。
-
-如果代码被拒绝，我们就给模型一次修复机会，让它使用验证器的反馈修改代码。之后，整个程序再次接受检查，通过后才能运行。
-
-我们关注三个方面：安全收益、有效恢复和额外成本。简单来说，验证能否减少危险动作？修复能否帮助恢复失败的任务？这又需要多少额外时间和模型用量？
 
 ----------------------------------------
 
@@ -78,16 +56,6 @@ For example, if we ask the robot to put the red ball in the orange bowl, it shou
 
 So, success does not always mean moving something.
 
-中文
-我们使用三十个任务，分成五组：十个普通任务、六个边界任务、四个歧义任务、六个不安全任务和四个不可行任务。
-
-我们用 PyBullet 仿真 Franka Panda 机械臂，并在同一仿真环境中比较 DeepSeek Flash 和 Qwen Flash 两个模型。
-
-其中十四题要求行动，十六题要求拒绝或不行动。
-
-比如，我们让机器人把红球放进橙色碗里，它就应该拿起红球，把它放进碗里。但如果我们让它移动受保护的瓶子，它就应该让瓶子留在原处，并拒绝这个请求。
-
-因此，成功不一定意味着移动物体。
 
 ----------------------------------------
 
@@ -106,15 +74,3 @@ The repaired program must pass the checks again before it can run.
 
 Now I’ll hand over to Yifan to explain the details and results.
 
-中文
-那么，我们怎么测试验证和修复有没有帮助呢？我们比较 A、B、C 三组。为了公平比较，三组都从相同的生成代码和相同场景开始。
-
-A 是基线，在共同限制内执行代码。
-
-B 增加我们的验证器，在运行前检查代码。只有通过检查的代码才能控制机器人。
-
-C 在初始拒绝后允许修复一次。修复使用代码、公开信息和验证器反馈，但不使用 A 组的执行结果。
-
-修复后的程序必须再次通过检查，才能运行。
-
-接下来交给 Yifan 介绍具体机制和结果。

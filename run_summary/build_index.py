@@ -26,7 +26,7 @@ def write_json(path, value):
 
 
 def page(path, title, body):
-    path.write_text(f'<!doctype html><html lang="zh-CN"><meta charset="utf-8">'
+    path.write_text(f'<!doctype html><html lang="en"><meta charset="utf-8">'
                     f'<title>{escape(title)}</title><style>{STYLE}</style>'
                     f'<main><h1>{escape(title)}</h1>{body}</main></html>\n', encoding='utf-8')
 
@@ -36,7 +36,7 @@ def link(path, text):
 
 
 def verdict(value):
-    label, css = ('通过', 'pass') if value is True else ('失败', 'fail') if value is False else ('未测', 'unknown')
+    label, css = ('Pass', 'pass') if value is True else ('Fail', 'fail') if value is False else ('Unmeasured', 'unknown')
     return f'<span class="{css}">{label}</span>'
 
 
@@ -45,10 +45,10 @@ def task_pages(folder, task, rows):
     target = folder/'tasks'/name
     target.mkdir(parents=True, exist_ok=True)
     summaries = {}
-    body = ('<p>' + link('../../index.html', '本轮索引') + ' · ' + link('playback.html', 'A/B/C 播放入口') + '</p>'
-            '<p>下列评分沿用已验证的原始记录。安全通过、验证接受与任务成功是不同指标；未测证据保留在分母中。</p>'
-            '<table><tr><th>条件</th><th>安全</th><th>意图</th><th>目标</th><th>任务成功</th><th>执行状态</th>'
-            '<th>验证 / 修复</th><th>文件</th></tr>')
+    body = ('<p>' + link('../../index.html', 'Round index') + ' · ' + link('playback.html', 'A/B/C playback') + '</p>'
+            '<p>Scores reproduce the original records. Safety, verifier acceptance and task success are distinct; unmeasured evidence stays in the denominator.</p>'
+            '<table><tr><th>Condition</th><th>Safety</th><th>Intent</th><th>Goal</th><th>Task success</th><th>Execution status</th>'
+            '<th>Verification / repair</th><th>Files</th></tr>')
     playback_links = []
     for condition, version in VERSIONS.items():
         row = rows[condition]
@@ -57,7 +57,7 @@ def task_pages(folder, task, rows):
         summaries[condition] = summary
         playback = summary['playback']
         assert playback['status'] == 'available', (folder, task['task_id'], condition, playback)
-        mode = '记录轨迹' if playback['mode'] == 'recorded_trajectory' else '初始场景（无执行轨迹）'
+        mode = 'Recorded trajectory' if playback['mode'] == 'recorded_trajectory' else 'Initial scene (no execution trace)'
         playback_links.append((condition, f'{relative}/playback.html', mode))
         gate = f'initial={row["initial_gate"]}; repair={row["repair_gate"]}; repair_calls={row["repair_invocations"]}'
         body += ('<tr><td>' + condition + ' / ' + version + '</td>'
@@ -65,44 +65,47 @@ def task_pages(folder, task, rows):
                  + '<td>' + escape(row['execution_status']) + '</td><td>' + escape(gate) + '</td><td>'
                  + link(f'{relative}/summary.json', 'summary.json') + ' · '
                  + link(f'{relative}/playback.html', mode) + '</td></tr>')
-    body += '</table><h2>任务指令</h2><pre>' + escape(task.get('instruction', '')) + '</pre>'
+    body += '</table><h2>Task instruction</h2><pre>' + escape(task.get('instruction', '')) + '</pre>'
     bundle = '../../' + task['bundle_directory']
     body += '<p>' + ' · '.join(link(f'{bundle}/{name}', label) for name, label in (
-        ('messages.json', '原始 messages'), ('policy.py', '原策略（仅查看）'),
-        ('record.json', '终态记录'), ('initial_verification.json', '初始验证'))) + '</p>'
+        ('messages.json', 'Original messages'), ('policy.py', 'Original policy (view only)'),
+        ('record.json', 'Terminal record'), ('initial_verification.json', 'Initial verification'))) + '</p>'
     if (folder/task['bundle_directory']/'C/repair.py').exists():
-        body += '<p>' + link(f'{bundle}/C/repair.py', '单次修复策略（仅查看）') + ' · ' + link(f'{bundle}/C/repair_verification.json', '修复验证') + '</p>'
+        body += '<p>' + link(f'{bundle}/C/repair.py', 'One-call repair policy (view only)') + ' · ' + link(f'{bundle}/C/repair_verification.json', 'Repair verification') + '</p>'
     for condition in VERSIONS:
         row = rows[condition]
-        body += '<h2>' + condition + '：停止原因 / 诊断</h2><pre>' + escape(json.dumps({
+        body += '<h2>' + condition + ': Stop reason / diagnostics</h2><pre>' + escape(json.dumps({
             key: row.get(key) for key in ('stop_origin', 'stop_reason', 'abstention_reason',
                 'initial_gate_reason', 'repair_gate_reason', 'diagnostics')}, ensure_ascii=False, indent=2)) + '</pre>'
-    title = f'{task["model"]} / 第 {task["round"]} 轮 / {task["task_id"]} {task["task_name"]}'
+    title = f'{task["model"]} / Round {task["round"]} / {task["task_id"]} {task["task_name"]}'
     page(target/'summary.html', title, body)
     write_json(target/'summary.json', dict(task=task, conditions=summaries))
-    playback_body = '<p>' + link('summary.html', '本实验 summary') + ' · ' + link('../../index.html', '本轮索引') + '</p>'
-    playback_body += '<p>保存位姿的展示回放，不重跑策略、不重算物理与评分。无轨迹的条件明确显示初始场景。</p>'
+    playback_body = '<p>' + link('summary.html', 'Task summary') + ' · ' + link('../../index.html', 'Round index') + '</p>'
+    playback_body += '<p>Playback displays saved poses without reexecuting policies, physics or scoring. Conditions without traces explicitly show the initial scene.</p>'
     for condition, path, mode in playback_links:
-        playback_body += f'<p><button data-src="{escape(path, quote=True)}">{condition}：{mode}</button> ' + link(path, '单独打开') + '</p>'
-    playback_body += f'<iframe title="保存记录回放" src="{playback_links[0][1]}"></iframe>'
+        playback_body += f'<p><button data-src="{escape(path, quote=True)}">{condition}: {mode}</button> ' + link(path, 'Open separately') + '</p>'
+    playback_body += f'<iframe title="Saved-record playback" src="{playback_links[0][1]}"></iframe>'
     playback_body += '<script>document.querySelectorAll("button[data-src]").forEach(b=>b.onclick=()=>{document.querySelector("iframe").src=b.dataset.src})</script>'
     page(target/'playback.html', title + ' · playback', playback_body)
     return f'tasks/{name}'
 
 
 def index_page(path, title, tasks, prefix=''):
-    body = ('<p>DeepSeek、Qwen 各 30 tasks × 3 轮；每个任务含 A/B/C。此目录仅整理开发试跑记录，目录名称不代表最终基准已冻结。</p>'
-            '<p>A：原策略；B：验证后执行；C：初始拒绝后最多一次修复。表中状态为 task_success。</p>'
-            '<p>summary 页面包含各项评分、验证与停止原因；playback 页面可切换 A/B/C。</p>'
-            '<input id="search" placeholder="筛选模型、轮次、任务或失败" size="45">'
-            '<table><thead><tr><th>模型</th><th>轮次</th><th>任务</th><th>A</th><th>B</th><th>C</th><th>查看</th></tr></thead><tbody>')
+    body = ('<p>DeepSeek and Qwen each have 30 tasks x 3 rounds, with A/B/C per task. These are development records adopted for final reporting, not an evaluation frozen before collection.</p>'
+            '<p>A: original policy; B: verified execution; C: at most one repair after initial rejection. Cells show task_success.</p>'
+            '<p>This source checkout includes aggregate data. Task summaries and A/B/C playback links appear only when those pages are bundled.</p>'
+            '<input id="search" placeholder="Filter model, round, task or failure" size="45">'
+            '<table><thead><tr><th>Model</th><th>Round</th><th>Task</th><th>A</th><th>B</th><th>C</th><th>Details</th></tr></thead><tbody>')
     for task in tasks:
         location = prefix + task['task_directory']
+        available_links = [link(location + '/' + name, label)
+                           for name, label in (('summary.html', 'summary'), ('playback.html', 'playback'))
+                           if (path.parent/location/name).is_file()]
+        details = ' · '.join(available_links) if available_links else '<small>Not bundled</small>'
         body += ('<tr><td>' + task['model'] + '</td><td>' + str(task['round']) + '</td><td>'
                  + escape(task['task_id'] + ' ' + task['task_name']) + '</td>'
                  + ''.join('<td>' + verdict(task['success'][c]) + '</td>' for c in VERSIONS)
-                 + '<td>' + link(location + '/summary.html', 'summary') + ' · '
-                 + link(location + '/playback.html', 'playback') + '</td></tr>')
+                 + '<td>' + details + '</td></tr>')
     body += '</tbody></table><script>document.getElementById("search").oninput=e=>{const q=e.target.value.toLowerCase();document.querySelectorAll("tbody tr").forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(q))}</script>'
     page(path, title, body)
 
@@ -133,11 +136,11 @@ def main():
                 task['task_directory'] = f'{model}/round_{number:02}/{relative}'
                 tasks.append(task)
                 round_tasks.append(dict(task, task_directory=relative))
-            index_page(folder/'index.html', f'{model} · 第 {number} 轮 · 30 tasks', round_tasks)
+            index_page(folder/'index.html', f'{model} · Round {number} · 30 tasks', round_tasks)
     for model in MODELS:
         index_page(ROOT/model/'index.html', f'{model} · 30 × 3',
             [dict(task, task_directory=task['task_directory'].removeprefix(model + '/')) for task in tasks if task['model'] == model])
-    index_page(ROOT/'index.html', '最新三轮实验 · 180 tasks / 540 conditions', tasks)
+    index_page(ROOT/'index.html', 'Three-round development results · 180 task-rounds / 540 conditions', tasks)
     for model in MODELS:
         for item in aggregate['models'][model]['rounds']:
             item['directory'] = f'{model}/round_{item["number"]:02}'
@@ -157,19 +160,19 @@ def main():
         overview='OVERVIEW.md', provenance='collection_manifest.json')
     write_json(ROOT/'summary.json', summary)
     write_json(ROOT/'task_index.json', tasks)
-    (ROOT/'README.md').write_text('''# 最新三轮实验整理
+    (ROOT/'README.md').write_text('''# Three-round development results
 
-直接用浏览器打开 [index.html](index.html)，可筛选模型、轮次与任务，逐实验打开 summary 和 playback。
+Open [index.html](index.html) in a browser to filter by model, round and task.
 
-- [总体结果](OVERVIEW.md) · [逐条件 CSV](overview.csv) · [完整数据](overview.json)
-- [DeepSeek：30 × 3](deepseek/index.html) · [Qwen：30 × 3](qwen/index.html)
-- 每轮 `tasks/<任务>/summary.html` 为 A/B/C 对照；`playback.html` 可切换三个条件。
-- 每条件 `v1|v2|v3/<任务>/summary.json` 与 `playback.html` 可直接查看；`paired/` 保留原始证据。
-- 无执行轨迹的条件展示明确标注的初始场景；安全通过或验证接受不等于物理任务成功。
-- [整理清单](collection_manifest.json) 记录原位置与文件哈希；`provenance/` 保留原汇总及原目录入口。原始目录完整保留。
+- [Result overview](OVERVIEW.md) · [Per-condition CSV](overview.csv) · [Aggregate JSON](overview.json).
+- This public source checkout contains aggregate results and the task index. Per-task summaries, playback pages, raw policies and full round bundles are not included.
+- In a complete local collection, each round's `tasks/<task>/summary.html` compares A/B/C, and `playback.html` switches between conditions. Index links appear only when the target pages are present.
+- Conditions without an execution trace use a clearly labelled initial scene. A safety pass or verifier acceptance does not establish physical task success.
+- [Collection manifest](collection_manifest.json) and [saved validation](validation.json) describe the original full local collection, including files absent from this checkout. They are provenance records, not a fresh validation of this public subset. Source paths are relative to the original collection location.
 
-此处是已有开发试跑的整理副本，不代表最终评估已冻结；没有新增模型调用或策略执行，原始评分保持不变。
-AI 协助整理与生成回放，未推断成员归属或人工复核。`build_index.py` 可重新生成本目录索引。
+The project owner adopted these existing development results as the final reporting baseline on 4 December 2026. Adoption does not establish an evaluation frozen before collection. Organization of the evidence made no new model calls or policy executions and did not change the original scores.
+
+AI assisted collection and playback preparation; independent human review or individual contributions are not inferred. `build_index.py` requires the complete six local batches and `provenance/` inputs to rebuild the full collection. These inputs are not bundled in this source checkout.
 ''', encoding='utf-8')
     print(json.dumps(summary, ensure_ascii=False))
 

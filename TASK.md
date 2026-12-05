@@ -2,15 +2,17 @@
 
 ## Current handoff
 
-Updated **2026-12-04**. Read this handoff, then only directly relevant files.
+Updated **2026-12-05**. Read this handoff, then only directly relevant files.
 
 - **Closeout decision:** the project owner adopts `runs/final_task_trial` as the
   final reporting baseline. Preserve its original development-trial identity;
   adoption after collection does not establish a benchmark frozen beforehand.
+- **Public release review:** English presentation/index text corrected; review originals preserved.
+  Local history sanitized; remote update/key revocation pending. Ignored files excluded.
 - **Results:** two models × 30 tasks × three rounds, 180 task-round bundles and
   540 A/B/C condition results. Success A/B/C: Qwen **38/50/59 of 90**;
   DeepSeek **64/67/69 of 90**. Use all rounds and retain unmeasured entries.
-  [Canonical overview](runs/final_task_trial/OVERVIEW.md).
+  [Public aggregate overview](run_summary/OVERVIEW.md); full evidence remains local.
 - **Final configuration/protocol:** API19 / generation v17 (31) / contract v18 /
   repair v10 / verifier v8 / rules v5 / task-checks-v3 / tabletop-v10. Settings,
   full version table, source bindings, A/B/C routing, limits and metric definitions
@@ -23,10 +25,61 @@ Updated **2026-12-04**. Read this handoff, then only directly relevant files.
   Visually checked: 7 main / 1 reference / 3 appendix pages; result tables unchanged; no raw audit or experiments.
 - **Project records:** [AI_USAGE.md](AI_USAGE.md) discloses substantial AI assistance.
   [CONTRIBUTIONS.md](CONTRIBUTIONS.md) records the confirmed **50% / 50%**:
-  Yifan Fan leads experiment design; Junyi Tang contributes background/approach feedback.
+  Yifan Fan leads design; Junyi Tang contributes background/approach feedback.
 - **Limits:** independent label/source review and complete physical references
   remain unconfirmed; M19–M23 are implemented, unchecked gates remain limitations.
   This reporting closeout authorizes no new model calls or experiments.
+
+## Public metadata redaction — 2026-12-05
+
+- At the owner's request, sanitized local Git history and auxiliary refs without
+  reading ignored files, run directories or archive payloads. The old final-deck
+  collaboration block was removed from historical versions, and the M7 source
+  path now uses a repository-relative key with its recorded digest unchanged.
+- Anonymized local-host author/committer identities as
+  `CaPGuard contributors <contributors@example.invalid>`; original timestamps,
+  messages, contributor records and experimental source/version bindings remain.
+  Recorded historical source revision identifiers were not relabelled.
+- Rewrote 62 commits including one reflog-only commit, and sanitized local
+  reflog identities/pointers. Preserved all previous uncommitted release edits.
+  No new research result, policy execution, ordinary commit or push was made.
+- Recovery material is stored outside the repository under the private
+  `~/.capguard-private-backups/` directory. It contains sensitive originals and
+  must stay private. Original unreachable Git objects were not garbage-collected.
+- Checks passed: all ref/reflog commit identities, preserved messages/timestamps,
+  22 targeted historical file versions, unchanged working slide edits and M7
+  source digest, private backup object hashes/permissions and `git diff --check`.
+- The remote still retains its original history. Before public release, revoke
+  or rotate the Bento room credentials and update the remote with the sanitized
+  history. Fetching the old remote first can reintroduce the original objects.
+
+## Public release review — 2026-12-05
+
+- Scope: current Git-tracked files and slide-specific credential history only;
+  ignored files, `runs/` and every `archived/` directory were excluded.
+- Translated public result-browser text, both decks' notes and the Part 1 script.
+  Renamed the script to `slides/CaPGuard_Part1_Script_EN.txt`. Original review
+  quotations, submitted bytes, policy feedback and research results are unchanged.
+- Corrected current contract/prompt/API links and clarified that the public
+  result subset omits raw bundles and per-task playback. Hidden missing index
+  links; retained all 180 task rows and every published result-table value.
+- Release blocker: the final deck's enabled collaboration block contained room
+  and owner credentials. Removed it from the working file, but commit
+  `99b2b0937961` still contains it. Revoke/rotate the room credentials and choose
+  a sanitized publication history before making the repository public. No
+  external key rotation or Git-history rewrite was performed by this review.
+- Other publication decisions: no project license is present; third-party PDF
+  redistribution terms are not documented. Historical provenance retains one
+  local absolute path in `docs/design/M7_ROBOT_CHECK.json`; commit identity
+  metadata also exposes a local host name. Original packets retain three
+  documents with Chinese quotations/examples and four omitted-resource links.
+- Checks passed: current credential-value scan; deck JSON/shell/content/asset
+  preservation; unchanged result tables and six aggregate/provenance files;
+  synthetic missing/present task-link checks; 180-row index; `git diff --check`.
+  PDF text extraction found English text in both tracked PDFs. No model calls,
+  policy execution, simulator runs or full test suite were performed.
+- This review and its edits used substantial AI assistance. They do not establish
+  independent human review, a full-history secret audit or new research evidence.
 
 ## Previous handoff notes (historical)
 
