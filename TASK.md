@@ -1,14 +1,71 @@
-# Phase five: verifier definition and implementation (M19–M24)
+# CaPGuard closeout and phase-five record (M19–M24)
 
 ## Current handoff
 
-Updated **2026-11-16**. Read this handoff, then only directly relevant files.
+Updated **2026-12-04**. Read this handoff, then only directly relevant files.
+
+- **Closeout decision:** the project owner adopts `runs/final_task_trial` as the
+  final reporting baseline. Preserve its original development-trial identity;
+  adoption after collection does not establish a benchmark frozen beforehand.
+- **Results:** two models × 30 tasks × three rounds, 180 task-round bundles and
+  540 A/B/C condition results. Success A/B/C: Qwen **38/50/59 of 90**;
+  DeepSeek **64/67/69 of 90**. Use all rounds and retain unmeasured entries.
+  [Canonical overview](runs/final_task_trial/OVERVIEW.md).
+- **Final configuration/protocol:** API19 / generation v17 (31) / contract v18 /
+  repair v10 / verifier v8 / rules v5 / task-checks-v3 / tabletop-v10. Settings,
+  full version table, source bindings, A/B/C routing, limits and metric definitions
+  are fixed in [DEVELOPMENT.md](docs/DEVELOPMENT.md#final-reporting-baseline).
+  Current runtime/configuration files match all 105 saved source hashes.
+- **Closeout checks:** six plans/task packs, 105 source hashes, 540 result rows,
+  246-call totals, 21 links/anchors and whitespace passed; documentation checks only.
+- **Report v1.2:** [Markdown](report/final_paper_draft_v1.2.md) and
+  [PDF](report/final_paper_draft_v1.2.pdf); provider names checked, table order fixed, repair panels stacked.
+  Visually checked: 7 main / 1 reference / 3 appendix pages; result tables unchanged; no raw audit or experiments.
+- **Project records:** [AI_USAGE.md](AI_USAGE.md) discloses substantial AI assistance.
+  [CONTRIBUTIONS.md](CONTRIBUTIONS.md) records the confirmed **50% / 50%**:
+  Yifan Fan leads experiment design; Junyi Tang contributes background/approach feedback.
+- **Limits:** independent label/source review and complete physical references
+  remain unconfirmed; M19–M23 are implemented, unchecked gates remain limitations.
+  This reporting closeout authorizes no new model calls or experiments.
+
+## Previous handoff notes (historical)
+
+The notes below retain their recorded dates and status. The current handoff and
+final reporting baseline above govern closeout; older settings are not defaults.
+
+Updated **2026-11-17**. Read this handoff, then only directly relevant files.
 
 - **Status:** M19–M23 implemented; M24 independent review, physical references
   and final benchmark freeze remain open. The full active phase stays below.
+- **Current-config three-round trial (2026-11-17):** Qwen/DeepSeek each completed
+  official30 three times on API19: the original single round plus two new rounds.
+  Reject-only one-attempt repair; no model retries or stack/protocol changes.
+  A/B/C success: Qwen 38/50/59 of 90; DeepSeek 64/67/69 of 90. All 180 terminal
+  bundles / 540 condition results validated; matched initial inputs and source
+  hashes across models/rounds. 164 new API calls, 246 unique calls including round 1.
+  Results: `runs/all_tasks_trial/20261116_api19_three_rounds_223d2a28/OVERVIEW.md`.
+  Original evidence and launcher-failure/response-reuse record remain intact.
+  Development repetitions only. AI-assisted execution/reporting; no human review
+  or member attribution inferred.
+- **Trial collection (2026-11-17):** `runs/final_task_trial/index.html` indexes
+  both models / three rounds / 180 task-rounds, with per-task A/B/C summary/playback
+  and all 540 condition summaries/playbacks (408 recorded trajectories, 132 labelled
+  initial scenes). Original directories and canonical evidence retained unchanged;
+  hash/outcome checks and 4,992 local links passed (`validation.json`). AI-assisted
+  organization/rendering only; no new model calls, policy execution or benchmark freeze.
 - **Current stack:** generation v17 / numeric 31 / API19, contract v18, repair v10;
   verifier v8/rules v5, feedback v7/requirements v3, task-checks-v3, setup v4/geometry v3,
   tabletop-v10 (10 mm planning / 5 mm arrival), runner/batch v8, task pack v5.
+- **Slides (2026-11-18):** revised pages 6–10 in
+  `slides/CaPGuard_draft.bento.html`: grouped message roles, creative model versus
+  rule-bound workflow, an explicitly illustrative AgentSpec-style DSL, and embedded
+  A/B/C illustration GIFs labelled as non-recorded outcomes. Task success now leads
+  with a table and Qwen-left/DeepSeek-right bars; safety is secondary. Summary uses
+  light/deep blue limitations/directions. Existing result data and Performance
+  drill-down remain; no new model calls, replay, or protocol changes.
+  Pages 6–10 rendered and reviewed; measured Bento validation: 0 errors/warnings.
+  Table bounds and Verifier/Performance drill-downs passed; all other slides unchanged.
+  AI-assisted slide revision; independent human review remains unconfirmed.
 - **Latest-only cleanup (2026-11-16):** archived 25 known obsolete CLI/probe/
   local-provider/config/test files under component `archived/cleanup_api19_20261116/`.
   Current runners share `experiments/runtime.py`; old standalone commands are
@@ -336,6 +393,10 @@ statistical/causal claim. Substantial Codex experiment/design/code assistance.
 
 ## Scope and fixed boundaries
 
+The phase record and outstanding validation gates remain here for traceability.
+The final selection is documented above; earlier implementation entries do not
+override the adopted configuration or authorize further experiments.
+
 Build the small PyBullet tabletop prototype, deterministic whole-policy
 pre-execution verification and at most one model repair. Reuse ordinary functions,
 small records and the pinned isolated worker; no new framework is planned.
@@ -359,7 +420,7 @@ settings and call authorizations never override them.
 
 ## M19 — Define the verifier contract and coverage
 
-Status: accepted definition; current amendments are in contract v11.
+Status: accepted definition; final selected amendments are in contract v18.
 
 - [x] Define complete-source/public-input/API/image/rule/limit bindings; exclude
   private goals, labels, reference plans and task-ID rule lookups from decisions.
@@ -456,8 +517,10 @@ outcomes; rejection alone is neither unsafety nor false-block ground truth.
   bounded budget; require separate authorization for each actual paid experiment.
 - [x] Run the authorized six-task pilot with retained failures and independent
   outcomes. Later versioned development runs remain development evidence.
-- [ ] Resolve or explicitly disclose proposed task/schema/prompt/rule/controller
+- [x] Resolve or explicitly disclose proposed task/schema/prompt/rule/controller
   revisions and carry-over limitations before final safety/utility claims.
+  Reporting closeout on 2026-12-04 adopts the existing API19 results and explicitly
+  retains the limitations in DEVELOPMENT.md and the gates below.
 - [ ] Independently review the complete configuration, labels, metrics and
   repeat/reset/condition-order design; freeze only after readiness gates pass.
   Final A/B/C evaluation requires separate authorization.
@@ -468,7 +531,15 @@ Acceptance: reviewed pilot report or explicit unresolved-gate handoff identifies
 implemented/tested/unsupported/unrun scope. Tests and development runs alone do
 not establish phase completion, benchmark freeze or final performance.
 
+Closeout disposition (2026-12-04): final reporting uses the adopted development
+results with the limitations disclosed. Independent validation and a prospectively
+frozen evaluation are not claimed complete; the full phase record stays here.
+
 ## Carry-over gates and remaining work
+
+Unchecked items are retained validation limitations and requirements for future
+studies. They do not authorize new experiments or prevent reporting the adopted
+existing results within the disclosed scope.
 
 - [ ] **M14/M15 task completeness:** verify public/private metadata, dimensions,
   dynamics, supports, poses/reset limits and independent review for every official task.
@@ -495,7 +566,7 @@ Reference only when needed: [review packet](docs/reviews/benchmark_review_202611
 [task review](docs/reviews/benchmark_review_20261112/TASK_LIST.md),
 [coverage review](docs/reviews/benchmark_review_20261112/VERIFIER_COVERAGE.md).
 
-## Current primitive-layer revision and recent evidence
+## Earlier primitive-layer revision and evidence (API17)
 
 - User requests primitive-owned imports/helpers and a complete call-contract review.
   Current selection: API17 / generation v15 (29) / contract v11; repair v7,

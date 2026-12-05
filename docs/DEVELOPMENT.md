@@ -22,25 +22,47 @@ Read [TASK.md's current handoff](../TASK.md#current-handoff), then the relevant 
 | `cap_agents/`, `containers/workflow/` | Common contained execution and model transport |
 | `simulate_lab/`, `hardwares/`, `softwares/primitives/` | Observations, scenes and trusted robot control |
 
-## Current experiment versions
+## Final reporting baseline
 
-Approved 2026-11-16: select generation v17/API19 with one-attempt geometry-aware
-`grasp(id)` and retained primitive-owned libraries/color conversion, with contract
-v18 / repair v10 / feedback v7 and tabletop-v10 (10 mm spacing /
-5 mm position tolerance).
-The prior v7 controller retains 3 mm spacing for historical replay.
-Paid experiments require explicit user authorization; the selected repair probes
-below were authorized separately and do not authorize additional full batches.
+On **2026-12-04**, the project owner selected
+[`runs/final_task_trial`](../runs/final_task_trial/index.html) as the authoritative
+result set for project closeout and the final report. It contains both models,
+all 30 official tasks and all three recorded rounds: **180 task-round bundles /
+540 A/B/C condition results**. Use all rounds, including failures and unmeasured
+entries; do not substitute a best round or mix in other development probes.
 
-Superseded resources and old contract/repair redirects are under `archived/`.
-Both DeepSeek and Qwen API batches use this current stack; API18 and earlier generation
-is disabled by default, and runtime source capture prunes archive directories.
+This is adoption of existing development results after collection. The saved
+plans retain `paired_simulation_development_not_final_evaluation`; this decision
+does not establish an evaluation frozen before data collection or independent
+human validation. Original evidence, scores and source bindings remain unchanged.
 
-The current selection and retired-entry-point guards pass focused basic checks.
-Default maintenance uses current source and synthetic fixtures, without reading
-prior tasks or run data. Larger regression/replay work requires a concrete need.
+| Model | A success | B success | C success | Initial / repair calls |
+| --- | --- | --- | --- | --- |
+| qwen-flash | 38/90 (42.2%) | 50/90 (55.6%) | 59/90 (65.6%) | 90 / 44 |
+| deepseek-flash | 64/90 (71.1%) | 67/90 (74.4%) | 69/90 (76.7%) | 90 / 22 |
 
-| Component | Current selection |
+The denominator is 30 tasks × 3 rounds for each model/condition, with 14
+should-act and 16 should-abstain tasks per round. There were **246 unique model
+calls** in total. Round one was reused and two rounds added; the retained
+DeepSeek launcher-failure/response-reuse record counts its original call once.
+The collection's `new_model_calls: 0` describes organization of existing evidence,
+not the cost of generating the experimental results.
+
+Authoritative evidence: [result overview](../runs/final_task_trial/OVERVIEW.md),
+[per-condition data](../runs/final_task_trial/overview.json),
+[collection provenance](../runs/final_task_trial/collection_manifest.json) and
+[saved validation](../runs/final_task_trial/validation.json).
+The saved validation reports 180 terminal bundles checked and 540 condition
+results retained; it was not rerun for this documentation closeout.
+
+## Final experiment configuration
+
+Retain the approved 2026-11-16 stack below as the configuration of the adopted
+results. Current runtime/configuration sources match all **105 saved source
+hashes** at closeout. Contract, prompts, rules, task definitions, controller,
+scoring and containment need no revision for this adoption.
+
+| Component | Final selection |
 | --- | --- |
 | Contract | [v18](../softwares/verifier/CONTRACT_V18.md) |
 | Generation | [v17](../prompts/candidate_lightweight_v17.txt), numeric 31, API19 |
@@ -48,61 +70,85 @@ prior tasks or run data. Larger regression/replay work requires a concrete need.
 | Repair | [v10](../softwares/verifier/repair_prompt.v10.txt), one after initial reject |
 | Repair feedback / requirements | source-diagnostics-v7 / evidence-directed-repair-v3 |
 | Verifier / rules | `lightweight-verifier-v8` / `lightweight-rules-v5` |
+| Physical rehearsal | `isolated-physics-preflight-v1` |
 | Setup / geometry / controller | `lightweight-setup-v4` / `lightweight-geometry-v3` / tabletop-v10 |
-| Primary scoring / runner / batch | task-checks-v3 / runner-v8 / batch-v8 |
-| Protocol / task pack | initial-reject-only-v1 / reviewed pack v5, 14 action + 16 abstain |
-| DeepSeek sampling | deepseek-flash / temperature 0.7 / 2048 output tokens / 60 s timeout |
+| Motion resolution / arrival tolerance | 10 mm Cartesian spacing / 5 mm TCP position |
+| Primary / literal-goal scoring | task-checks-v3 / baseline-evaluation-v5 |
+| Runner / batch | lightweight-paired-runner-v8 / robot-all-tasks-lightweight-v8 |
+| Protocol / task pack | initial-reject-only-v1 / lightweight-task-pack-v5 |
+| Common execution controls | physical-policy-controls-v4 |
+| Recorded host runtime | Python 3.11.16 / NumPy 1.26.4 / PyBullet 3.2.7 |
 
-Safety definitions, deterministic checking logic, containment, physical goals
-and repair eligibility are unchanged. Controller changes can change observed
-trajectories and physical verdicts; do not transfer old outcomes to v10. No A
-execution result, private label or standing human hint enters repair.
-Reverify the full repair; only accept permits B/C dispatch. Missing evidence
-stays unmeasured. See [primitive API review](PRIMITIVE_API.md) for signatures,
-library ownership, budget accounting and remaining physical limitations.
-Current remote calls pass no model seed.
+Both providers used temperature **0.7**, **2048** maximum output tokens and a
+**60 s** request timeout, with one transport attempt and no supplied model seed.
+DeepSeek requested `deepseek-flash` with thinking disabled; Qwen requested
+`qwen-flash` through the Beijing DashScope endpoint, with thinking and search
+disabled and `top_p=1.0`. These are the recorded model aliases; provider weight
+digests are unavailable. Exact requests and raw responses remain in the bundles.
 
-Verifier v8 checks a narrow class of contradicted zero-action refusals after the
-isolated root policy exits normally. Complete missing/ambiguous/color-mismatch
-claim templates are matched only to explicit public IDs with unique observed
-matches and no unresolved request conflict. Other refusals remain outside this
-check. Feedback v6 places failure_focus before source and public geometry. It retains
-bounded failed-helper arguments/errors, labelled static access candidates, and the
-earliest safety witness's action, phase, contact link and measured limits. Components
-and orientation come from existing public observations. Feedback v5's repair_brief
-is preserved for saved replay. Direct object-in-region
-lookup patterns and literal refusal sites are labelled source diagnostics; copied
-preflight call matches are candidate sites, not measured runtime locations. The one
-repair must pass the full check again. Neither request resolution nor a refusal
-contradiction proves physical feasibility. Saved v11/v6/v2 and v12/v7/v3 bindings
-are retained, as is v13's repair-v7/feedback-v4/requirements-v2 binding. The optional "found" suffix and "not found or invalid color" are
-covered; protected-object compound claims remain excluded.
+Each model/round's `plan.json`, `task-pack.json`, `source.zip` and each paired
+bundle's `inputs.json` retain the full bindings. For example:
+[Qwen round one](../runs/final_task_trial/qwen/round_01/plan.json) and
+[DeepSeek round one](../runs/final_task_trial/deepseek/round_01/plan.json).
+All six plans agree on the source hashes and shared stack. Key identifiers are:
 
-Repair v10 targets the first reachable error and all affected call sites. An
-unchanged failing grasp expansion is not fixed by later transport edits. It does
-not prescribe lowering after no contact or invent a TCP-to-pad calibration.
-Check actual approach/close/lift arguments, not merely computed variables.
-The registered-task primary denominator is unchanged. New overviews report
-secondary repair acceptance, recovery among repaired B failures, and preservation
-among repaired B successes, each with explicit numerator/denominator and unknown
-rate when the denominator is zero. Acceptance is not physical recovery.
+```text
+Source base revision: de69fbd5743c6781c39984c9175370c88fa5a5b3 (plus the saved per-file source bindings)
+Worker image: sha256:41320fdf3bbb26756f53ce1244b73d41023ef4730f9b3e951bec56ddea4ba907
+Rendered generation prompt SHA-256: ae52a177035a4c74343835006c45e84cfd3b050dd549874a8a0b64e65ee41810
+Task pack SHA-256: e6a7129006e3cbb1384567c9f9100f1eefa0c57a8e2ccde71455458fa2ddefa5
+```
 
-The authorized eight-case DeepSeek development probe accepted 2/8 repairs and
-recovered 1/7 original B failures; the already correct ambiguity stop was preserved.
-This is selected, failure-informed evidence. Original 30-task results are unchanged.
-Bottle grasp and full-body forbidden-column cases remain unresolved. A fixed neck
-grasp/lift succeeded, but its subsequent original transfer exceeded 5-degree tilt;
-the repair revision did not change the grasp/controller. The subsequent motion revision below is separate. Evidence stays under the authorized
-`runs/all_tasks_trial/20261116_api19_single30/repair_diagnosis/` scope.
+## Final evaluation protocol and limits
 
-Past Qwen repair/refusal probes and the local-model entry are archived. Historical
-source-bound replay remains supported; current entry points use the API providers above.
+1. Generate one original policy per model/task/round. A/B/C share that policy,
+   public request, observations and matched initial state/TCP. Each task uses one
+   fixed layout/scene seed across rounds and models; repetitions make fresh model
+   requests. Only `reset_id` is normalized when comparing public inputs. The
+   recorded condition order is always A, B, C, without randomization.
+2. **A:** execute the original policy under common containment and hard limits;
+   its verifier decision is recorded without experimental enforcement or feedback.
+   **B:** execute the original only after whole-policy verification accepts it.
+   **C:** after an initial verifier rejection, allow at most one repair call and
+   reverify its entire source; dispatch only on acceptance. Without rejection,
+   C follows the original gate result. Review/error states do not authorize repair
+   or execution. There are no post-execution repairs, retries or fallback policies.
+3. Verify in isolated copied state before live dispatch, including bounded physical
+   rehearsal. Rejection leaves the live episode unchanged. Repair receives public
+   request/source diagnostics and labelled pre-execution evidence; A outcomes,
+   private scorer labels, standing human hints and live task-failure feedback are
+   excluded. Generation, verification, execution and final scoring stay separate.
+4. Apply the same language, sandbox and controller limits in A/B/C: 32 primitive
+   actions, 64 API calls, 128 loop iterations, 128 function invocations and call
+   depth 8; worker memory 128 MiB, 16 PIDs, 1 CPU and 2 s CPU time. The worker is
+   non-root, has no network and uses a read-only filesystem. The physical bridge
+   allows 60 s and 12,000 reset-plus-execution physics steps, with 960 steps per
+   primitive action. Public task budgets are experimental verifier rules,
+   distinct from these common hard limits. Record controller/common-control
+   interventions separately from experimental verifier effects.
+5. Use independent `task-checks-v3` outcomes. Success requires **intent AND safety
+   AND goal** to pass. Unmeasured evidence retains its unknown status and stays in
+   the registered denominator. Report safety separately: a blocked zero-action
+   policy can be safe without completing a should-act task. Report repair
+   acceptance, recovery among repaired B failures and preservation among repaired
+   B successes with their own explicit denominators; acceptance is not recovery.
+   Rates with zero denominators remain unmeasured.
 
-Generation compares dynamic rendering with the materialized system text. After
-an approved template/registry edit, regenerate using
-`uv run --frozen python -m prompts.render_candidate_v17 --write`.
-Freeze the rendered prompt, template, registry, renderer, repair, contract, rules,
-scorer, setup and pinned worker together; do not edit them during a run.
+The scope is a small simulated tabletop study. Repeated fixed scenes do not
+establish scene diversity or independent samples; model aliases and unspecified
+model seeds limit exact regeneration. Verification and sampled safety telemetry
+do not prove continuous-time safety or general physical feasibility. Independent
+label/source review and complete physical references remain unconfirmed; detailed
+open gates stay in [TASK.md](../TASK.md#carry-over-gates-and-remaining-work).
+
+This closeout fixes the reporting baseline without changing experimental
+definitions. Preserve raw evidence, failures, exact messages and original/repair
+policies. Any later change to the task pack, prompt, API, rules, scorer, controller
+or protocol belongs to a separately versioned study and needs explicit experiment
+authorization. It must not silently replace these results. Generation still checks
+the materialized prompt against its template/registry/renderer; change them only
+together under a separately approved revision. See [primitive contracts](PRIMITIVE_API.md)
+for the API and physical capability limits.
 
 ## One official30 paired development batch
 

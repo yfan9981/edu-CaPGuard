@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "summaries": 540,
+  "playbacks": 540,
+  "recorded_playbacks": 408,
+  "static_initial_playbacks": 132,
+  "validated_terminal_bundles": 180,
+  "source_files_unchanged": 3895,
+  "source_links_unchanged": 1806,
+  "copied_canonical_files_unchanged": 3305,
+  "derived_summaries_updated": 546,
+  "checked_index_and_task_pages": 369,
+  "checked_local_links": 4992,
+  "aggregate_results_unchanged": true,
+  "new_model_calls": 0,
+  "policy_reexecutions": 0
+}

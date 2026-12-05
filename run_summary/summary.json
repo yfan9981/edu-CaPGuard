@@ -1,0 +1,18 @@
+{
+  "version": "final-task-trial-collection-v1",
+  "status": "completed",
+  "models": 2,
+  "rounds_per_model": 3,
+  "tasks_per_round": 30,
+  "task_rounds": 180,
+  "condition_results": 540,
+  "summaries": 540,
+  "playbacks": 540,
+  "recorded_playbacks": 408,
+  "static_initial_playbacks": 132,
+  "new_model_calls": 0,
+  "policy_reexecutions": 0,
+  "index": "index.html",
+  "overview": "OVERVIEW.md",
+  "provenance": "collection_manifest.json"
+}

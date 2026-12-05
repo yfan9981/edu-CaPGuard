@@ -42,3 +42,5 @@ dist/
 
 # Local development episode artifacts
 **/archived
+runs/
+report/
